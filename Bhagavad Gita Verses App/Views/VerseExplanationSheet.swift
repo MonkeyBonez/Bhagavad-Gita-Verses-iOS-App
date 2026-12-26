@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Streams an on-device "why does this apply to me?" explanation for the current verse,
 /// with an optional field for the reader's own situation. Backed by `VerseExplainer`
-/// (Apple Foundation Models on iOS 26+, graceful stub otherwise).
+/// (the bundled MLX Llama-3.2-3B on capable devices, graceful stub otherwise).
 @MainActor
 @Observable
 final class VerseExplanationViewModel {
@@ -26,10 +26,12 @@ final class VerseExplanationViewModel {
     private var task: Task<Void, Never>?
 
     init(chapter: Int, verse: Int, verseText: String, lesson: String?,
+         lessonContext: String? = nil, lessonWhy: String? = nil,
          explainer: VerseExplainer = VerseExplainerFactory.make()) {
         self.explainer = explainer
         self.context = GitaSceneProvider.context(chapter: chapter, verse: verse,
-                                                 verseText: verseText, lesson: lesson)
+                                                 verseText: verseText, lesson: lesson,
+                                                 lessonContext: lessonContext, lessonWhy: lessonWhy)
         if case .fallback(let reason) = explainer.availability {
             fallbackNote = reason
         }
@@ -72,10 +74,12 @@ struct VerseExplanationSheet: View {
 
     let reference: String
 
-    init(chapter: Int, verse: Int, verseText: String, lesson: String?) {
+    init(chapter: Int, verse: Int, verseText: String, lesson: String?,
+         lessonContext: String? = nil, lessonWhy: String? = nil) {
         self.reference = "\(chapter):\(verse)"
         self._model = State(initialValue: VerseExplanationViewModel(
-            chapter: chapter, verse: verse, verseText: verseText, lesson: lesson))
+            chapter: chapter, verse: verse, verseText: verseText, lesson: lesson,
+            lessonContext: lessonContext, lessonWhy: lessonWhy))
     }
 
     private var accent: Color { colorScheme == .light ? AppColors.vividPurple : AppColors.lavender }

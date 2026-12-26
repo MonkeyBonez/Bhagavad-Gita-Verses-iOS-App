@@ -7,9 +7,6 @@ import SwiftUI
         let url = Bundle.main.url(forResource: "verse_to_lesson", withExtension: "json")
         return SattvaWeeklyHeuristic(verseToLessonJSON: url)
     }()
-    private let currentDate: Date = Date()
-    private var userInteracted: Bool = false
-    private var shownVerseOfDay: Verse?
     private var lastBackgroundedTime: Date?
     private let backgroundTimeRefreshThresholdHours: Double = 1
 
@@ -17,22 +14,10 @@ import SwiftUI
     // Increment this token to signal views to run an intro animation
     var animateFromEndToken: Int = 0
 
-    var viewingBookmarked: Bool {
-        versesReader.bookmarkedOnlyMode
-    }
-
     var quote: Verse {
         versesReader.currentVerse
     }
     
-    var prevQuote: Verse? {
-        versesReader.previousVerse
-    }
-    
-    var nextQuote: Verse? {
-        versesReader.nextVerse
-    }
-
     // MARK: - Paging helpers
     var totalVerseCount: Int {
         versesReader.totalVerseCount
@@ -73,7 +58,6 @@ import SwiftUI
     init() {
         self.versesReader = VersesReader()
         setToWeeklyPick()
-        self.shownVerseOfDay = versesReader.currentVerse
     }
     
     init(quote: String, author: String, chapter: Int, verse: Int, bookmarked: Bool = false) {
@@ -125,16 +109,6 @@ extension QuoteModel {
         }
     }
 
-    func getPreviousVerse() {
-        userInteracted = true
-        versesReader.setPreviousVerse()
-    }
-
-    func getNextVerse() {
-        userInteracted = true
-        versesReader.setNextVerse()
-    }
-
     func bookmarkTapped() {
         if bookmarked {
             versesReader.unbookmarkCurrentVerse()
@@ -143,25 +117,6 @@ extension QuoteModel {
             versesReader.bookmarkCurrentVerse()
             viewBookmarkAddIndicator.toggle()
         }
-    }
-
-    func viewingBookmarkedTapped() {
-        versesReader.bookmarkedOnlyMode.toggle()
-    }
-
-    func viewingBookmarkedDisable() {
-        versesReader.bookmarkedOnlyMode = false
-    }
-
-    var bookmarkedOnlyMode: Bool { versesReader.bookmarkedOnlyMode }
-
-}
-
-// widget-specific code
-extension QuoteModel {
-
-    func getVerseForDate(_ date: Date) -> Verse? {
-        return versesReader.verseOfDayForDate(date)
     }
 
 }

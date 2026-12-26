@@ -26,6 +26,23 @@ enum WeeklyShownHistory {
         return set
     }
 
+    /// When each lesson was last shown, over the whole history.
+    static func lastShown() -> [Int: TimeInterval] {
+        guard let data = SharedDefaults.defaults.data(forKey: DefaultsKeys.weeklyShownHistory),
+              let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [:] }
+        var out: [Int: TimeInterval] = [:]
+        for obj in arr {
+            guard let idx = obj["index"] as? Int, let ts = obj["ts"] as? TimeInterval else { continue }
+            out[idx] = max(out[idx] ?? ts, ts)
+        }
+        return out
+    }
+
+    /// The first lesson in `order` never shown or, once all have been, the one shown longest ago.
+    static func next(in order: [Int], lastShown: [Int: TimeInterval]) -> Int? {
+        order.first { lastShown[$0] == nil } ?? order.min { lastShown[$0]! < lastShown[$1]! }
+    }
+
     static func save(index: Int, date: Date) {
         var arr: [[String:Any]] = []
         if let data = SharedDefaults.defaults.data(forKey: DefaultsKeys.weeklyShownHistory),
@@ -37,6 +54,30 @@ enum WeeklyShownHistory {
             SharedDefaults.defaults.set(data, forKey: DefaultsKeys.weeklyShownHistory)
         }
     }
+}
+
+/// Time-zone-independent identity for a Sunday-based week.
+///
+/// A local Sunday midnight is a different instant in every time zone, so using it directly as a
+/// key makes the same week look new after travel. This snaps it to midnight UTC on the same
+/// Sunday. Local midnight is at most 14h from that instant and weeks are 168h apart, so rounding
+/// to the nearest one is unambiguous. It also maps anchors stored by older builds onto the same
+/// ID, so no stored data needs migrating.
+enum WeekID {
+    private static let secondsPerWeek = 7 * 24 * 3600
+    private static let firstSunday = 3 * 24 * 3600   // 1970-01-04 00:00 UTC
+
+    static func canonical(_ anchor: Int) -> Int {
+        let weeks = (Double(anchor - firstSunday) / Double(secondsPerWeek)).rounded()
+        return Int(weeks) * secondsPerWeek + firstSunday
+    }
+
+    static func id(for date: Date, calendar: Calendar = .current) -> Int {
+        canonical(Int(WeeklyPickSync.sundayStart(for: date, calendar: calendar).timeIntervalSince1970))
+    }
+
+    static func previous(_ id: Int) -> Int { id - secondsPerWeek }
+    static func next(_ id: Int) -> Int { id + secondsPerWeek }
 }
 
 public struct WeeklyPick {
@@ -87,7 +128,7 @@ public final class SattvaWeeklyHeuristic: WeeklyHeuristic {
             return ColdStartWeeklyHeuristic(shouldPersistShown: shouldPersistShown).pick(for: date)
         }
         // 1) Collect seeds from bookmarks
-        let seeds = loadSeedLessonIndices()
+        let seeds = loadSeedLessonIndices().filter { emb.vector(forIndex: $0) != nil }
         if seeds.isEmpty {
             return ColdStartWeeklyHeuristic(shouldPersistShown: shouldPersistShown).pick(for: date)
         }
@@ -96,7 +137,7 @@ public final class SattvaWeeklyHeuristic: WeeklyHeuristic {
         // 3) Get seed vectors
         let seedVecs: [[Float]] = seeds.compactMap { emb.vector(forIndex: $0) }
         // Recency weights (τ=7d) using V2 bookmarks if present
-        let recency = loadBookmarkTimestamps()
+        let recency = Self.lessonTimestamps(bookmarks: loadBookmarkTimestamps(), verseMap: verseMap)
         let weights: [Float] = seeds.map { sid in
             if let ts = recency[sid] {
                 let ageSec = max(0.0, Date().timeIntervalSince1970 - ts)
@@ -171,7 +212,11 @@ public final class SattvaWeeklyHeuristic: WeeklyHeuristic {
         let first = units.first
         let chapter = first?.chapter ?? 1
         let verse = first?.start ?? 1
-        let text = lt.text(forIndex: chosen.0)
+        // The embedding index can outrun the texts index if the assets were synced partially;
+        // fall back rather than ship a pick with no text.
+        guard let text = lt.text(forIndex: chosen.0) else {
+            return ColdStartWeeklyHeuristic(shouldPersistShown: shouldPersistShown).pick(for: date)
+        }
         // Persist shown
         if shouldPersistShown { WeeklyShownHistory.save(index: chosen.0, date: date) }
         return WeeklyPick(lessonIndex: chosen.0, lessonText: text, chapter: chapter, verse: verse)
@@ -179,12 +224,6 @@ public final class SattvaWeeklyHeuristic: WeeklyHeuristic {
 
     // MARK: - Helpers
     private func dot(_ a: [Float], _ b: [Float]) -> Float { zip(a,b).reduce(0) { $0 + $1.0 * $1.1 } }
-    private func sumVectors(_ vs: [[Float]]) -> [Float] {
-        guard let first = vs.first else { return [] }
-        var out = Array(repeating: Float(0), count: first.count)
-        for v in vs { for i in 0..<first.count { out[i] += v[i] } }
-        return out
-    }
     private func weightedSumVectors(_ vs: [(vec:[Float], w:Float)]) -> [Float] {
         guard let first = vs.first?.vec else { return [] }
         var out = Array(repeating: Float(0), count: first.count)
@@ -214,6 +253,19 @@ public final class SattvaWeeklyHeuristic: WeeklyHeuristic {
         return maxDot
     }
 
+    /// Bookmark times are keyed by global verse index, seeds by lesson index. Translates one to
+    /// the other, keeping the newest bookmark when several verses share a lesson.
+    static func lessonTimestamps(bookmarks: [Int: TimeInterval], verseMap: [String: Int]) -> [Int: TimeInterval] {
+        var out: [Int: TimeInterval] = [:]
+        for (verseIndex, ts) in bookmarks {
+            let (chapter, verse) = VersesInfo.getVerseFromIndex(idx: verseIndex)
+            guard let lesson = verseMap["\(chapter):\(verse)"] else { continue }
+            out[lesson] = max(out[lesson] ?? ts, ts)
+        }
+        return out
+    }
+
+    /// Bookmark times keyed by global verse index.
     private func loadBookmarkTimestamps() -> [Int: TimeInterval] {
         // Prefer V2 structure: array of {index, ts}
         if let data = SharedDefaults.defaults.data(forKey: DefaultsKeys.savedVersesV2),
@@ -255,9 +307,8 @@ public final class SattvaWeeklyHeuristic: WeeklyHeuristic {
 public struct WeeklyPickSync {
     private static let pickKeyPrefix = DefaultsKeys.weeklyPickPrefix
 
-    public static func sundayStart(for date: Date) -> Date {
+    public static func sundayStart(for date: Date, calendar cal: Calendar = .current) -> Date {
         // Return the start of the current week's Sunday (most recent Sunday, including today if Sunday)
-        let cal = Calendar.current
         let startOfDay = cal.startOfDay(for: date)
         let weekday = cal.component(.weekday, from: startOfDay) // 1 = Sunday
         let daysSinceSunday = (weekday + 6) % 7 // 0 if Sunday, 1 if Monday, ... 6 if Saturday
@@ -275,43 +326,40 @@ public struct WeeklyPickSync {
         return cal.startOfDay(for: next)
     }
 
-    public static func loadPick(forWeekOf date: Date) -> WeeklyPick? {
-        // Try current-week anchor first (correct behavior)
-        let anchor = sundayStart(for: date)
-        let key = pickKeyPrefix + String(Int(anchor.timeIntervalSince1970))
-        if let dict = SharedDefaults.defaults.dictionary(forKey: key) as? [String: Any] {
-            guard let li = dict["lessonIndex"] as? Int,
-                  let lt = dict["lessonText"] as? String,
-                  let ch = dict["chapter"] as? Int,
-                  let vs = dict["verse"] as? Int else { return nil }
-            return WeeklyPick(lessonIndex: li, lessonText: lt, chapter: ch, verse: vs)
-        }
-        // Fallback once: read legacy key that used upcoming Sunday's anchor (pre-fix)
-        let legacyAnchor = legacyUpcomingSundayStart(for: date)
-        let legacyKey = pickKeyPrefix + String(Int(legacyAnchor.timeIntervalSince1970))
-        guard let dict = SharedDefaults.defaults.dictionary(forKey: legacyKey) as? [String: Any] else { return nil }
-        guard let li = dict["lessonIndex"] as? Int,
+    public static func loadPick(forWeekOf date: Date, calendar: Calendar = .current,
+                                defaults: UserDefaults = SharedDefaults.defaults) -> WeeklyPick? {
+        let week = WeekID.id(for: date, calendar: calendar)
+        // Fall back to the upcoming week: old builds filed the current pick under it.
+        guard let dict = storedPick(week: week, in: defaults)
+                ?? storedPick(week: WeekID.next(week), in: defaults),
+              let li = dict["lessonIndex"] as? Int,
               let lt = dict["lessonText"] as? String,
               let ch = dict["chapter"] as? Int,
               let vs = dict["verse"] as? Int else { return nil }
         return WeeklyPick(lessonIndex: li, lessonText: lt, chapter: ch, verse: vs)
     }
 
-    public static func savePick(_ pick: WeeklyPick, forWeekOf date: Date) {
-        let anchor = sundayStart(for: date)
-        let key = pickKeyPrefix + String(Int(anchor.timeIntervalSince1970))
+    public static func savePick(_ pick: WeeklyPick, forWeekOf date: Date, calendar: Calendar = .current,
+                                defaults: UserDefaults = SharedDefaults.defaults) {
+        let week = WeekID.id(for: date, calendar: calendar)
         let dict: [String: Any] = [
             "lessonIndex": pick.lessonIndex,
             "lessonText": pick.lessonText,
             "chapter": pick.chapter,
             "verse": pick.verse
         ]
-        SharedDefaults.defaults.set(dict, forKey: key)
+        defaults.set(dict, forKey: pickKeyPrefix + String(week))
         // Prune older weekly picks: keep only current and previous week
-        pruneOldPicks(keepingAnchors: [anchor, Calendar.current.date(byAdding: .day, value: -7, to: anchor)!])
+        for (key, keyWeek) in pickKeys(in: defaults) where keyWeek != week && keyWeek != WeekID.previous(week) {
+            defaults.removeObject(forKey: key)
+        }
     }
 
     public static func getOrComputePick(forWeekOf date: Date, with heuristic: WeeklyHeuristic) -> WeeklyPick {
+        // The one choke point every pick consumer passes through — app and both widget
+        // providers — so widget processes (which never run AppGroupMigration) also drop
+        // lesson-index state left over from an older corpus before it filters a new pick.
+        LessonCorpusMigration.resetStaleLessonStateIfNeeded()
         if let existing = loadPick(forWeekOf: date) {
             return existing
         }
@@ -325,43 +373,29 @@ public struct WeeklyPickSync {
     /// Returns true if a migration occurred (i.e., we copied a legacy value).
     @discardableResult
     public static func migrateLegacyAnchorIfNeeded(now: Date = Date()) -> Bool {
-        let currentAnchor = sundayStart(for: now)
-        let currentKey = pickKeyPrefix + String(Int(currentAnchor.timeIntervalSince1970))
-        if SharedDefaults.defaults.dictionary(forKey: currentKey) != nil {
-            return false
-        }
-        let legacyAnchor = legacyUpcomingSundayStart(for: now)
-        let legacyKey = pickKeyPrefix + String(Int(legacyAnchor.timeIntervalSince1970))
-        guard let dict = SharedDefaults.defaults.dictionary(forKey: legacyKey) as? [String: Any] else {
-            return false
-        }
-        SharedDefaults.defaults.set(dict, forKey: currentKey)
+        let defaults = SharedDefaults.defaults
+        let week = WeekID.id(for: now)
+        guard storedPick(week: week, in: defaults) == nil,
+              let legacy = storedPick(week: WeekID.next(week), in: defaults) else { return false }
         // Keep both keys temporarily; prune will clean old keys later.
+        defaults.set(legacy, forKey: pickKeyPrefix + String(week))
         return true
     }
 
     // (Removed DEBUG-only test helpers for production experience)
 
-    private static func pruneOldPicks(keepingAnchors anchors: [Date]) {
-        let allowedKeys: Set<String> = Set(anchors.map { pickKeyPrefix + String(Int(Calendar.current.startOfDay(for: $0).timeIntervalSince1970)) })
-        let allKeys = SharedDefaults.defaults.dictionaryRepresentation().keys
-        for key in allKeys {
-            guard key.hasPrefix(pickKeyPrefix) else { continue }
-            if !allowedKeys.contains(key) {
-                SharedDefaults.defaults.removeObject(forKey: key)
-            }
+    /// Every stored pick key with the week it belongs to, whichever time zone wrote it.
+    private static func pickKeys(in defaults: UserDefaults) -> [(key: String, week: Int)] {
+        defaults.dictionaryRepresentation().keys.sorted().compactMap { key in
+            guard key.hasPrefix(pickKeyPrefix), let anchor = Int(key.dropFirst(pickKeyPrefix.count)) else { return nil }
+            return (key, WeekID.canonical(anchor))
         }
     }
 
-    // MARK: - Legacy (pre-fix) behavior: upcoming Sunday's anchor
-    private static func legacyUpcomingSundayStart(for date: Date) -> Date {
-        let cal = Calendar.current
-        let startOfDay = cal.startOfDay(for: date)
-        let weekday = cal.component(.weekday, from: startOfDay) // 1 = Sunday
-        if weekday == 1 { return startOfDay }
-        let daysUntilSunday = (8 - weekday) % 7
-        let nextSunday = cal.date(byAdding: .day, value: daysUntilSunday, to: startOfDay)!
-        return cal.startOfDay(for: nextSunday)
+    private static func storedPick(week: Int, in defaults: UserDefaults) -> [String: Any]? {
+        if let exact = defaults.dictionary(forKey: pickKeyPrefix + String(week)) { return exact }
+        // Keys written by older builds hold a local-midnight anchor instead of the week ID.
+        return pickKeys(in: defaults).first { $0.week == week }.flatMap { defaults.dictionary(forKey: $0.key) }
     }
 }
 
@@ -396,21 +430,21 @@ fileprivate final class ColdStartWeeklyHeuristic: WeeklyHeuristic {
             return WeeklyPick(lessonIndex: 0, lessonText: "Lesson of the Week", chapter: 1, verse: 1)
         }
 
-        let shownSet = WeeklyShownHistory.load(excludingNewerThanDays: 180)
-        // First available not shown recently
-        if let e = entries.first(where: { !shownSet.contains($0.index) }) {
-            let text = lt.text(forIndex: e.index)
-            if shouldPersistShown { WeeklyShownHistory.save(index: e.index, date: date) }
-            return WeeklyPick(lessonIndex: e.index, lessonText: text, chapter: e.chapter, verse: e.verse)
+        // The curated starters first, then every other lesson, so nothing repeats until the whole
+        // corpus has been seen. Starter indices come from cold_start_map.json, which could be out
+        // of sync with lessons_meta: keep only those that resolve to real text.
+        let starters = entries.map(\.index).filter { lt.text(forIndex: $0) != nil }
+        let order = starters + (0..<lt.count).filter { !starters.contains($0) }
+        guard let index = WeeklyShownHistory.next(in: order, lastShown: WeeklyShownHistory.lastShown()),
+              let text = lt.text(forIndex: index) else {
+            return WeeklyPick(lessonIndex: 0, lessonText: "Lesson of the Week", chapter: 1, verse: 1)
         }
-
-        // Deterministic week-of-year fallback over the cold-start list
-        let cal = Calendar.current
-        let week = cal.component(.weekOfYear, from: date)
-        let e = entries[max(0, (week - 1) % entries.count)]
-        let text = lt.text(forIndex: e.index)
-        if shouldPersistShown { WeeklyShownHistory.save(index: e.index, date: date) }
-        return WeeklyPick(lessonIndex: e.index, lessonText: text, chapter: e.chapter, verse: e.verse)
+        let starter = entries.first { $0.index == index }
+        let unit = LessonUnitsIndex()?.units(forEmbeddingIndex: index).first
+        if shouldPersistShown { WeeklyShownHistory.save(index: index, date: date) }
+        return WeeklyPick(lessonIndex: index, lessonText: text,
+                          chapter: starter?.chapter ?? unit?.chapter ?? 1,
+                          verse: starter?.verse ?? unit?.start ?? 1)
     }
 }
 

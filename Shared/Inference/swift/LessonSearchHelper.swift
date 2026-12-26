@@ -25,7 +25,10 @@ public final class LessonSearchHelper {
         let retrN = max(topK, retrieveTopK)
         var hits = index.topK(query: q, k: retrN).map { (row, cos) in (row, cos, nil as Float?) }
         if doRerank {
-            let passages = hits.map { index.text(forIndex: $0.0) }
+            // Rows come from `index.topK` on this same index, so they always resolve; the
+            // empty-string default just keeps this array positionally aligned with `hits`,
+            // which `ceScores[i]` below depends on.
+            let passages = hits.map { index.text(forIndex: $0.0) ?? "" }
             let ceScores = reranker.scoreBatch(query: text, passages: passages, tokenizer: pairTokenizer, maxLen: 160, maxQuery: 48)
             for i in 0..<hits.count {
                 let s = ceScores[i]
@@ -38,6 +41,9 @@ public final class LessonSearchHelper {
             hits.sort { ($0.2 ?? -Float.greatestFiniteMagnitude) > ($1.2 ?? -Float.greatestFiniteMagnitude) }
         }
         let trimmed = hits.prefix(topK)
-        return trimmed.map { t in LessonResult(id: index.id(forIndex: t.0), text: index.text(forIndex: t.0), cosine: t.1, ce: t.2) }
+        return trimmed.compactMap { t in
+            guard let id = index.id(forIndex: t.0), let text = index.text(forIndex: t.0) else { return nil }
+            return LessonResult(id: id, text: text, cosine: t.1, ce: t.2)
+        }
     }
 }

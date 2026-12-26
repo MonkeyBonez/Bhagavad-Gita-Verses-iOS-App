@@ -1,15 +1,14 @@
 import Foundation
 
 /// Pure engagement math over the set of "weeks the user opened the app" (Sunday-anchor
-/// epoch seconds, the same anchors `WeeklyPickSync`/`WeeklyNotificationPlan` use).
+/// `WeekID`s, the same week identity `WeeklyPickSync` uses).
 /// No I/O — fully unit-testable.
 enum WeeklyProgress {
 
-    /// The Sunday-anchor epoch (seconds) for the week containing `date`. Uses
-    /// `WeeklyNotificationPlan.sundayStart` (same algorithm as `WeeklyPickSync.sundayStart`) so
-    /// the injected `calendar` governs the whole computation — no `.current` leaks in at TZ/DST edges.
+    /// The time-zone-independent `WeekID` for the week containing `date`, so a streak survives
+    /// travel. The injected `calendar` decides which Sunday `date` belongs to.
     static func anchor(for date: Date, calendar: Calendar = .current) -> Int {
-        Int(WeeklyNotificationPlan.sundayStart(for: date, calendar: calendar).timeIntervalSince1970)
+        WeekID.id(for: date, calendar: calendar)
     }
 
     /// Week anchors going back `count` weeks, oldest → newest (last element = current week).
@@ -62,7 +61,8 @@ enum WeeklyProgress {
 enum WeeklyEngagement {
     static func openedAnchors() -> Set<Int> {
         if let arr = SharedDefaults.defaults.array(forKey: DefaultsKeys.openedWeekAnchors) as? [Int] {
-            return Set(arr)
+            // Older builds stored local-midnight anchors; normalize them on read.
+            return Set(arr.map(WeekID.canonical))
         }
         return []
     }

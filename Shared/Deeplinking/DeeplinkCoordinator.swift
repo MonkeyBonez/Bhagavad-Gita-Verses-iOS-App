@@ -14,11 +14,7 @@ struct DeeplinkCoordinator {
             return .none
         }
         switch path {
-        case .lockScreenWidget:
-            return .quoteOfTheDay
-        case .homeScreenWidget:
-            return .quoteOfTheDay
-        case .verseOfDayIntent:
+        case .lockScreenWidget, .homeScreenWidget, .verseOfDayIntent, .weeklyNotification:
             return .quoteOfTheDay
         case .verse:
             if let queryItems = components.queryItems {

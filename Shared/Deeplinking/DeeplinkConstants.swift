@@ -13,6 +13,7 @@ enum DeeplinkPaths: String, CaseIterable {
     case lockScreenWidget = "lockScreenWidget"
     case verseOfDayIntent = "verseOfDayIntent"
     case homeScreenWidget = "homeScreenWidget"
+    case weeklyNotification = "weeklyNotification"
     case verse = "verse" // e.g., bhagavadgitaverses://bhagavadgitaverses/verse?chapter=2&verse=47
 }
 

@@ -26,14 +26,10 @@ enum WeeklyNotificationPlan {
         let fireDate: Date  // that Sunday, 09:00 local
     }
 
-    /// Sunday-00:00 anchor of the week containing `date`. Same algorithm as
-    /// `WeeklyPickSync.sundayStart(for:)`, but with an injectable calendar for testing.
+    /// Sunday-00:00 anchor of the week containing `date`. Shared with
+    /// `WeeklyPickSync`.
     static func sundayStart(for date: Date, calendar: Calendar = .current) -> Date {
-        let startOfDay = calendar.startOfDay(for: date)
-        let weekday = calendar.component(.weekday, from: startOfDay) // 1 == Sunday
-        let daysSinceSunday = (weekday + 6) % 7
-        let thisSunday = calendar.date(byAdding: .day, value: -daysSinceSunday, to: startOfDay) ?? startOfDay
-        return calendar.startOfDay(for: thisSunday)
+        WeeklyPickSync.sundayStart(for: date, calendar: calendar)
     }
 
     static func id(forAnchor anchor: Date) -> String {
@@ -92,14 +88,15 @@ enum WeeklyNotificationScheduler {
     // MARK: - Public entry points
 
     /// Onboarding "Enable notifications" tap: prompt, then reconcile if granted.
-    /// Always invokes `completion` (with `false` on denial) so the onboarding UI can advance.
+    /// Always invokes `completion` (with `false` on denial) so the onboarding UI can advance —
+    /// on the main thread, since iOS calls back on a background one and the caller updates UI.
     static func requestAuthorizationAndReconcile(now: Date = Date(), completion: ((Bool) -> Void)? = nil) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, _ in
             guard granted else {
-                completion?(false)
+                DispatchQueue.main.async { completion?(false) }
                 return
             }
-            reconcile(now: now) { completion?(true) }
+            reconcile(now: now) { DispatchQueue.main.async { completion?(true) } }
         }
     }
 

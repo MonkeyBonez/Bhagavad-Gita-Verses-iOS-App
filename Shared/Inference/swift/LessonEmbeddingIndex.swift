@@ -33,8 +33,16 @@ final class LessonEmbeddingIndex {
         } catch { return nil }
     }
     deinit { buffer.deallocate() }
-    func text(forIndex i: Int) -> String { texts[i] }
-    func id(forIndex i: Int) -> Int32 { ids[i] }
+    // Bounds-checked for the same reason as `vector(forIndex:)`: a stale lesson index must
+    // degrade, not trap.
+    func text(forIndex i: Int) -> String? {
+        guard texts.indices.contains(i) else { return nil }
+        return texts[i]
+    }
+    func id(forIndex i: Int) -> Int32? {
+        guard ids.indices.contains(i) else { return nil }
+        return ids[i]
+    }
     var dim: Int { _dim }
     var count: Int { _count }
     func topK(query: [Float], k: Int = 10) -> [(index: Int, score: Float)] {

@@ -12,8 +12,19 @@ struct WeeklyProgressTests {
         return WeeklyProgress.anchor(for: cal.date(byAdding: .day, value: -7 * w, to: cur)!)
     }
 
-    @Test func anchorMatchesWeeklyPickSync() {
-        #expect(WeeklyProgress.anchor(for: now) == Int(WeeklyPickSync.sundayStart(for: now).timeIntervalSince1970))
+    @Test func streakSurvivesTimeZoneChange() {
+        var ny = Calendar(identifier: .gregorian); ny.timeZone = TimeZone(identifier: "America/New_York")!
+        for zone in ["America/Los_Angeles", "Asia/Kolkata", "Pacific/Kiritimati", "Pacific/Pago_Pago"] {
+            var other = Calendar(identifier: .gregorian); other.timeZone = TimeZone(identifier: zone)!
+            // Raw local-midnight anchors, as older builds stored them.
+            let stored = (0..<5).map { w in
+                Int(WeeklyPickSync.sundayStart(for: now.addingTimeInterval(Double(-w) * 7 * 86400), calendar: ny).timeIntervalSince1970)
+            }
+            var opened = Set(stored.map(WeekID.canonical))
+            opened.insert(WeeklyProgress.anchor(for: now, calendar: other))
+            #expect(opened.count == 5)
+            #expect(WeeklyProgress.currentStreak(opened: opened, now: now, calendar: other) == 5)
+        }
     }
 
     @Test func recentEngagementIsOldestToNewestEndingAtCurrentWeek() {

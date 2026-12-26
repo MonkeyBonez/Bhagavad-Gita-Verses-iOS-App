@@ -1,7 +1,4 @@
 import Foundation
-#if canImport(FoundationModels)
-import FoundationModels
-#endif
 
 // MARK: - Context pack (grounding for the LLM)
 
@@ -20,6 +17,12 @@ struct VerseSceneContext {
     let chapterTheme: String
     /// Who is speaking / present in this passage.
     let speakers: String
+    /// V2 per-lesson scene-setter (`lessons_context.json`) — richer and lesson-specific,
+    /// where `scene` is only per-chapter. Preferred for the prompt's source note.
+    let lessonContext: String?
+    /// V2 verses→lesson bridge: why this lesson follows from these verses. Grounds the
+    /// model in the lesson's actual reasoning instead of letting it invent a connection.
+    let lessonWhy: String?
 }
 
 /// Supplies the scene context for any chapter. Compact, on-device, no network — enough
@@ -53,10 +56,12 @@ enum GitaSceneProvider {
         18: ("Freedom through surrender", "Krishna's closing summation: do your own duty, release the results.", "Krishna to Arjuna"),
     ]
 
-    static func context(chapter: Int, verse: Int, verseText: String, lesson: String?) -> VerseSceneContext {
+    static func context(chapter: Int, verse: Int, verseText: String, lesson: String?,
+                        lessonContext: String? = nil, lessonWhy: String? = nil) -> VerseSceneContext {
         let c = chapters[chapter] ?? ("A teaching from the Gita", "Krishna counsels Arjuna.", "Krishna to Arjuna")
         return VerseSceneContext(chapter: chapter, verse: verse, verseText: verseText,
-                                 lesson: lesson, scene: c.scene, chapterTheme: c.theme, speakers: c.speakers)
+                                 lesson: lesson, scene: c.scene, chapterTheme: c.theme, speakers: c.speakers,
+                                 lessonContext: lessonContext, lessonWhy: lessonWhy)
     }
 }
 
@@ -65,9 +70,10 @@ enum GitaSceneProvider {
 enum ExplainerAvailability: Equatable {
     /// On-device generation works — `explain` streams a model response.
     case available
-    /// On-device generation isn't available here (older OS, ineligible device, Apple Intelligence
-    /// off, model still downloading). The associated string is a short human-readable note; the
-    /// feature still degrades gracefully — `explain` streams the mapped lesson instead of failing.
+    /// On-device generation isn't available here (device below the RAM tier, or the bundled
+    /// weights weren't fetched into this build). The associated string is a short human-readable
+    /// note; the feature still degrades gracefully — `explain` streams the mapped lesson instead
+    /// of failing.
     case fallback(String)
 }
 
@@ -78,39 +84,55 @@ protocol VerseExplainer {
     func explain(_ context: VerseSceneContext, userSituation: String?) -> AsyncThrowingStream<String, Error>
 }
 
-/// Picks the on-device explainer for this device via `ExplainerTier` (hardware-tiered):
-/// Foundation Models on Apple-Intelligence devices, an MLX small-LLM on 6/4 GB devices, and the
-/// stub everywhere else. Returns the Foundation Models backend only when it reports `.available`
-/// at runtime, and the MLX backend only when its package is linked — so callers never hold an
-/// explainer whose `explain` would throw, and the graceful lesson fallback stays reachable.
+/// Locates the bundled MLX model weights inside the app bundle.
+enum BundledExplainerModel {
+    /// The folder name shipped as a folder reference in the app target (see `add_bundled_model.rb`).
+    static let folderName = "Llama-3.2-3B-Instruct-4bit"
+
+    /// Files that must all be present for the model to load. The weights are checked explicitly:
+    /// the small config/tokenizer files can outlive `model.safetensors` (it is the 1.8 GB file
+    /// that gets cleaned up), and a folder like that must not count as a usable model.
+    static let requiredFiles = ["config.json", "tokenizer.json", "tokenizer_config.json", "model.safetensors"]
+
+    /// The model directory, but only when it is complete, so the factory can degrade to the
+    /// stub rather than handing back an explainer that fails on first load.
+    static var url: URL? {
+        guard let dir = Bundle.main.url(forResource: folderName, withExtension: nil),
+              isComplete(dir) else { return nil }
+        return dir
+    }
+
+    static func isComplete(_ dir: URL) -> Bool {
+        requiredFiles.allSatisfy {
+            FileManager.default.fileExists(atPath: dir.appendingPathComponent($0).path)
+        }
+    }
+}
+
+/// Picks the on-device explainer for this device via `ExplainerTier`: the bundled MLX
+/// Llama-3.2-3B on 6 GB-class devices and up, the stub everywhere else. Returns the MLX backend
+/// only when its package is linked *and* the weights were fetched into the bundle — so callers
+/// never hold an explainer whose `explain` would throw, and the graceful lesson fallback stays
+/// reachable.
 enum VerseExplainerFactory {
     static func make() -> VerseExplainer {
         switch ExplainerTier.recommended() {
-        case .foundationModels:
-            #if canImport(FoundationModels)
-            if #available(iOS 26.0, *) {
-                let fm = FoundationModelsVerseExplainer()
-                if case .available = fm.availability { return fm }
-            }
-            #endif
-            // Claimed available but not actually usable → an 8 GB device can still run the large MLX model.
-            return mlx(large: true)
-        case .mlxLarge:
-            return mlx(large: true)
-        case .mlxSmall:
-            return mlx(large: false)
+        case .mlx:
+            return mlx()
         case .stub:
             return StubVerseExplainer()
         }
     }
 
-    /// The MLX backend when its package is linked into this target; otherwise the stub.
-    private static func mlx(large: Bool) -> VerseExplainer {
+    /// The MLX backend when its package is linked *and* the bundled weights are present;
+    /// otherwise the stub.
+    private static func mlx() -> VerseExplainer {
         #if canImport(MLXLLM)
-        return large ? MLXVerseExplainer.large() : MLXVerseExplainer.small()
-        #else
-        return StubVerseExplainer()
+        if let url = BundledExplainerModel.url {
+            return MLXVerseExplainer.bundled(url)
+        }
         #endif
+        return StubVerseExplainer()
     }
 }
 
@@ -174,16 +196,22 @@ enum ExplanationPrompt {
     - Be concrete and practical. No preaching, no religious jargon, no "thou".
     - 2–3 short sentences, plain modern English, addressed to "you".
     - Do not retell the scripture's story or name its characters. Do not quote the verse or mention chapter and verse numbers. No sign-off.
+    - If a "Why it follows" note is provided, build on that reasoning; do not invent a different bridge to the source.
     """
 
     /// The lesson is the headline; the verse appears only as a do-not-quote source note so the
-    /// model stays grounded without narrating Arjuna and Krishna at the reader.
+    /// model stays grounded without narrating Arjuna and Krishna at the reader. When the corpus
+    /// ships a `why` bridge, it goes in right after the headline — that reasoning is what keeps
+    /// the explanation tied to *this* lesson instead of drifting into generic advice.
     static func lessonPrompt(_ c: VerseSceneContext, userSituation: String?) -> String {
         let headline = (c.lesson?.isEmpty == false) ? c.lesson! : c.verseText
-        var p = """
-        The lesson: "\(headline)"
-        (Source, do not quote or retell: Gita \(c.chapter):\(c.verse), \(c.speakers) — \(c.scene))
-        """
+        var p = "The lesson: \"\(headline)\""
+        if let why = c.lessonWhy, !why.isEmpty {
+            p += "\nWhy it follows from the source: \"\(why)\""
+        }
+        // The per-lesson scene-setter beats the per-chapter one when the corpus ships it.
+        let sceneNote = (c.lessonContext?.isEmpty == false) ? c.lessonContext! : c.scene
+        p += "\n(Source, do not quote or retell: Gita \(c.chapter):\(c.verse), \(c.speakers) — \(sceneNote))"
         if let s = userSituation?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty {
             p += "\n\nThe reader came here feeling / seeking: \"\(s)\""
             p += "\n\nWrite the connection: how this lesson meets their moment, and what it asks of them today."
@@ -206,67 +234,26 @@ enum ExplanationPrompt {
     }
 }
 
-// MARK: - Stub fallback (older OS / model unavailable)
+// MARK: - Stub fallback (device below the RAM tier / weights not bundled)
 
-/// Used when no on-device model is available. Returns the lesson (or verse) with a short frame,
-/// so the feature degrades gracefully instead of disappearing.
+/// Used when no on-device model is available. Returns the lesson (or verse), so the feature
+/// degrades gracefully instead of disappearing.
 struct StubVerseExplainer: VerseExplainer {
     var availability: ExplainerAvailability {
-        .fallback("On-device explanations need Apple Intelligence — here's the heart of this verse.")
+        .fallback("This device can't run the on-device model — here's the heart of this verse.")
     }
 
     func explain(_ context: VerseSceneContext, userSituation: String?) -> AsyncThrowingStream<String, Error> {
         AsyncThrowingStream { continuation in
             let base = context.lesson ?? context.verseText
             continuation.yield(base)
+            // The corpus `why` is a real explanation of how the verses reach this lesson, so
+            // the offline floor can say more than the one-liner. Snapshots replace rather than
+            // append, so yield the whole text, not just the addition.
+            if let why = context.lessonWhy, !why.isEmpty {
+                continuation.yield(base + "\n\n" + why)
+            }
             continuation.finish()
         }
     }
 }
-
-// MARK: - Foundation Models backend (on-device LLM, iOS 26+)
-
-#if canImport(FoundationModels)
-@available(iOS 26.0, *)
-struct FoundationModelsVerseExplainer: VerseExplainer {
-    var availability: ExplainerAvailability {
-        switch SystemLanguageModel.default.availability {
-        case .available:
-            return .available
-        case .unavailable(let reason):
-            return .fallback(Self.describe(reason))
-        }
-    }
-
-    func explain(_ context: VerseSceneContext, userSituation: String?) -> AsyncThrowingStream<String, Error> {
-        AsyncThrowingStream { continuation in
-            let task = Task {
-                do {
-                    let style = ExplanationPromptStyle.current
-                    let session = LanguageModelSession(instructions: ExplanationPrompt.instructions(for: style))
-                    // Lesson-first wants a tight paragraph; the looser cap is for the scene-grounded style.
-                    let options = GenerationOptions(temperature: 0.5,
-                                                    maximumResponseTokens: style == .lesson ? 160 : 220)
-                    let prompt = ExplanationPrompt.prompt(context, userSituation: userSituation, style: style)
-                    for try await snapshot in session.streamResponse(to: prompt, options: options) {
-                        continuation.yield(snapshot.content)   // cumulative text
-                    }
-                    continuation.finish()
-                } catch {
-                    continuation.finish(throwing: error)
-                }
-            }
-            continuation.onTermination = { _ in task.cancel() }
-        }
-    }
-
-    private static func describe(_ reason: SystemLanguageModel.Availability.UnavailableReason) -> String {
-        switch reason {
-        case .deviceNotEligible:          return "This device doesn't support on-device intelligence."
-        case .appleIntelligenceNotEnabled:return "Turn on Apple Intelligence in Settings to enable explanations."
-        case .modelNotReady:              return "The on-device model is still downloading. Try again shortly."
-        @unknown default:                 return "On-device model unavailable."
-        }
-    }
-}
-#endif

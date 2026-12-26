@@ -6,21 +6,42 @@ import Foundation
 ///
 /// This is what lets the explanation surface ground itself in the lesson (and what the
 /// stub streams when no on-device model is available) instead of receiving `lesson: nil`.
+/// `lessons_context.json` adds the V2 per-lesson `context`/`why` at the same index.
 enum VerseLessonMap {
-    private static let store: (map: [String: Int], lessons: LessonTextsIndex?) = {
+    private static let store: (map: [String: Int], lessons: LessonTextsIndex?, contexts: LessonContextIndex?) = {
         var map: [String: Int] = [:]
         if let url = Bundle.main.url(forResource: "verse_to_lesson", withExtension: "json"),
            let data = try? Data(contentsOf: url),
            let parsed = try? JSONSerialization.jsonObject(with: data) as? [String: Int] {
             map = parsed
         }
-        return (map, LessonTextsIndex())
+        let lessons = LessonTextsIndex()
+        // Misalignment defense: a partially synced context file would attach the wrong
+        // reasoning to a lesson, which is worse than shipping none. Drop it unless the row
+        // counts agree — the assets are generated in lockstep, so a mismatch means a bad sync.
+        var contexts = LessonContextIndex()
+        if let c = contexts, let l = lessons, c.count != l.count { contexts = nil }
+        return (map, lessons, contexts)
     }()
 
+    private static func index(chapter: Int, verse: Int) -> Int? {
+        store.map["\(chapter):\(verse)"]
+    }
+
     static func lesson(chapter: Int, verse: Int) -> String? {
-        guard let lessons = store.lessons,
-              let idx = store.map["\(chapter):\(verse)"],
-              idx >= 0, idx < lessons.count else { return nil }
-        return lessons.text(forIndex: idx)
+        guard let idx = index(chapter: chapter, verse: verse) else { return nil }
+        return store.lessons?.text(forIndex: idx)   // bounds-checked accessor
+    }
+
+    /// The V2 scene-setter for this verse's lesson, if shipped.
+    static func lessonContext(chapter: Int, verse: Int) -> String? {
+        guard let idx = index(chapter: chapter, verse: verse) else { return nil }
+        return store.contexts?.context(forIndex: idx)
+    }
+
+    /// The V2 verses→lesson bridge for this verse's lesson, if shipped.
+    static func lessonWhy(chapter: Int, verse: Int) -> String? {
+        guard let idx = index(chapter: chapter, verse: verse) else { return nil }
+        return store.contexts?.why(forIndex: idx)
     }
 }

@@ -4,23 +4,31 @@ import UserNotifications
 
 @main
 struct BhagavadGitaApp: App {
-    @Environment(\.openURL) var openURL
     @Environment(\.scenePhase) private var scenePhase
     let quoteModel: QuoteModel
-    let deeplinkCoordinator = DeeplinkCoordinator()
+    private let notificationTaps: NotificationTapRouter
 
     init() {
         // 1) Move data from standard defaults → App Group so widgets can see it on first run
         AppGroupMigration.migrateStandardToAppGroupIfNeeded()
-        // 2) Ensure legacy weekly pick is migrated BEFORE any consumers compute/read the pick
+        // 2) Drop lesson-index state left over from an older corpus. Must run AFTER the App
+        //    Group migration: import the legacy history first, then invalidate it — the reverse
+        //    order would reset an empty store and then import stale indices on top.
+        LessonCorpusMigration.resetStaleLessonStateIfNeeded()
+        // 3) Ensure legacy weekly pick is migrated BEFORE any consumers compute/read the pick
         WeeklyPickSync.migrateLegacyAnchorIfNeeded()
-        self.quoteModel = QuoteModel()
+        let quoteModel = QuoteModel()
+        self.quoteModel = quoteModel
+        // Must be registered before launch finishes, or the tap that launched the app is lost.
+        let notificationTaps = NotificationTapRouter { Self.open($0, in: quoteModel) }
+        self.notificationTaps = notificationTaps
+        UNUserNotificationCenter.current().delegate = notificationTaps
     }
 
     var body: some Scene {
         WindowGroup {
             RootContent(quoteModel: quoteModel)
-                .onOpenURL(perform: {handleUrl($0)})
+                .onOpenURL { Self.open($0, in: quoteModel) }
                 .onAppear { handleForegroundTick() }
                 .onChange(of: scenePhase) { _, newPhase in
                     // Cover warm foregrounds: .onAppear fires once per view lifetime, so a
@@ -38,28 +46,17 @@ struct BhagavadGitaApp: App {
         refreshWidgetsIfNewWeek()
     }
 
-    private func handleUrl(_ url: URL) {
-        let action = deeplinkCoordinator.handleDeeplink(url)
-        switch action {
+    /// The single entry point for widgets, the control/App Intent, links and notification taps.
+    private static func open(_ url: URL, in quoteModel: QuoteModel) {
+        switch DeeplinkCoordinator().handleDeeplink(url) {
         case .none:
-            break
+            return
         case .quoteOfTheDay:
-            setToQuoteOfDay()
-            WeeklyNotificationScheduler.reconcileOnAppOpen()
+            quoteModel.setToVerseOfDay()
         case .openVerse(let chapter, let verse):
-            openSpecificVerse(chapter: chapter, verse: verse)
-            WeeklyNotificationScheduler.reconcileOnAppOpen()
+            quoteModel.setToChapterVerse(chapter: chapter, verse: verse)
         }
-    }
-
-    private func setToQuoteOfDay() {
-        quoteModel.viewingBookmarkedDisable()
-        quoteModel.setToVerseOfDay()
-    }
-
-    private func openSpecificVerse(chapter: Int, verse: Int) {
-        quoteModel.viewingBookmarkedDisable()
-        quoteModel.setToChapterVerse(chapter: chapter, verse: verse)
+        WeeklyNotificationScheduler.reconcileOnAppOpen()
     }
 
     // MARK: - Safety: reload widgets on first app open after midnight

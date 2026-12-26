@@ -22,7 +22,7 @@ public enum DefaultsKeys {
     /// Obsolete one-shot flag from the superseded v2 notification migration.
     /// Actively deleted during notification reconcile; kept so cleanup targets the exact key.
     public static let legacyNotifMigratedV2 = "notif_migrated_v2"
-    /// Whether onboarding has been completed.
+    /// Whether onboarding has been completed. Stored as `Bool`; absent = not completed.
     public static let onboardingCompleted = "onboarding_completed_v1"
     /// Timestamp of the last widget-timeline refresh anchor.
     public static let lastWidgetRefreshAnchorTs = "last_widget_refresh_anchor_ts"
@@ -31,9 +31,14 @@ public enum DefaultsKeys {
     /// One-shot flag for the corrected v2 App Group migration.
     public static let appGroupMigratedV2 = "app_group_migrated_v2"
     /// Developer override forcing the on-device explanation backend, for on-device A/B
-    /// testing. Values: "fm" | "3b" | "1.5b" | "stub". Absent = automatic device tiering
-    /// (`ExplainerTier.recommended`). Not surfaced in UI; set via a debug affordance.
+    /// testing. Values: "3b" (bundled MLX Llama-3.2-3B) | "stub". Absent = automatic device
+    /// tiering (`ExplainerTier.recommended`). Not surfaced in UI; set via a debug affordance.
     public static let explainerBackendOverride = "explainer_backend_override"
+    /// Marks which lesson corpus the stored lesson-index-keyed state belongs to. Compared
+    /// against `LessonCorpusMigration.currentVersion`; a mismatch triggers a one-shot reset
+    /// of that state (`weeklyShownHistory`), because lesson "ids" are array positions and do
+    /// not survive a corpus change. Verse-keyed state (bookmarks) is never touched.
+    public static let lessonCorpusVersion = "lesson_corpus_version"
     /// Prompt framing for the explanation surface. Values: "lesson" (lesson-first — the
     /// lesson is the subject, verse only its source) | "verse" (verse-first — explains the
     /// scene). Absent = lesson-first. Toggled via the debug menu for on-device comparison.

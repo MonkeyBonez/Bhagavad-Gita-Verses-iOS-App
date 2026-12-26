@@ -45,7 +45,12 @@ public final class LessonTextsIndex {
         }
     }
 
-    public func text(forIndex i: Int) -> String { texts[i] }
+    /// Bounds-checked: lesson "ids" are array positions, so an index that outlived a corpus
+    /// change (or a partially synced asset set) must degrade to nil rather than trap.
+    public func text(forIndex i: Int) -> String? {
+        guard texts.indices.contains(i) else { return nil }
+        return texts[i]
+    }
     public var count: Int { texts.count }
 }
 

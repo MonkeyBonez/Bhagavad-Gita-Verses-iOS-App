@@ -10,16 +10,8 @@ struct VerseView: View {
     
     @State var screenWidth = CGFloat(0)
     @State var screenHeight = CGFloat(0)
-    @State var footerVerseInfo: Verse
     
-    // Paging state
-    @State private var dataSource: [Int] = [] // global verse indices
-    @State private var scrollPosition: Int?
-    @State private var selectedGlobalIndex: Int = 0
-    @State private var introOpacity: CGFloat = 0.0
-    @State private var isIntroAnimating: Bool = false
-    @State private var isSwitchingDataSource: Bool = false
-    @State private var pendingIntroAfterCover: Bool = false
+    @State private var pager: VersePager
     // Guidance sheet state
     @State private var showGuidanceSheet: Bool = false
     @State private var showingEmotionWheel: Bool = false
@@ -27,14 +19,8 @@ struct VerseView: View {
     @State private var showingBookmarkList: Bool = false
     @State private var showingExplanation: Bool = false
     @State private var guidanceQuery: String = ""
-    @State private var guidanceTopK: Int = 3
-    @State private var guidanceRetrieveTopK: Int = 10
-    @State private var guidanceResults: [LessonResult] = []
-    @State private var isSearchingGuidance: Bool = false
+    @State private var guidance = GuidanceSearch()
     @State private var guidanceError: String? = nil
-    @State private var searchHelper: LessonSearchHelper? = nil
-    @State private var unitsIndex: LessonUnitsIndex? = LessonUnitsIndex()
-    @State private var isCentered: Bool = true
     
     let buttonClickPadding = 30.0
     private let fadeThreshold: CGFloat = 0.4
@@ -48,32 +34,17 @@ struct VerseView: View {
     init(dailyQuoteModel: QuoteModel = QuoteModel(), isExternalCoverPresented: Binding<Bool> = .constant(false)) {
         self._viewModel = State(initialValue: dailyQuoteModel)
         self._isExternalCoverPresented = isExternalCoverPresented
-        self._footerVerseInfo = State(initialValue: dailyQuoteModel.quote)
-        self._selectedGlobalIndex = State(initialValue: dailyQuoteModel.currentGlobalIndex)
-        self._scrollPosition = State(initialValue: dailyQuoteModel.currentGlobalIndex)
-        self._dataSource = State(initialValue: [])
+        self._pager = State(initialValue: VersePager(verseCount: dailyQuoteModel.totalVerseCount,
+                                                     index: dailyQuoteModel.currentGlobalIndex))
     }
     
     init(quote: String, author: String, chapter: Int, verse: Int, isExternalCoverPresented: Binding<Bool> = .constant(false)) {
-        let quoteModel = QuoteModel(quote: quote, author: author, chapter: chapter, verse: verse)
-        self._viewModel = State(initialValue: quoteModel)
-        self._isExternalCoverPresented = isExternalCoverPresented
-        self._footerVerseInfo = State(initialValue: quoteModel.quote)
-        self._selectedGlobalIndex = State(initialValue: quoteModel.currentGlobalIndex)
-        self._scrollPosition = State(initialValue: quoteModel.currentGlobalIndex)
-        self._dataSource = State(initialValue: [])
+        self.init(dailyQuoteModel: QuoteModel(quote: quote, author: author, chapter: chapter, verse: verse),
+                  isExternalCoverPresented: isExternalCoverPresented)
     }
     
-    private var isDisplayBookmarked: Bool {
-        if isSwitchingDataSource {
-            let verse = viewModel.verse(atGlobalIndex: selectedGlobalIndex)
-            return verse.bookmarked
-        }
-        return viewModel.bookmarked
-    }
-
     private var foregroundColor: Color {
-        colorScheme == .light ? AppColors.lightPeacock : isDisplayBookmarked ? AppColors.lavender : AppColors.parchment
+        colorScheme == .light ? AppColors.lightPeacock : viewModel.bookmarked ? AppColors.lavender : AppColors.parchment
     }
     
     private func foregroundColorForQuote(bookmarked: Bool) -> Color {
@@ -95,7 +66,11 @@ struct VerseView: View {
             VerseExplanationSheet(chapter: v.chapterNumber, verse: v.verseNumber,
                                   verseText: v.text,
                                   lesson: VerseLessonMap.lesson(chapter: v.chapterNumber,
-                                                                verse: v.verseNumber))
+                                                                verse: v.verseNumber),
+                                  lessonContext: VerseLessonMap.lessonContext(chapter: v.chapterNumber,
+                                                                              verse: v.verseNumber),
+                                  lessonWhy: VerseLessonMap.lessonWhy(chapter: v.chapterNumber,
+                                                                      verse: v.verseNumber))
         }
     }
 
@@ -139,7 +114,6 @@ struct VerseView: View {
             actionIcon(systemName: viewModel.bookmarked ? "bookmark.fill" : "bookmark")
         }, onTap: {
             let wasBookmarked = viewModel.bookmarked
-            let wasViewingBookmarked = viewModel.viewingBookmarked
             viewModel.bookmarkTapped()
             if !wasBookmarked {
                 // Added a bookmark; skip soft haptic if this is the very first bookmark
@@ -150,18 +124,13 @@ struct VerseView: View {
                 else{
                     triggerStrongBookmarkHaptic()
                 }
-            } else if wasViewingBookmarked {
-                viewModel.viewingBookmarkedDisable()
-                rebuildDataSource()
-                selectedGlobalIndex = viewModel.currentGlobalIndex
-                scrollPosition = selectedGlobalIndex
             }
         })
     }
     
     private var viewBookmarkedView: some View {
         AnimatedTap(content: {
-            actionIcon(systemName: viewModel.viewingBookmarked ? "book.pages.fill" : "book.pages")
+            actionIcon(systemName: "book.pages")
                 .foregroundStyle(viewModel.hasBookmarks ? foregroundColor : .clear)
                 .symbolEffect(.bounce, value: viewModel.viewBookmarkAddIndicator)
         }, onTap: {
@@ -169,10 +138,6 @@ struct VerseView: View {
                 showingBookmarkList = true
             }
         })
-    }
-
-    private var canToggleBookmarkMode: Bool {
-        isCentered && !isIntroAnimating && !isSwitchingDataSource
     }
 
     #if DEBUG
@@ -228,9 +193,7 @@ struct VerseView: View {
             // next time an explanation sheet is opened. Not compiled into release builds.
             Section("Explainer backend (debug)") {
                 debugBackendButton("Auto (device tier)", nil)
-                debugBackendButton("Foundation Models", "fm")
                 debugBackendButton("Llama-3.2-3B", "3b")
-                debugBackendButton("Qwen2.5-1.5B", "1.5b")
                 debugBackendButton("Stub (lesson only)", "stub")
             }
             // Prompt framing A/B (see ExplanationPromptStyle). Lesson-first is the default:
@@ -246,12 +209,8 @@ struct VerseView: View {
         .fullScreenCover(isPresented: $showGuidanceSheet) {
             JournalSheetView(
                 query: $guidanceQuery,
-                topK: $guidanceTopK,
-                retrieveTopK: $guidanceRetrieveTopK,
-                isSearching: isSearchingGuidance,
-                errorText: guidanceError,
-                results: guidanceResults,
-                onSearch: { runGuidanceSearch() },
+                isSearching: guidance.isSearching,
+                onSearch: { runGuidanceSearch(text: guidanceQuery) },
                 onClose: { showGuidanceSheet = false }
             )
         }
@@ -279,19 +238,10 @@ struct VerseView: View {
                     showingBookmarkList = false
                     // Navigate to the tapped bookmark after the sheet dismisses
                     DispatchQueue.main.async {
-                        // Ensure data source contains all verses so we can jump anywhere
-                        if !viewModel.viewingBookmarked { rebuildDataSource() }
                         let current = viewModel.currentGlobalIndex
-                        if idx == current {
-                            // No animation if already at target
-                            selectedGlobalIndex = current
-                            scrollPosition = current
-                        } else if idx > current {
-                            // Moving forward: animate from start side (target scrolls in appropriately)
-                            animateTowardsVerseFromStart(globalIndex: idx)
-                        } else {
-                            // Moving backward or to earlier verse: keep existing animation style
-                            animateTowardsVerse(globalIndex: idx)
+                        if idx != current {
+                            // Page in the direction of travel
+                            pager.navigate(to: idx, approach: idx > current ? .fromBehind : .fromAhead)
                         }
                     }
                 },
@@ -302,38 +252,6 @@ struct VerseView: View {
         }
     }
     
-    private func toggleBookmarkedOnly() {
-        guard canToggleBookmarkMode else { return }
-        isSwitchingDataSource = true
-        let currentIndex = selectedGlobalIndex
-        viewModel.viewingBookmarkedTapped()
-        rebuildDataSource()
-        var targetIndex = currentIndex
-        if viewModel.viewingBookmarked {
-            // Map to nearest bookmarked verse to the currently visible global index
-            if let nearest = dataSource.min(by: { abs($0 - currentIndex) < abs($1 - currentIndex) }) {
-                targetIndex = nearest
-            } else if let first = dataSource.first {
-                targetIndex = first
-            }
-        }
-        var txn = Transaction()
-        txn.disablesAnimations = true
-        withTransaction(txn) {
-            selectedGlobalIndex = targetIndex
-            scrollPosition = targetIndex
-        }
-        viewModel.setCurrentByGlobalIndex(targetIndex)
-        setFooterQuoteAfterQuoteChange()
-        DispatchQueue.main.async {
-            self.isSwitchingDataSource = false
-        }
-    }
-
-    private func setFooterQuoteAfterQuoteChange() {
-        footerVerseInfo = viewModel.quote
-    }
-
     private func triggerSoftBookmarkHaptic() {
         let generator = UIImpactFeedbackGenerator(style: .soft)
         generator.prepare()
@@ -364,29 +282,6 @@ struct VerseView: View {
         }
     }
     
-    private func rebuildDataSource() {
-        if viewModel.viewingBookmarked {
-            dataSource = viewModel.bookmarkedGlobalIndices
-        } else {
-            dataSource = Array(0..<viewModel.totalVerseCount)
-        }
-    }
-    
-    // Display indices equals the data source (no transient items)
-    private func displayIndices() -> [Int] { dataSource }
-    
-    private func goToPrevious() {
-        guard let currentIdx = dataSource.firstIndex(of: selectedGlobalIndex), currentIdx > 0 else { return }
-        let target = dataSource[currentIdx - 1]
-        scrollPosition = target
-    }
-    
-    private func goToNext() {
-        guard let currentIdx = dataSource.firstIndex(of: selectedGlobalIndex), currentIdx + 1 < dataSource.count else { return }
-        let target = dataSource[currentIdx + 1]
-        scrollPosition = target
-    }
-    
     private func quoteFooterView(quote: Verse) -> some View {
         VStack(spacing: -1) {
             Text(viewModel.author)
@@ -406,8 +301,6 @@ struct VerseView: View {
             let distanceFromCenter = abs(dx) / max(screenWidth, 1)
             let normalized = min(distanceFromCenter / fadeThreshold, 1)
             let opacity = max(0, 1.0 - easeInOut01(normalized))
-            let isCurrent = (globalIndex == selectedGlobalIndex)
-            let centeredNow = abs(dx) < 0.5
             VStack(spacing: 16) {
                 Text(verse.text)
                     .font(.custom(Fonts.verseFontName, size: 30))
@@ -421,25 +314,13 @@ struct VerseView: View {
             .padding(25)
             .padding(.bottom, 144) // leave toolbar area free
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(
-                Group {
-                    if isCurrent {
-                        Color.clear
-                            .onChange(of: centeredNow) { _, newValue in
-                                if newValue != isCentered { isCentered = newValue }
-                            }
-                    } else {
-                        Color.clear
-                    }
-                }
-            )
         }
         .containerRelativeFrame(.horizontal)
         .id(globalIndex)
     }
     
     var background: some View {
-        colorScheme == .light ? (isDisplayBookmarked ? AppColors.lavender.linearGradient : AppColors.parchment.linearGradient) : AppColors.peacockBackground
+        colorScheme == .light ? (viewModel.bookmarked ? AppColors.lavender.linearGradient : AppColors.parchment.linearGradient) : AppColors.peacockBackground
     }
     
     var body: some View {
@@ -449,7 +330,7 @@ struct VerseView: View {
             // Wrap the horizontal scroll in a full-screen content shape to capture drags anywhere
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
-                    ForEach(displayIndices(), id: \.self) { index in
+                    ForEach(0..<pager.verseCount, id: \.self) { index in
                         quotePage(globalIndex: index)
                     }
                 }
@@ -460,34 +341,30 @@ struct VerseView: View {
                 SpatialTapGesture()
                     .onEnded { value in
                         if value.location.x < screenWidth / 2 {
-                            goToPrevious()
+                            pager.goToPrevious()
                         } else {
-                            goToNext()
+                            pager.goToNext()
                         }
                     }
             )
             .scrollTargetBehavior(.paging)
             .scrollIndicators(.hidden)
             .coordinateSpace(.named("scroll"))
-            .scrollPosition(id: $scrollPosition, anchor: .center)
-            .opacity(isSwitchingDataSource ? 0.0 : introOpacity)
+            .scrollPosition(id: $pager.scrollPosition, anchor: .center)
+            .opacity(pager.opacity)
             .background(
                 GeometryReader { geometry in
                     Color.clear
                         .onAppear {
                             screenWidth = geometry.size.width
                             screenHeight = geometry.size.height
-                            rebuildDataSource()
                         }
                 }
             )
-            .onChange(of: scrollPosition) { _, newValue in
-                if isIntroAnimating || isSwitchingDataSource { return }
-                if let newValue = newValue {
-                    selectedGlobalIndex = newValue
-                    viewModel.setCurrentByGlobalIndex(newValue)
-                    setFooterQuoteAfterQuoteChange()
-                }
+            .onChange(of: pager.scrollPosition) { _, newValue in
+                guard !pager.isAnimating, let newValue else { return }
+                pager.didScroll(to: newValue)
+                viewModel.setCurrentByGlobalIndex(newValue)
             }
             VStack {
                 headerActionView
@@ -505,58 +382,49 @@ struct VerseView: View {
             .ignoresSafeArea()
             
         }
-        .allowsHitTesting(!isIntroAnimating && !isSwitchingDataSource)
+        .allowsHitTesting(!pager.isAnimating)
         .onChange(of: scenePhase) { oldPhase, newPhase in
             viewModel.scenePhaseChange(from: oldPhase, to: newPhase)
             // Do not dismiss presentations while guidance covers are shown
-            if isExternalCoverPresented || showGuidanceSheet || showingEmotionWheel || showingColorPicker || showingBookmarkList { return }
+            if isExternalCoverPresented || showGuidanceSheet || showingEmotionWheel || showingColorPicker || showingBookmarkList || showingExplanation { return }
             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
                let window = windowScene.windows.first {
                 window.rootViewController?.dismiss(animated: false)
             }
         }
-        // Respond to external mode changes (e.g., deeplink resets)
-        .onChange(of: viewModel.bookmarkedOnlyMode) { _, _ in
-            if isIntroAnimating || isSwitchingDataSource { return }
-            rebuildDataSource()
-            selectedGlobalIndex = viewModel.currentGlobalIndex
-            scrollPosition = selectedGlobalIndex
-        }
         // Respond to external verse changes (e.g., deeplink to quote of the day)
         .onChange(of: viewModel.quote) { _, _ in
-            if isIntroAnimating { return }
-            selectedGlobalIndex = viewModel.currentGlobalIndex
-            scrollPosition = selectedGlobalIndex
+            if !pager.isAnimating { pager.jump(to: viewModel.currentGlobalIndex) }
         }
         // Run intro animation when we arrive at verse-of-day via deeplink or cold start
         .onChange(of: viewModel.animateFromEndToken) { _, _ in
             if isExternalCoverPresented {
-                pendingIntroAfterCover = true
-                return
+                return   // the intro runs when the cover is dismissed
             }
-            let target = viewModel.currentGlobalIndex
-            animateTowardsVerse(globalIndex: target)
+            // The verse is changing underneath, so an open explanation would be for the wrong one.
+            showingExplanation = false
+            pager.navigate(to: viewModel.currentGlobalIndex)
         }
         .onChange(of: isExternalCoverPresented) { oldValue, newValue in
             // When an external cover (onboarding) is dismissed, run intro animation once
             if oldValue == true && newValue == false {
-                let target = viewModel.currentGlobalIndex
-                animateTowardsVerse(globalIndex: target)
-                pendingIntroAfterCover = false
+                pager.navigate(to: viewModel.currentGlobalIndex)
             }
         }
         .onAppear {
-            rebuildDataSource()
-            selectedGlobalIndex = viewModel.currentGlobalIndex
+            pager.onSettle = { [viewModel] in viewModel.setCurrentByGlobalIndex($0) }
             // Skip intro when an external cover (onboarding) is active
             if !isExternalCoverPresented {
-                DispatchQueue.main.async {
-                    let target = viewModel.currentGlobalIndex
-                    animateTowardsVerse(globalIndex: target)
-                }
-            } else {
-                pendingIntroAfterCover = true
+                DispatchQueue.main.async { pager.navigate(to: viewModel.currentGlobalIndex) }
             }
+        }
+        .alert("Guidance isn't available", isPresented: Binding(
+            get: { guidanceError != nil },
+            set: { if !$0 { guidanceError = nil } }
+        )) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(guidanceError ?? "")
         }
         .onAppear { showingEmotionWheel = false }
         .onAppear { showingColorPicker = false }
@@ -571,180 +439,23 @@ struct VerseView: View {
     VerseView(quote: quote, author: author, chapter: chapter, verse: verse)
 }
 
-// MARK: - Intro animation
+// MARK: - Guidance search
 extension VerseView {
-    // Animate away from the current verse by paging backwards
-    func animateAwayFromCurrentBackwards(pages: Int = 7) {
-        guard !dataSource.isEmpty, !isIntroAnimating else { return }
-        // Use the currently displayed index to avoid mismatch with view model on first call
-        let currentDisplayed = selectedGlobalIndex
-        guard let currentPos = dataSource.firstIndex(of: currentDisplayed) else { return }
-        let targetPos = max(currentPos - max(1, pages), 0)
-        let backwardIndex = dataSource[targetPos]
-        guard backwardIndex != currentDisplayed else { return }
-        isIntroAnimating = true
-        let duration: Double = 0.8
-        // Start visible, end invisible
-        introOpacity = 1.0
-        // Separate transactions to ensure scroll commits on first call
-        DispatchQueue.main.async {
-            withAnimation(.easeIn(duration: duration)) {
-                introOpacity = 0.0
-            }
-            var txn = Transaction()
-            txn.animation = .easeIn(duration: duration)
-            withTransaction(txn) {
-                scrollPosition = backwardIndex
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
-                // Sync model state to the new position and re-enable interactions
-                self.selectedGlobalIndex = backwardIndex
-                self.viewModel.setCurrentByGlobalIndex(backwardIndex)
-                self.setFooterQuoteAfterQuoteChange()
-                self.isIntroAnimating = false
-            }
-        }
-    }
-
-    // Animate towards a target verse (same feel as app startup animation)
-    func animateTowardsVerse(globalIndex target: Int, pagesAhead: Int = 5) {
-        guard !dataSource.isEmpty, !isIntroAnimating else { return }
-        // Find target's position within dataSource; fall back to nearest by distance
-        let targetPos: Int = dataSource.firstIndex(of: target)
-            ?? dataSource.enumerated().min(by: { abs($0.element - target) < abs($1.element - target) })?.offset
-            ?? 0
-        let aheadPos = min(targetPos + max(1, pagesAhead), dataSource.count - 1)
-        let aheadIndex = dataSource[aheadPos]
-        guard aheadIndex != target else {
-            // Already at the end, just set to target without animation
-            selectedGlobalIndex = target
-            viewModel.setCurrentByGlobalIndex(target)
-            setFooterQuoteAfterQuoteChange()
-            return
-        }
-        isIntroAnimating = true
-        let duration: Double = 0.8
-        let extraOpacityDuration = 0.1
-        // Phase 1: jump ahead without animation
-        DispatchQueue.main.async {
-            var txn = Transaction()
-            txn.disablesAnimations = true
-            withTransaction(txn) {
-                scrollPosition = aheadIndex
-            }
-            // Phase 2: animate back to the target verse
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                withAnimation(.spring(duration: duration, bounce: 0.15)) {
-                    scrollPosition = target
-                }
-                withAnimation(.easeInOut(duration: duration + extraOpacityDuration)) {
-                    introOpacity = 1.0
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + duration + extraOpacityDuration) {
-                    selectedGlobalIndex = target
-                    viewModel.setCurrentByGlobalIndex(target)
-                    setFooterQuoteAfterQuoteChange()
-                    isIntroAnimating = false
-                }
-            }
-        }
-    }
-
-    // Animate towards a target verse from the start side (jump behind, then page forward)
-    func animateTowardsVerseFromStart(globalIndex target: Int, pagesBehind: Int = 5) {
-        guard !dataSource.isEmpty, !isIntroAnimating else { return }
-        // Find target's position within dataSource; fall back to nearest by distance
-        let targetPos: Int = dataSource.firstIndex(of: target)
-            ?? dataSource.enumerated().min(by: { abs($0.element - target) < abs($1.element - target) })?.offset
-            ?? 0
-        let behindPos = max(targetPos - max(1, pagesBehind), 0)
-        let behindIndex = dataSource[behindPos]
-        guard behindIndex != target else {
-            // Already at the start, just set to target without animation
-            selectedGlobalIndex = target
-            viewModel.setCurrentByGlobalIndex(target)
-            setFooterQuoteAfterQuoteChange()
-            return
-        }
-        isIntroAnimating = true
-        let duration: Double = 0.8
-        let extraOpacityDuration = 0.1
-        // Phase 1: jump behind without animation
-        DispatchQueue.main.async {
-            var txn = Transaction()
-            txn.disablesAnimations = true
-            withTransaction(txn) {
-                scrollPosition = behindIndex
-            }
-            // Phase 2: animate forward to the target verse
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                withAnimation(.spring(duration: duration, bounce: 0.15)) {
-                    scrollPosition = target
-                }
-                withAnimation(.easeInOut(duration: duration + extraOpacityDuration)) {
-                    introOpacity = 1.0
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + duration + extraOpacityDuration) {
-                    selectedGlobalIndex = target
-                    viewModel.setCurrentByGlobalIndex(target)
-                    setFooterQuoteAfterQuoteChange()
-                    isIntroAnimating = false
-                }
-            }
-        }
-    }
-
-    private func runGuidanceSearch() {
-        guidanceError = nil
-        guidanceResults = []
-        // Close the sheet immediately on search tap
-        showGuidanceSheet = false
-        let text = guidanceQuery
-        runGuidanceSearch(text: text)
-    }
-
-    // Overload that executes the guidance flow for an arbitrary text (used by Emotion Wheel)
     private func runGuidanceSearch(text: String) {
-        guidanceError = nil
-        guidanceResults = []
+        showGuidanceSheet = false
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let normalized = trimmed.hasPrefix("query ") ? trimmed : ("query " + trimmed)
-        guard !trimmed.isEmpty else {
-            guidanceError = "Please enter some text."
-            return
-        }
-        if searchHelper == nil { searchHelper = LessonSearchHelper() }
-        guard let helper = searchHelper else {
-            guidanceError = "Failed to initialize search."
-            return
-        }
-        isSearchingGuidance = true
-        // Immediately animate away from current verse (backwards)
-        animateAwayFromCurrentBackwards()
-        let k = guidanceTopK
-        let rk = max(k, guidanceRetrieveTopK)
-        DispatchQueue.global(qos: .userInitiated).async {
-            let results = helper.search(text: normalized, topK: k, retrieveTopK: rk, doRerank: true)
-            DispatchQueue.main.async {
-                self.guidanceResults = results
-                self.isSearchingGuidance = false
-                // Weighted pick from top K (default 0.5/0.3/0.2)
-                if !results.isEmpty {
-                    let chosenOffset = LessonNavigationHelper.pickWeightedTopIndex(count: results.count)
-                    let chosen = results[chosenOffset]
-                    let rowIndex = Int(chosen.id)
-                    if self.unitsIndex == nil { self.unitsIndex = LessonUnitsIndex() }
-                    if let uidx = self.unitsIndex {
-                        let units = uidx.units(forEmbeddingIndex: rowIndex)
-                        // Navigate: pick a random UnitRange and animate towards it after away animation completes
-                        if let target = LessonNavigationHelper.pickRandomTarget(from: units) {
-                            let globalIdx = LessonNavigationHelper.globalIndex(forChapter: target.chapter, verse: target.verse)
-                            DispatchQueue.main.asyncAfter(deadline: .now() + LessonNavigationHelper.awayDuration) {
-                                self.animateTowardsVerse(globalIndex: globalIdx)
-                            }
-                        }
-                    }
-                }
+        guard !trimmed.isEmpty else { return }
+        let origin = pager.selectedIndex
+        // Page away immediately; the result pages back in
+        pager.animateAway()
+        Task {
+            if let target = await guidance.findVerse(for: trimmed) {
+                pager.navigate(to: target)
+            } else {
+                pager.navigate(to: origin)
+                // An alert can't present while the guidance screen is still closing
+                try? await Task.sleep(for: .seconds(0.8))
+                guidanceError = "Something went wrong finding a verse. Please try again."
             }
         }
     }

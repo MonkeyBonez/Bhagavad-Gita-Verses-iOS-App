@@ -1,9 +1,6 @@
 import Foundation
 
 public enum LessonNavigationHelper {
-    // Keep in sync with animation durations used in VerseView
-    public static let awayDuration: Double = 0.8
-
     public static func pickRandomTarget(from units: [UnitRange]) -> (chapter: Int, verse: Int)? {
         guard !units.isEmpty else { return nil }
         let idx = Int.random(in: 0..<units.count)

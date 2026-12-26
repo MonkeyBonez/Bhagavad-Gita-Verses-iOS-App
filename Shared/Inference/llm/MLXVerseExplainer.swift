@@ -9,11 +9,10 @@ import MLX
 import MLXLLM
 import MLXLMCommon
 
-/// On-device explainer backed by MLX-Swift running a 4-bit–quantized small LLM
-/// (Llama-3.2-3B on 6 GB-class devices, Qwen2.5-1.5B on 4 GB-class). Selected by
-/// `ExplainerTier` for devices without Apple Intelligence. The model is downloaded once
-/// (HuggingFace Hub) and cached in `ModelLoader`; generation streams *cumulative* text to
-/// match `FoundationModelsVerseExplainer`. Any load/inference failure degrades to the mapped
+/// On-device explainer backed by MLX-Swift running the 4-bit–quantized Llama-3.2-3B, whose
+/// weights are bundled in the app (loaded from a local directory — no network). Selected by
+/// `ExplainerTier` for 6 GB-class devices and up. The loaded model is cached in `ModelLoader`;
+/// generation streams *cumulative* text. Any load/inference failure degrades to the mapped
 /// lesson rather than surfacing an error — the same graceful floor as the stub.
 final class MLXVerseExplainer: VerseExplainer, Sendable {
     private let configuration: ModelConfiguration
@@ -24,8 +23,8 @@ final class MLXVerseExplainer: VerseExplainer, Sendable {
         self.loader = loader
     }
 
-    /// MLX runs on any Metal device (A12+, iOS 16+); the tier selector already decided this
-    /// backend is appropriate, so from the UI's perspective generation is available.
+    /// MLX runs on any Metal device (A12+); the tier selector already decided this backend is
+    /// appropriate and the weights are bundled, so from the UI's perspective generation is available.
     var availability: ExplainerAvailability { .available }
 
     func explain(_ context: VerseSceneContext, userSituation: String?) -> AsyncThrowingStream<String, Error> {
@@ -39,13 +38,11 @@ final class MLXVerseExplainer: VerseExplainer, Sendable {
                 do {
                     // Keep the Metal buffer cache small — matters on 6 GB devices under pressure.
                     MLX.GPU.set(cacheLimit: 20 * 1024 * 1024)
-                    // Surface first-run download progress in the stream (the UI renders the
-                    // latest snapshot, so these are replaced once real tokens arrive). Without
-                    // this, a ~1–2 GB fetch hides behind a bare spinner and reads as a hang.
-                    let container = try await loader.container(for: configuration) { pct in
-                        continuation.yield("Downloading the on-device model — \(pct)%\nThis happens once; after that, explanations are instant and offline.")
-                    }
+                    // First use loads ~1.8 GB of bundled weights from flash — a few seconds. The
+                    // UI renders the latest snapshot, so this note is replaced once tokens arrive;
+                    // without it the load hides behind a bare spinner and reads as a hang.
                     continuation.yield("Reading the verse…")
+                    let container = try await loader.container(for: configuration)
                     try await container.perform { (ctx: ModelContext) in
                         let input = try await ctx.processor.prepare(
                             input: UserInput(chat: [.system(system), .user(user)]))
@@ -76,28 +73,25 @@ final class MLXVerseExplainer: VerseExplainer, Sendable {
 }
 
 /// Caches one loaded `ModelContainer` per configuration so the weights aren't reloaded on
-/// every explanation. Actor-isolated to serialize concurrent first-loads into a single download.
+/// every explanation. Actor-isolated to serialize concurrent first-loads into a single load.
 actor ModelLoader {
     static let shared = ModelLoader()
     private var containers: [String: ModelContainer] = [:]
 
-    /// `progress` reports whole percentages (0–100) during a first-run Hub download; it isn't
-    /// called when the model is already cached on disk or in memory.
-    func container(for config: ModelConfiguration,
-                   progress: (@Sendable (Int) -> Void)? = nil) async throws -> ModelContainer {
+    func container(for config: ModelConfiguration) async throws -> ModelContainer {
         if let cached = containers[config.name] { return cached }
-        let container = try await LLMModelFactory.shared.loadContainer(configuration: config) { p in
-            progress?(Int(p.fractionCompleted * 100))
-        }
+        let container = try await LLMModelFactory.shared.loadContainer(configuration: config)
         containers[config.name] = container
         return container
     }
 }
 
 extension MLXVerseExplainer {
-    /// 6 GB-class / Apple-Intelligence-capable-but-off devices: the quality winner.
-    static func large() -> VerseExplainer { MLXVerseExplainer(configuration: LLMRegistry.llama3_2_3B_4bit) }
-    /// 4 GB-class devices: the safe, lighter model.
-    static func small() -> VerseExplainer { MLXVerseExplainer(configuration: LLMRegistry.qwen2_5_1_5b) }
+    /// The bundled Llama-3.2-3B weights at `url` (a directory inside the app bundle). Loaded
+    /// from disk — no network, no Hub. `ModelConfiguration(directory:)` derives a stable cache
+    /// name from the directory, so `ModelLoader`'s per-name cache still works.
+    static func bundled(_ url: URL) -> VerseExplainer {
+        MLXVerseExplainer(configuration: ModelConfiguration(directory: url))
+    }
 }
 #endif
