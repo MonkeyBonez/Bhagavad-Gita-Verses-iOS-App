@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0091CD8DDF72317730BE1495 /* WeeklyRotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5C42090F9FFC5022422CEE /* WeeklyRotation.swift */; };
 		0EF4B643D32683ED58BBFC53 /* LessonCorpusMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C23A808DB5DE1DEACB63242 /* LessonCorpusMigration.swift */; };
 		12F54EAD61B2BAA1F242B056 /* WeeklyNotificationPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD9B2B3ED2E6E2676EB63B99 /* WeeklyNotificationPlanTests.swift */; };
 		2627FDA759E53ECAA01B3A82 /* ExplanationPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C7E0845B26A5B9787029CD0 /* ExplanationPage.swift */; };
@@ -86,8 +87,8 @@
 		36350FFF2E6A880D00CA994F /* lessons_meta.json in Resources */ = {isa = PBXBuildFile; fileRef = 36350FFD2E6A880D00CA994F /* lessons_meta.json */; };
 		363510012E6A885400CA994F /* lesson_units.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510002E6A885400CA994F /* lesson_units.json */; };
 		363510022E6A885400CA994F /* lesson_units.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510002E6A885400CA994F /* lesson_units.json */; };
-		363510042E6A885D00CA994F /* cold_start_map.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510032E6A885D00CA994F /* cold_start_map.json */; };
-		363510052E6A885D00CA994F /* cold_start_map.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510032E6A885D00CA994F /* cold_start_map.json */; };
+		363510042E6A885D00CA994F /* weekly_lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510032E6A885D00CA994F /* weekly_lessons.json */; };
+		363510052E6A885D00CA994F /* weekly_lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510032E6A885D00CA994F /* weekly_lessons.json */; };
 		363510072E6A888600CA994F /* verse_to_lesson.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510062E6A888600CA994F /* verse_to_lesson.json */; };
 		363510082E6A888600CA994F /* verse_to_lesson.json in Resources */ = {isa = PBXBuildFile; fileRef = 363510062E6A888600CA994F /* verse_to_lesson.json */; };
 		366F74DA2E62A80F0013079A /* tokenizer_config_retriever.json in Resources */ = {isa = PBXBuildFile; fileRef = 366F74B82E62A80F0013079A /* tokenizer_config_retriever.json */; };
@@ -114,6 +115,7 @@
 		36E7D9E12E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 36E7D9E02E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf */; };
 		36E7D9E22E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 36E7D9E02E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf */; };
 		36E7D9E92E68310500EE6990 /* WeeklyNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E7D9E72E68310500EE6990 /* WeeklyNotificationScheduler.swift */; };
+		3BBB1AB7DA42560F222B98A6 /* WeeklyRotationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14225FD12466595BA1DE2E15 /* WeeklyRotationTests.swift */; };
 		45902683740FB5045A66EF96 /* LessonSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FC0A7D181412638423C42D /* LessonSession.swift */; };
 		4A585987A9B4E7E579806A59 /* LessonCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3050AAAF3ED378E2B6E78466 /* LessonCatalog.swift */; };
 		4B1FFAF5672DE4D558AE3CE1 /* DefinableText.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6357B52DF3ADA3CAFA55A88 /* DefinableText.swift */; };
@@ -137,6 +139,7 @@
 		DB5B8802B5E022676B3F41FF /* LessonExplanations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2433C0BD887F8D029C9AD292 /* LessonExplanations.swift */; };
 		DEFA170000000000000000F2 /* DefaultsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFA170000000000000000F1 /* DefaultsKeys.swift */; };
 		DEFA170000000000000000F3 /* DefaultsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFA170000000000000000F1 /* DefaultsKeys.swift */; };
+		EC79E2A7822641880097E50F /* WeeklyRotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5C42090F9FFC5022422CEE /* WeeklyRotation.swift */; };
 		F3BA8273B09EE1C8E354D065 /* feeling_lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = 70FEA379E4A2A827211684DA /* feeling_lessons.json */; };
 		FBF2F4D72FAD888FB57DC593 /* WeeklyProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEEC5CF4933D95A8F5D30CE /* WeeklyProgressView.swift */; };
 		FC41E3454530609CF03BE516 /* GuidanceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C1FD9C8BF29028D99C300AB /* GuidanceSearch.swift */; };
@@ -205,6 +208,7 @@
 		023AF1648B17E84EC0E7E86D /* LessonCatalogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonCatalogTests.swift; path = BhagavadGitaVersesTests/LessonCatalogTests.swift; sourceTree = SOURCE_ROOT; };
 		0C7E0845B26A5B9787029CD0 /* ExplanationPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExplanationPage.swift; path = "Bhagavad Gita Verses App/Views/ExplanationPage.swift"; sourceTree = SOURCE_ROOT; };
 		0DDE14175A55B79F77B64F17 /* GuidanceNeedSorter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GuidanceNeedSorter.swift; path = "Bhagavad Gita Verses App/Models/GuidanceNeedSorter.swift"; sourceTree = SOURCE_ROOT; };
+		14225FD12466595BA1DE2E15 /* WeeklyRotationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WeeklyRotationTests.swift; sourceTree = "<group>"; };
 		18B996FC4BB16F9A375C29AF /* Glossary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Glossary.swift; path = "Bhagavad Gita Verses App/Models/Glossary.swift"; sourceTree = SOURCE_ROOT; };
 		2433C0BD887F8D029C9AD292 /* LessonExplanations.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonExplanations.swift; path = "Bhagavad Gita Verses App/Models/LessonExplanations.swift"; sourceTree = SOURCE_ROOT; };
 		2C23A808DB5DE1DEACB63242 /* LessonCorpusMigration.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonCorpusMigration.swift; path = Shared/Model/LessonCorpusMigration.swift; sourceTree = SOURCE_ROOT; };
@@ -266,7 +270,7 @@
 		36350FFA2E6A87F100CA994F /* lessons_f32.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = lessons_f32.bin; sourceTree = "<group>"; };
 		36350FFD2E6A880D00CA994F /* lessons_meta.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = lessons_meta.json; sourceTree = "<group>"; };
 		363510002E6A885400CA994F /* lesson_units.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = lesson_units.json; sourceTree = "<group>"; };
-		363510032E6A885D00CA994F /* cold_start_map.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = cold_start_map.json; sourceTree = "<group>"; };
+		363510032E6A885D00CA994F /* weekly_lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = weekly_lessons.json; sourceTree = "<group>"; };
 		363510062E6A888600CA994F /* verse_to_lesson.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = verse_to_lesson.json; sourceTree = "<group>"; };
 		366F74A92E62A80F0013079A /* MiniLML6CE.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = MiniLML6CE.mlpackage; sourceTree = "<group>"; };
 		366F74AB2E62A80F0013079A /* special_tokens_map_ce.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = special_tokens_map_ce.json; sourceTree = "<group>"; };
@@ -299,6 +303,7 @@
 		69648257D57ECFFB76B5E3AB /* LessonWheelView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonWheelView.swift; path = "Bhagavad Gita Verses App/Views/LessonWheelView.swift"; sourceTree = SOURCE_ROOT; };
 		6E2664732994C29755E3C100 /* lesson_explanations.json */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json; name = lesson_explanations.json; path = Shared/Resources/lesson_explanations.json; sourceTree = SOURCE_ROOT; };
 		70FEA379E4A2A827211684DA /* feeling_lessons.json */ = {isa = PBXFileReference; includeInIndex = 1; path = feeling_lessons.json; sourceTree = "<group>"; };
+		7B5C42090F9FFC5022422CEE /* WeeklyRotation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WeeklyRotation.swift; sourceTree = "<group>"; };
 		7E09A99A31F1B02D8F6C7D70 /* BookmarkedVersesModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookmarkedVersesModelTests.swift; sourceTree = "<group>"; };
 		8BEEC5CF4933D95A8F5D30CE /* WeeklyProgressView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WeeklyProgressView.swift; path = "Bhagavad Gita Verses App/Views/WeeklyProgressView.swift"; sourceTree = SOURCE_ROOT; };
 		959EE783D9540FD45EBFD73B /* NotificationTapRouter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationTapRouter.swift; sourceTree = "<group>"; };
@@ -403,6 +408,7 @@
 				CAC09D949D70EC7AE55E97A1 /* WeeklyProgressTests.swift */,
 				7E09A99A31F1B02D8F6C7D70 /* BookmarkedVersesModelTests.swift */,
 				3B4BA3618B622AB9E45011C1 /* NavigationTests.swift */,
+				14225FD12466595BA1DE2E15 /* WeeklyRotationTests.swift */,
 			);
 			name = BhagavadGitaVersesTests;
 			path = BhagavadGitaVersesTests;
@@ -697,7 +703,7 @@
 		366F74C42E62A80F0013079A /* swift */ = {
 			isa = PBXGroup;
 			children = (
-				363510032E6A885D00CA994F /* cold_start_map.json */,
+				363510032E6A885D00CA994F /* weekly_lessons.json */,
 				363510002E6A885400CA994F /* lesson_units.json */,
 				366F74BE2E62A80F0013079A /* E5RetrieverEmbedder.swift */,
 				366F74BF2E62A80F0013079A /* LessonEmbeddingIndex.swift */,
@@ -710,6 +716,7 @@
 				363230C62E662254003264E7 /* WeeklySelector.swift */,
 				363230C92E66230C003264E7 /* LessonTextsIndex.swift */,
 				363510062E6A888600CA994F /* verse_to_lesson.json */,
+				7B5C42090F9FFC5022422CEE /* WeeklyRotation.swift */,
 			);
 			path = swift;
 			sourceTree = "<group>";
@@ -902,7 +909,7 @@
 				334762CF2D4F5A3C0078FCB4 /* Assets.xcassets in Resources */,
 				363510072E6A888600CA994F /* verse_to_lesson.json in Resources */,
 				339B0B192DE0307600BFC39D /* EBGaramond-VariableFont_wght.ttf in Resources */,
-				363510042E6A885D00CA994F /* cold_start_map.json in Resources */,
+				363510042E6A885D00CA994F /* weekly_lessons.json in Resources */,
 				339B0B1A2DE0307600BFC39D /* verses-formatted.json in Resources */,
 				366F74DA2E62A80F0013079A /* tokenizer_config_retriever.json in Resources */,
 				366F74DB2E62A80F0013079A /* vocab_retriever.txt in Resources */,
@@ -935,7 +942,7 @@
 				36350FFE2E6A880D00CA994F /* lessons_meta.json in Resources */,
 				334762D92D4F5B1B0078FCB4 /* Assets.xcassets in Resources */,
 				363510082E6A888600CA994F /* verse_to_lesson.json in Resources */,
-				363510052E6A885D00CA994F /* cold_start_map.json in Resources */,
+				363510052E6A885D00CA994F /* weekly_lessons.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -970,6 +977,7 @@
 				A34EB3594A2DE9D4D404C8FA /* BookmarkedVersesModelTests.swift in Sources */,
 				30871C016CE6EE91150E815D /* NavigationTests.swift in Sources */,
 				939EA6C0E51551BF68142FBF /* LessonReadingTests.swift in Sources */,
+				3BBB1AB7DA42560F222B98A6 /* WeeklyRotationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1038,6 +1046,7 @@
 				4B1FFAF5672DE4D558AE3CE1 /* DefinableText.swift in Sources */,
 				567A0B623461E2E86933AEAE /* LessonWheelView.swift in Sources */,
 				271929923BE596F2D4A3B84D /* GitaPage.swift in Sources */,
+				0091CD8DDF72317730BE1495 /* WeeklyRotation.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1068,6 +1077,7 @@
 				33182E0C2DD58E4100A82202 /* VerseWidgetProvider.swift in Sources */,
 				33182E082DD58B6000A82202 /* HomescreenVerseWidget.swift in Sources */,
 				0EF4B643D32683ED58BBFC53 /* LessonCorpusMigration.swift in Sources */,
+				EC79E2A7822641880097E50F /* WeeklyRotation.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

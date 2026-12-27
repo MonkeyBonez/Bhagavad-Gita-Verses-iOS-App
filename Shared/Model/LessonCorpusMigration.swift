@@ -6,11 +6,11 @@ import Foundation
 /// corpus went from 396 generated lessons to 77 curated ones, and then to 122, index 12 stopped meaning what it
 /// used to mean, and the V2 assets dropped the `old_cluster_id` link that could have mapped the
 /// two. So old indices can't be translated, only discarded: `weekly_shown_history` (the
-/// "don't repeat a lesson for 180 days" set) would otherwise suppress arbitrary *new* lessons
+/// weekly lessons shown so far) would otherwise suppress arbitrary *new* lessons
 /// for months.
 ///
 /// Deliberately narrow: bookmarks are verse-keyed and survive a corpus change untouched (the
-/// weekly heuristic re-maps them through the current `verse_to_lesson.json` at pick time), and
+/// weekly picker re-maps them through the current `verse_to_lesson.json` at pick time), and
 /// the persisted weekly picks cache their own text and self-prune within two weeks, so the
 /// current week's pick is left alone rather than yanked mid-week.
 enum LessonCorpusMigration {

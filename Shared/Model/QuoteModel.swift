@@ -3,10 +3,6 @@ import SwiftUI
 
 @Observable class QuoteModel {
     private var versesReader: VersesReader
-    private let weeklyHeuristic: SattvicWeeklyHeuristic = {
-        let url = Bundle.main.url(forResource: "verse_to_lesson", withExtension: "json")
-        return SattvicWeeklyHeuristic(verseToLessonJSON: url)
-    }()
     private var lastBackgroundedTime: Date?
     private let backgroundTimeRefreshThresholdHours: Double = 1
 
@@ -128,7 +124,7 @@ extension QuoteModel {
 // MARK: - Weekly pick sync
 extension QuoteModel {
     private func setToWeeklyPick(for date: Date = Date()) {
-        let pick = WeeklyPickSync.getOrComputePick(forWeekOf: date, with: weeklyHeuristic)
+        let pick = WeeklyPickSync.getOrComputePick(forWeekOf: date)
         versesReader.setCurrentByChapterVerse(pick.chapter, pick.verse)
         weeklyPick = pick
     }

@@ -79,30 +79,6 @@ struct WeeklyPickSyncTests {
         #expect(WeeklyPickSync.isCurrent(current, catalog: catalog))
     }
 
-    // MARK: - Lesson rotation
-
-    @Test func everyLessonIsShownBeforeAnyRepeats() {
-        let order = [5, 2] + (0..<122).filter { $0 != 5 && $0 != 2 }
-        var lastShown: [Int: TimeInterval] = [:]
-        var picks: [Int] = []
-        for week in 0..<244 {
-            let pick = WeeklyShownHistory.next(in: order, lastShown: lastShown)!
-            lastShown[pick] = Double(week)
-            picks.append(pick)
-        }
-        #expect(Array(picks.prefix(122)) == order)
-        #expect(Array(picks.suffix(122)) == order)   // then the same cycle again
-    }
-
-    // MARK: - Bookmark recency
-
-    @Test func bookmarkTimesAreKeyedByLessonUsingTheNewest() {
-        let v247 = VersesInfo.getIndexOfVerse(chapter: 2, verse: 47), v248 = VersesInfo.getIndexOfVerse(chapter: 2, verse: 48)
-        let times = SattvicWeeklyHeuristic.lessonTimestamps(bookmarks: [v247: 100, v248: 200, 0: 300],
-                                                           verseMap: ["2:47": 5, "2:48": 5])
-        #expect(times == [5: 200])
-    }
-
     // MARK: - Search
 
     @Test func blankOrInvalidEmbeddingsAreRejected() {
@@ -121,9 +97,13 @@ struct WeeklyPickSyncTests {
 
     /// Every weekly pick has to open as a lesson, on its first passage.
     @Test func weeklyPicksLandOnAPassageOfTheirLesson() {
-        let pick = SattvicWeeklyHeuristic(shouldPersistShown: false).pick(for: now)
-        let first = LessonCatalog.passages(at: pick.lessonIndex).first
-        #expect(first?.chapter == pick.chapter && first?.start == pick.verse)
-        #expect(LessonCatalog.lesson(at: pick.lessonIndex) == pick.lessonText)
+        withCleanDefaults { d in
+            let pick = WeeklyLessonPicker.pick(for: now, defaults: d)
+            let first = LessonCatalog.passages(at: pick.lessonIndex).first
+            #expect(pick.lessonText == "Act without attachment to the outcome.")
+            #expect(first?.chapter == pick.chapter && first?.start == pick.verse)
+            #expect(LessonCatalog.lesson(at: pick.lessonIndex) == pick.lessonText)
+            #expect(WeeklyShownHistory.load(from: d) == [ShownLesson(index: pick.lessonIndex, date: now.timeIntervalSince1970)])
+        }
     }
 }
