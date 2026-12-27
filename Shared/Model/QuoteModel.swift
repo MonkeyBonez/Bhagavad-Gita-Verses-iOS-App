@@ -13,8 +13,16 @@ import SwiftUI
     var viewBookmarkAddIndicator: Bool = false
     // Increment this token to signal views to run an intro animation
     var animateFromEndToken: Int = 0
-    /// The app opened where the reader left off, because this week's lesson is already finished.
-    private(set) var isResuming = false
+    /// The verse on screen was opened as the weekly one, so it is read as a lesson.
+    private(set) var isWeeklyVerse = false
+    /// Debug builds keep showing the weekly verse after it is finished, so it can be tried repeatedly.
+    private static let repeatsFinishedWeeklyVerse: Bool = {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }()
 
     var quote: Verse {
         versesReader.currentVerse
@@ -59,9 +67,8 @@ import SwiftUI
 
     init() {
         self.versesReader = VersesReader()
-        if let verse = WeeklyLessonCompletion.resumeVerse(verseCount: versesReader.totalVerseCount) {
+        if !Self.repeatsFinishedWeeklyVerse, let verse = WeeklyLessonCompletion.resumeVerse(verseCount: versesReader.totalVerseCount) {
             versesReader.setCurrentByGlobalIndex(verse)
-            isResuming = true
         } else {
             setToWeeklyPick()
         }
@@ -73,13 +80,12 @@ import SwiftUI
     
     /// Also used by widgets and notifications, which open the weekly verse even once it is finished.
     func setToVerseOfDay() {
-        isResuming = false
         setToWeeklyPick()
         animateFromEndToken &+= 1
     }
 
     func setToChapterVerse(chapter: Int, verse: Int) {
-        isResuming = false
+        isWeeklyVerse = false
         versesReader.setCurrentByChapterVerse(chapter, verse)
         animateFromEndToken &+= 1
     }
@@ -116,7 +122,7 @@ extension QuoteModel {
     private func checkResetToQuoteOfDay() {
         if let lastBackgroundedTime = lastBackgroundedTime,
            lastBackgroundedTime.timeIntervalSinceNow.isLess(than: -thresholdInSeconds),
-           !WeeklyLessonCompletion.isFinished() {
+           Self.repeatsFinishedWeeklyVerse || !WeeklyLessonCompletion.isFinished() {
             setToVerseOfDay()
         }
     }
@@ -147,6 +153,7 @@ extension QuoteModel {
     private func setToWeeklyPick(for date: Date = Date()) {
         let pick = WeeklyPickSync.getOrComputePick(forWeekOf: date, with: weeklyHeuristic)
         versesReader.setCurrentByChapterVerse(pick.chapter, pick.verse)
+        isWeeklyVerse = true
     }
 }
 

@@ -19,13 +19,14 @@ struct VerseView: View {
     @State private var showingColorPicker: Bool = false
     @State private var showingBookmarkList: Bool = false
     @State private var explanation: LessonExplanation?
-    /// The lesson being read, if the reader arrived at one (weekly verse, link or guidance).
+    /// The lesson being read. Only the weekly verse and guidance start one, so only they end in an explanation.
     @State private var session: LessonSession?
     @State private var wheel = LessonWheel()
-    /// The verse the pager last came to rest on.
-    @State private var settledIndex: Int?
     @State private var definition: GlossaryTerm?
     @State private var lastDefinitionTap = Date.distantPast
+    /// When a drag last started or ended. A short drag is also reported as a tap.
+    @State private var lastDrag = Date.distantPast
+    @State private var scrollPhase = ScrollPhase.idle
     @AppStorage(DefaultsKeys.definitionHintSeen, store: SharedDefaults.defaults) private var definitionHintSeen = false
     @State private var guidanceQuery: String = ""
     @State private var guidance = GuidanceSearch()
@@ -149,11 +150,6 @@ struct VerseView: View {
                     Label("Pick Color", systemImage: "paintpalette")
                 }
             }
-            #if DEBUG
-            Section("Debug") {
-                Button("Show definition tip again") { definitionHintSeen = false }
-            }
-            #endif
         } label: {
             actionIcon(systemName: "sparkles")
         }
@@ -286,7 +282,7 @@ struct VerseView: View {
             // Wrap the horizontal scroll in a full-screen content shape to capture drags anywhere
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
-                    ForEach(0..<pager.verseCount, id: \.self) { index in
+                    ForEach(0..<pageCount, id: \.self) { index in
                         quotePage(globalIndex: index)
                     }
                 }
@@ -308,11 +304,14 @@ struct VerseView: View {
             } action: { _, position in
                 wheel.position = position
             }
-            .onScrollPhaseChange { _, phase in
-                guard !pager.isAnimating else { return }
+            .onScrollPhaseChange { old, phase in
+                if old == .interacting || phase == .interacting { lastDrag = Date() }
+                scrollPhase = phase
+                guard !pager.isAnimating, let session else { return }
+                if old == .interacting, session.isFinishing(at: wheel.position) { wheel.isFinishing = true }
                 if phase == .idle {
                     readerSettled(on: pager.selectedIndex)
-                } else if session != nil {
+                } else if !session.isFinished {
                     wheel.show()
                 }
             }
@@ -387,7 +386,6 @@ struct VerseView: View {
         .onAppear {
             pager.onSettle = { [viewModel, wheel] in
                 viewModel.setCurrentByGlobalIndex($0)
-                settledIndex = $0
                 wheel.showBriefly()
             }
             // Skip intro when an external cover (onboarding) is active
@@ -423,10 +421,11 @@ struct VerseView: View {
 
 // MARK: - Reading a lesson
 extension VerseView {
-    /// Begins the lesson of the verse the app is opening on, if it has one.
+    /// Begins the weekly verse's lesson, if that is what the app is opening on.
     private func startLesson() {
         definition = nil
-        guard !viewModel.isResuming else { return session = nil }
+        wheel.isFinishing = false
+        guard viewModel.isWeeklyVerse else { return session = nil }
         let verse = viewModel.quote
         session = VerseLessonMap.index(chapter: verse.chapterNumber, verse: verse.verseNumber).flatMap {
             LessonSession(lessonIndex: $0, landingOn: viewModel.currentGlobalIndex, units: VerseLessonMap.units(at: $0))
@@ -435,32 +434,41 @@ extension VerseView {
 
     /// The page came to rest. Nothing is decided mid-swipe, because the reader may still turn back.
     private func readerSettled(on index: Int) {
-        guard session != nil else { return }
-        guard index != settledIndex else { return wheel.showBriefly() }
-        settledIndex = index
-        switch session?.move(to: index) {
-        case .finished:
-            if let session { viewModel.lessonFinished(lessonIndex: session.lessonIndex, verses: session.verses) }
-            let finished = session.flatMap(explanation(for:))
-            wheel.show()
-            // A moment to see the circle complete.
-            Task {
-                try? await Task.sleep(for: .seconds(0.25))
-                if settledIndex == index, let finished { explanation = finished } else { wheel.showBriefly() }
-            }
-        case .left:
+        guard let session else { return }
+        if wheel.isFinishing {
+            finishLesson()
+        } else if !session.verses.contains(index) {
             wheel.hide()
-            session = nil
-        case .reading, .none:
+            self.session = nil
+        } else if !session.isFinished {
             wheel.showBriefly()
         }
     }
 
+    /// Opens the explanation over the lesson's last verse. The next swipe moves on as usual.
+    private func finishLesson() {
+        guard let session, !session.isFinished else { return }
+        self.session?.isFinished = true
+        wheel.isFinishing = false
+        wheel.show()
+        viewModel.lessonFinished(lessonIndex: session.lessonIndex, verses: session.verses)
+        definition = nil
+        explanation = explanation(for: session)
+        if explanation == nil { wheel.showBriefly() }
+    }
+
+    /// The book ends at the lesson's last verse until the lesson is finished, so that swiping
+    /// forward there pulls against the edge instead of turning the page.
+    private var pageCount: Int {
+        guard !pager.isAnimating, let session, !session.isFinished else { return pager.verseCount }
+        return session.verses.upperBound + 1
+    }
+
     private var wheelDiameter: CGFloat { LessonWheel.diameter(screenHeight: screenHeight) }
 
-    /// Space to leave above a lesson's verses, and the one after, which the finished wheel sits over.
+    /// Space to leave for the wheel above a lesson's verses.
     private func wheelClearance(forVerse index: Int) -> CGFloat {
-        guard let session, session.verses.contains(index) || index == session.verses.upperBound + 1 else { return 0 }
+        guard let session, session.verses.contains(index) else { return 0 }
         return LessonWheel.topPadding + wheelDiameter + LessonWheel.gap - 25 // the page's own padding
     }
 
@@ -495,11 +503,18 @@ extension VerseView {
     private func turnPage(forward: Bool) {
         let tapped = Date()
         let cardWasOpen = definition != nil
+        let wasDragging = scrollPhase == .interacting
         Task {
             try? await Task.sleep(for: .milliseconds(80))
-            guard lastDefinitionTap < tapped.addingTimeInterval(-0.1) else { return }
+            let recent = tapped.addingTimeInterval(-0.1)
+            guard !wasDragging, lastDrag < recent, lastDefinitionTap < recent else { return }
             if cardWasOpen {
                 withAnimation(.easeOut(duration: 0.2)) { definition = nil }
+            } else if forward, let session, !session.isFinished, pager.selectedIndex == session.verses.upperBound {
+                guard !wheel.isFinishing else { return }
+                if !reduceMotion { await wheel.fillLastStep(from: session.verses.upperBound) }
+                wheel.isFinishing = true
+                finishLesson()
             } else if forward {
                 pager.goToNext(animated: !reduceMotion)
             } else {
@@ -537,17 +552,17 @@ extension VerseView {
         session = nil
         definition = nil
         wheel.hide()
-        // Page away immediately; the result pages back in
-        pager.animateAway()
+        wheel.isFinishing = false
+        // Faint pages turn until the search is done, then slow down onto its verse
+        pager.flipUntilNavigated(reduceMotion: reduceMotion)
         Task {
             if let match = await guidance.findVerse(for: trimmed) {
                 session = LessonSession(lessonIndex: match.lessonIndex, landingOn: match.verse,
                                         units: VerseLessonMap.units(at: match.lessonIndex))
-                let started = session
                 pager.navigate(to: match.verse)
                 // The verse needn't wait for this: it is only used once the lesson is finished.
                 let sorted: GuidanceNeed? = if let need { need } else { await GuidanceNeedSorter.need(for: trimmed) }
-                if session == started { session?.need = sorted }
+                if session?.lessonIndex == match.lessonIndex { session?.need = sorted }
             } else {
                 pager.navigate(to: origin)
                 // An alert can't present while the guidance screen is still closing

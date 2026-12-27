@@ -75,10 +75,24 @@ struct VersePagerTests {
         #expect(pager.selectedIndex == 300 && pager.scrollPosition == 300)
     }
 
+    /// Pages keep turning, faintly, for as long as a search takes, even past the start of the book.
+    @Test func keepsFlippingUntilTheVerseIsKnown() async throws {
+        let pager = VersePager(verseCount: 701, index: 1)
+        pager.flipUntilNavigated()
+        try await Task.sleep(for: .seconds(1.5))
+        let before = pager.scrollPosition
+        try await Task.sleep(for: .seconds(0.7))
+        #expect(pager.isAnimating && pager.scrollPosition != before)
+        #expect(pager.opacity > 0 && pager.opacity < 0.5)
+        pager.navigate(to: 300)
+        try await waitUntilIdle(pager)
+        #expect(pager.selectedIndex == 300 && pager.scrollPosition == 300 && pager.opacity == 1)
+    }
+
     /// Paging away fades out, so whatever follows must bring the verse back, even at the ends.
     @Test(arguments: [0, 50, 700]) func pageIsVisibleAfterAwayThenNavigate(target: Int) async throws {
         let pager = VersePager(verseCount: 701, index: 100)
-        pager.animateAway()
+        pager.flipUntilNavigated()
         pager.navigate(to: target)
         try await waitUntilIdle(pager)
         #expect(pager.selectedIndex == target)

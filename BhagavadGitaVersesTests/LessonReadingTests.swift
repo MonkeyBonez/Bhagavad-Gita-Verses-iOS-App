@@ -70,21 +70,24 @@ struct LessonSessionTests {
         #expect(s.verses == index(6, 12)...index(6, 14))
     }
 
-    @Test func finishesOnlyByTurningPastTheLastVerse() throws {
-        let s = try #require(LessonSession(lessonIndex: 0, landingOn: index(6, 10), units: units))
-        #expect(s.move(to: index(6, 14)) == .reading)
-        #expect(s.move(to: index(6, 15)) == .finished)
-        #expect(s.move(to: index(6, 9)) == .left)
-        #expect(s.move(to: index(6, 17)) == .left)
+    @Test func finishesOnlyByPullingPastTheLastVerse() {
+        var s = LessonSession(lessonIndex: 0, verses: 10...13)
+        #expect(!s.isFinishing(at: 12.9) && !s.isFinishing(at: 13) && !s.isFinishing(at: 13.05))
+        #expect(s.isFinishing(at: 13.1))
+        s.isFinished = true
+        #expect(!s.isFinishing(at: 13.1))   // once only
+        #expect(s.progress(at: 13) == 1)
     }
 
     @Test func progressFollowsTheScrollPosition() {
         let s = LessonSession(lessonIndex: 0, verses: 10...13)
-        #expect(s.progress(at: 10) == 0)
+        #expect(s.progress(at: 10) == 0 && s.progress(at: 9.5) == 0)
         #expect(abs(s.progress(at: 10.4) - 0.1) < 1e-9)
         #expect(s.progress(at: 13) == 0.75)
-        #expect(s.progress(at: 14) == 1)
-        #expect(s.progress(at: 9.5) == 0 && s.progress(at: 20) == 1)
+        #expect(abs(s.progress(at: 13 + LessonSession.finishPull / 2) - 0.875) < 1e-9)
+        #expect(s.progress(at: 13.2) == 1)
+        let single = LessonSession(lessonIndex: 0, verses: 5...5)
+        #expect(single.progress(at: 5) == 0 && single.progress(at: 5.2) == 1)
     }
 
     @Test func wheelIsSmallUpToTheIPhone16AndMediumAbove() {

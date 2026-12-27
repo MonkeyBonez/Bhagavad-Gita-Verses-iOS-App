@@ -19,6 +19,11 @@ final class VersePager {
 
     private static let duration: Double = 0.8
     private static let extraOpacityDuration: Double = 0.1
+    /// Searching: how faint the turning pages are, and how long each takes.
+    private static let flippingOpacity: CGFloat = 0.2
+    private static let flipDuration: Double = 0.3
+    private static let minimumFlips = 3
+    private static let slowLandingDuration: Double = 1.6
 
     enum Approach {
         /// Start a few pages past the target and page back to it (the launch animation).
@@ -67,24 +72,53 @@ final class VersePager {
         }
     }
 
-    /// Pages backwards while fading out. Follow with `navigate(to:)`, which fades back in.
-    func animateAway(pages: Int = 7) {
-        guard verseCount > 0, !isAnimating else { return }
-        let destination = max(selectedIndex - pages, 0)
-        guard destination != selectedIndex else { return }
+    /// Keeps turning faint pages while a verse is being looked for, however long that takes. The next
+    /// `navigate(to:)` ends it: the pages fade out, then fade back in slowing down onto the verse.
+    func flipUntilNavigated(reduceMotion: Bool = false) {
+        guard verseCount > 1, !isAnimating else { return }
         isAnimating = true
-        opacity = 1
-        // Separate transactions to ensure the scroll commits on the first call
-        DispatchQueue.main.async {
-            withAnimation(.easeIn(duration: Self.duration)) {
-                self.opacity = 0
-                self.scrollPosition = destination
+        withAnimation(.easeInOut(duration: 0.5)) { opacity = Self.flippingOpacity }
+        Task {
+            var page = selectedIndex
+            var turned = 0
+            // A few pages at least, so a quick answer doesn't look like a glitch.
+            while pendingTarget == nil || turned < Self.minimumFlips {
+                page = await flip(from: page, reduceMotion: reduceMotion)
+                turned += 1
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + Self.duration) { self.settle(on: destination) }
+            withAnimation(.easeOut(duration: Self.flipDuration * 2)) { opacity = 0 }
+            for _ in 0..<2 { page = await flip(from: page, reduceMotion: reduceMotion) }
+            guard let target = pendingTarget else { return }
+            pendingTarget = nil
+            isAnimating = false
+            if reduceMotion {
+                jump(to: target)
+                withAnimation(.easeInOut(duration: Self.duration)) { opacity = 1 }
+                onSettle(target)
+            } else {
+                animate(to: target, approach: .fromAhead, slowly: true)
+            }
         }
     }
 
-    private func animate(to target: Int, approach: Approach) {
+    /// Turns one page back, going round to the end of the book from its start.
+    private func flip(from page: Int, reduceMotion: Bool) async -> Int {
+        var page = page
+        if !reduceMotion {
+            if page == 0 {
+                page = verseCount - 1
+                scrollPosition = page
+                try? await Task.sleep(for: .milliseconds(50))
+            }
+            page -= 1
+            withAnimation(.linear(duration: Self.flipDuration)) { scrollPosition = page }
+        }
+        try? await Task.sleep(for: .seconds(Self.flipDuration))
+        return page
+    }
+
+    private func animate(to target: Int, approach: Approach, slowly: Bool = false) {
+        let duration = slowly ? Self.slowLandingDuration : Self.duration
         guard verseCount > 0 else { return }
         let pages = 5
         let start = approach == .fromAhead ? min(target + pages, verseCount - 1) : max(target - pages, 0)
@@ -103,13 +137,13 @@ final class VersePager {
             withTransaction(txn) { self.scrollPosition = start }
             // Phase 2: animate back to it
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                withAnimation(.spring(duration: Self.duration, bounce: 0.15)) {
+                withAnimation(slowly ? .timingCurve(0.15, 0.6, 0.2, 1, duration: duration) : .spring(duration: duration, bounce: 0.15)) {
                     self.scrollPosition = target
                 }
-                withAnimation(.easeInOut(duration: Self.duration + Self.extraOpacityDuration)) {
+                withAnimation(.easeInOut(duration: duration + Self.extraOpacityDuration)) {
                     self.opacity = 1
                 }
-                DispatchQueue.main.asyncAfter(deadline: .now() + Self.duration + Self.extraOpacityDuration) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + duration + Self.extraOpacityDuration) {
                     self.settle(on: target)
                 }
             }

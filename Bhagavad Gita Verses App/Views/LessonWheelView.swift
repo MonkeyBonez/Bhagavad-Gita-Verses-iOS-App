@@ -9,6 +9,8 @@ final class LessonWheel {
     /// Scroll position in pages; 12.4 is 40% of the way from verse index 12 to 13.
     var position: Double = 0
     private(set) var isVisible = false
+    /// The reader has let go past the last verse; hold the full circle while the page settles back.
+    var isFinishing = false
     @ObservationIgnored private var fade: Task<Void, Never>?
 
     func show() {
@@ -22,6 +24,16 @@ final class LessonWheel {
         fade = Task {
             try? await Task.sleep(for: .seconds(1.2))
             if !Task.isCancelled { isVisible = false }
+        }
+    }
+
+    /// Fills the last step after a tap, which has no swipe to follow.
+    func fillLastStep(from last: Int) async {
+        show()
+        let frames = 24
+        for frame in 1...frames {
+            position = Double(last) + LessonSession.finishPull * Double(frame) / Double(frames)
+            try? await Task.sleep(for: .milliseconds(16))
         }
     }
 
@@ -46,7 +58,7 @@ struct LessonWheelView: View {
     let color: Color
 
     var body: some View {
-        let progress = session.progress(at: wheel.position)
+        let progress = wheel.isFinishing ? 1 : session.progress(at: wheel.position)
         Canvas { context, size in
             draw(progress, in: &context, size: size)
         }
