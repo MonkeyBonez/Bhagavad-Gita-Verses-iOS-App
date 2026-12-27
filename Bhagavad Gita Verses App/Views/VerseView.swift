@@ -554,8 +554,8 @@ extension VerseView {
             if cardWasOpen {
                 withAnimation(.easeOut(duration: 0.2)) { definition = nil }
             } else if pager.isOnExplanation, ending == .sheet {
-                // The verse above the sheet closes it; the sheet itself is for reading.
-                if location.y < pageHeight - explanationSheetHeight { pager.goToPrevious(animated: !reduceMotion) }
+                // The verse above the sheet closes it, and so does the handle; the rest is for reading.
+                if location.y < pageHeight - explanationSheetHeight + ExplanationSheet.handleHeight { pager.goToPrevious(animated: !reduceMotion) }
             } else if forward {
                 pager.goToNext(animated: !reduceMotion)
             } else {

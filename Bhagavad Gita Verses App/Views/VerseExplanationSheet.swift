@@ -56,6 +56,8 @@ struct ExplanationPage: View {
 
 /// The explanation as a sheet. The page it is on places it, so that it rises with the swipe.
 struct ExplanationSheet: View {
+    static let handleHeight: CGFloat = 34
+
     let explanation: LessonExplanation
     let colors: PageColors
     let maxHeight: CGFloat
@@ -65,24 +67,26 @@ struct ExplanationSheet: View {
     let onDefine: (GlossaryTerm) -> Void
     let onClose: () -> Void
     @State private var pull: CGFloat = 0
+    /// Where the sheet's top edge is on screen.
+    @State private var topEdge: CGFloat = 0
 
     var body: some View {
         let shape = UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28, style: .continuous)
         VStack(spacing: 0) {
-            Button(action: onClose) {
-                Capsule()
-                    .frame(width: 38, height: 5)
-                    .opacity(0.35)
-                    .frame(maxWidth: .infinity, minHeight: 34)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Close explanation")
+            // The page hears every tap, so it also handles one here (`VerseView.turnPage`).
+            Capsule()
+                .frame(width: 38, height: 5)
+                .opacity(0.35)
+                .frame(maxWidth: .infinity, minHeight: Self.handleHeight)
+                .accessibilityElement()
+                .accessibilityLabel("Close explanation")
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction(.default, onClose)
             ScrollView {
                 ExplanationText(explanation: explanation, onDefine: onDefine)
                     .padding(.horizontal, 24)
                     .padding(.bottom, 28)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = min($0 + 34, maxHeight) }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = min($0 + Self.handleHeight, maxHeight) }
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
@@ -95,11 +99,13 @@ struct ExplanationSheet: View {
                 .shadow(color: .black.opacity(0.18), radius: 16, y: -2)
         }
         .foregroundStyle(colors.ink)
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { topEdge = $0 }
         .offset(y: pull)
         .simultaneousGesture(
-            DragGesture(minimumDistance: 12)
+            // Measured on the screen, because the sheet itself moves with the finger.
+            DragGesture(minimumDistance: 12, coordinateSpace: .global)
                 .onChanged { drag in
-                    guard drag.startLocation.y < 80, drag.translation.height > abs(drag.translation.width) else { return }
+                    guard drag.startLocation.y < topEdge + 80, drag.translation.height > abs(drag.translation.width) else { return }
                     pull = drag.translation.height
                 }
                 .onEnded { _ in
