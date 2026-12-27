@@ -42,6 +42,8 @@ struct OnboardingView: View {
                     case 0:
                         WelcomePage()
                     case 1:
+                        GitaPage()
+                    case 2:
                         NotificationPage(onEnable: requestNotifications)
                     default:
                         WidgetsPage(showWidgetSheet: $showWidgetSheet, showLockSheet: $showLockSheet)
@@ -51,8 +53,8 @@ struct OnboardingView: View {
 
                 Spacer()
 
-                // Mandala sits just above the footer for steps 0 and 1
-                if selection <= 1 {
+                // Mandala sits just above the footer on every page but the widgets one
+                if selection <= 2 {
                     OnboardingMandalaView(spinToken: spinToken)
                         .frame(width: 50, height: 50)
                         .padding(.bottom, 120)
@@ -64,7 +66,7 @@ struct OnboardingView: View {
 
                 // Page indicators
                 HStack(spacing: 8) {
-                    ForEach(0..<3) { idx in
+                    ForEach(0..<4) { idx in
                         Circle()
                             .fill(idx == selection ? foreground : foreground.opacity(0.35))
                             .frame(width: 8, height: 8)
@@ -80,13 +82,13 @@ struct OnboardingView: View {
     
     var buttonView: some View {
         Group {
-            if selection == 0 {
-                Button("Begin") {
+            if selection <= 1 {
+                Button(selection == 0 ? "Begin" : "Continue") {
                     spinToken += 1 // trigger mandala spin at transition start
                     withAnimation { selection += 1 }
                 }
                     .buttonStyle(PrimaryButtonStyle(accent: foreground, foreground: backgroundColor, fullWidth: true))
-            } else if selection == 1 {
+            } else if selection == 2 {
                 Button("Enable notifications") {
                     withAnimation { requestNotifications() }
                 }
@@ -108,8 +110,8 @@ struct OnboardingView: View {
         isRequestingNotifications = true
         WeeklyNotificationScheduler.requestAuthorizationAndReconcile { _ in
             isRequestingNotifications = false
-            spinToken += 1 // trigger mandala spin exactly when transitioning to page 2
-            withAnimation { selection = 2 }
+            spinToken += 1 // trigger mandala spin exactly when moving on to the widgets
+            withAnimation { selection = 3 }
         }
     }
 }

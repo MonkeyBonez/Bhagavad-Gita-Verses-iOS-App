@@ -10,6 +10,7 @@
 		0EF4B643D32683ED58BBFC53 /* LessonCorpusMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C23A808DB5DE1DEACB63242 /* LessonCorpusMigration.swift */; };
 		12F54EAD61B2BAA1F242B056 /* WeeklyNotificationPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD9B2B3ED2E6E2676EB63B99 /* WeeklyNotificationPlanTests.swift */; };
 		2627FDA759E53ECAA01B3A82 /* ExplanationPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C7E0845B26A5B9787029CD0 /* ExplanationPage.swift */; };
+		271929923BE596F2D4A3B84D /* GitaPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53B54D91EC01718F7975DF1 /* GitaPage.swift */; };
 		2971572A09AB107B5B70FA6C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320B657129921FC2535CED49 /* Foundation.framework */; };
 		30871C016CE6EE91150E815D /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4BA3618B622AB9E45011C1 /* NavigationTests.swift */; };
 		3310A48E2DEF606A00EBBA15 /* FileReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3310A48D2DEF606700EBBA15 /* FileReader.swift */; };
@@ -312,6 +313,7 @@
 		DB58CAB6B0F96D7475D133BA /* AppGroupMigrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppGroupMigrationTests.swift; sourceTree = "<group>"; };
 		DEFA170000000000000000F1 /* DefaultsKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultsKeys.swift; sourceTree = "<group>"; };
 		E779D3EB867FD153CE5CABC0 /* VersePager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VersePager.swift; sourceTree = "<group>"; };
+		F53B54D91EC01718F7975DF1 /* GitaPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitaPage.swift; sourceTree = "<group>"; };
 		FD504A3F788CD75E2DCB65CD /* ColorEmotionEngineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ColorEmotionEngineTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -620,6 +622,7 @@
 				36350FF22E6913CF00CA994F /* OnboardingMandalaView.swift */,
 				36350FF42E6A5ED900CA994F /* HomeScreenWidgetOnboarding.swift */,
 				36350FF82E6A72FF00CA994F /* LockScreenWidgetOnboarding.swift */,
+				F53B54D91EC01718F7975DF1 /* GitaPage.swift */,
 			);
 			path = Onboarding;
 			sourceTree = "<group>";
@@ -1034,6 +1037,7 @@
 				AD62D87509FC65354C3752F2 /* GuidanceNeedSorter.swift in Sources */,
 				4B1FFAF5672DE4D558AE3CE1 /* DefinableText.swift in Sources */,
 				567A0B623461E2E86933AEAE /* LessonWheelView.swift in Sources */,
+				271929923BE596F2D4A3B84D /* GitaPage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
