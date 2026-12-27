@@ -11,15 +11,16 @@ enum GuidanceNeedSorter {
     private static let emotions: [(GuidanceNeed, [String])] = [
         (.worry, ["anxious", "worried", "frightened", "scared", "fear", "vulnerable", "fragile"]),
         (.grief, ["grief", "agonized", "nostalgia"]),
-        (.low, ["sad", "depressed", "empty", "despair", "despaired", "powerless", "helpless", "numb", "discouraged"]),
-        (.anger, ["mad", "anger", "angry", "critical", "skeptical", "judgmental", "frustrated", "annoyed", "bitter", "aggressive",
+        (.low, ["sad", "depressed", "empty", "despair", "despaired", "powerless", "numb"]),
+        (.anger, ["mad", "anger", "angry", "critical", "frustrated", "annoyed", "bitter", "aggressive",
                   "hostile", "furious", "hateful", "rage", "violated", "jealous", "hurt", "let down", "disappointed", "victimized",
                   "disgust", "jealousy", "envy"]),
+        (.conflict, ["judging", "judgmental"]),
         (.guilt, ["guilty", "remorse"]),
         (.worth, ["ashamed", "shame", "inferior", "inadequate", "insecure", "embarrassed", "foolish", "self-conscious", "weak",
-                  "submissive", "insignificant", "bashful"]),
-        (.tired, ["overwhelmed", "tired"]),
-        (.lost, ["confused", "bewildered", "lost"]),
+                  "submissive", "insignificant", "small", "bashful", "discouraged"]),
+        (.tired, ["overwhelmed", "swamped", "helpless", "tired"]),
+        (.lost, ["skeptical", "confused", "bewildered", "lost"]),
         (.alone, ["lonely", "isolated", "abandoned", "rejected", "distant", "withdrawn"]),
         (.restless, ["boredom"]),
         (.good, ["joyful", "powerful", "peaceful", "joy", "content", "love", "calm", "relaxed", "gratitude", "hope", "amusement", "awe",
@@ -89,14 +90,14 @@ enum GuidanceNeedSorter {
             worry: anxious, afraid, nervous about something ahead that hasn't happened yet
             grief: a death, a breakup or divorce, losing someone or something loved
             low: sad, empty, flat or numb, with no clear loss behind it
-            anger: treated unfairly, unappreciated, betrayed, resentful, jealous
+            anger: someone else wronged them: betrayed, cheated on, treated unfairly, not thanked; or resentful, jealous
             conflict: an argument, tension or silence with a partner, relative, friend or roommate
-            guilt: they hurt, lied to, snapped at or let down someone, and regret it
+            guilt: they themselves hurt, lied to, snapped at or let down someone, and regret it
             worth: failed at something, not good enough, ashamed of who they are, insecure, comparing themselves
             tired: exhausted, overwhelmed, burnt out, caring for others without rest
             lost: a decision to make, unsure of direction, purpose or meaning
             alone: lonely, left out, isolated, missing connection
-            restless: habits, cravings, distraction, putting things off, a mind that won't settle
+            restless: habits, addiction, relapse, cravings, distraction, putting things off, a mind that won't settle
             good: happy, grateful, proud, confident, calm
             Reply with the category word only.
             """)

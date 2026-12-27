@@ -1,28 +1,21 @@
 import Foundation
 
-/// A lesson being read, from the verse the reader landed on to the end of the lesson's verses.
+/// A lesson being read, from the first verse of one of its passages to the last.
 /// The page after its last verse is the explanation.
 struct LessonSession: Equatable {
     let lessonIndex: Int
-    /// Global verse indices still to read.
+    let passage: UnitRange
+    /// What the reader came to the guidance flow for.
+    let need: GuidanceNeed?
+    /// Global verse indices.
     let verses: ClosedRange<Int>
-    /// Set in the guidance flow once the reader's need is known.
-    var need: GuidanceNeed?
 
-    init(lessonIndex: Int, verses: ClosedRange<Int>, need: GuidanceNeed? = nil) {
+    init(lessonIndex: Int, passage: UnitRange, need: GuidanceNeed? = nil) {
         self.lessonIndex = lessonIndex
-        self.verses = verses
+        self.passage = passage
         self.need = need
-    }
-
-    /// Starts at `verse` and runs to the end of the longest of the lesson's ranges holding it.
-    init?(lessonIndex: Int, landingOn verse: Int, units: [UnitRange]) {
-        let ranges = units.map { u -> ClosedRange<Int> in
-            let start = VersesInfo.getIndexOfVerse(chapter: u.chapter, verse: u.start)
-            return start...max(start, start + u.end - u.start)
-        }
-        guard let range = ranges.filter({ $0.contains(verse) }).max(by: { $0.count < $1.count }) else { return nil }
-        self.init(lessonIndex: lessonIndex, verses: verse...range.upperBound)
+        let start = VersesInfo.getIndexOfVerse(chapter: passage.chapter, verse: passage.start)
+        verses = start...max(start, start + passage.end - passage.start)
     }
 
     /// The explanation's place in the pager.
@@ -40,12 +33,4 @@ struct LessonSession: Equatable {
         let outside = max(Double(verses.lowerBound) - position, position - explanationPosition, 0)
         return max(0, 1 - outside * 2)
     }
-}
-
-/// Two versions of the end of a lesson, to compare on the phone. Only test builds can switch.
-enum LessonEnding: String, CaseIterable {
-    /// The explanation is the next page.
-    case page
-    /// The last verse stays put while the explanation rises over it, as far as the reader swipes.
-    case sheet
 }

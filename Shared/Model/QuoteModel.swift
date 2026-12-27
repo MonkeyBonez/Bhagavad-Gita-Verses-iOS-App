@@ -13,8 +13,8 @@ import SwiftUI
     var viewBookmarkAddIndicator: Bool = false
     // Increment this token to signal views to run an intro animation
     var animateFromEndToken: Int = 0
-    /// The verse on screen was opened as the weekly one, so it is read as a lesson.
-    private(set) var isWeeklyVerse = false
+    /// Set while the verse on screen was opened as the weekly one, so that it is read as a lesson.
+    private(set) var weeklyPick: WeeklyPick?
 
     var quote: Verse {
         versesReader.currentVerse
@@ -73,7 +73,7 @@ import SwiftUI
     }
 
     func setToChapterVerse(chapter: Int, verse: Int) {
-        isWeeklyVerse = false
+        weeklyPick = nil
         versesReader.setCurrentByChapterVerse(chapter, verse)
         animateFromEndToken &+= 1
     }
@@ -130,7 +130,7 @@ extension QuoteModel {
     private func setToWeeklyPick(for date: Date = Date()) {
         let pick = WeeklyPickSync.getOrComputePick(forWeekOf: date, with: weeklyHeuristic)
         versesReader.setCurrentByChapterVerse(pick.chapter, pick.verse)
-        isWeeklyVerse = true
+        weeklyPick = pick
     }
 }
 

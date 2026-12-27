@@ -6,7 +6,6 @@ struct JournalSheetView: View {
 
     @Binding var query: String
 
-    let isSearching: Bool
 
     let onSearch: () -> Void
     let onClose: () -> Void
@@ -68,13 +67,13 @@ struct JournalSheetView: View {
                                 }
                                 .buttonStyle(.glassProminent)
                                 .tint(AppColors.vividPurple)
-                                .disabled(isSearching || query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                                .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                             } else {
                                 Button(action: { onSearch(); onClose() }) {
                                     Image(systemName: "sparkle.magnifyingglass")
                                 }
                                 .tint(foregroundColor)
-                                .disabled(isSearching || query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                                .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                             }
                         }
                     }
@@ -92,7 +91,6 @@ struct JournalSheetView: View {
         var body: some View {
             JournalSheetView(
                 query: $query,
-                isSearching: false,
                 onSearch: {},
                 onClose: {}
             )

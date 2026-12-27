@@ -14,9 +14,35 @@ public final class LessonSearchHelper {
     private let pairTokenizer: PairWordPieceTokenizer
     private let reranker: MiniLMReranker
 
+    /// Vectors of texts already ranked once.
+    private var vectors: [String: [Float]] = [:]
+
     public init?() {
         guard let tok = RetrieverWordPieceTokenizer(), let emb = E5RetrieverEmbedder(), let idx = LessonEmbeddingIndex(), let pt = PairWordPieceTokenizer(), let rr = MiniLMReranker() else { return nil }
         tokenizer = tok; embedder = emb; index = idx; pairTokenizer = pt; reranker = rr
+    }
+
+    /// Indices of `passages`, closest in meaning to `text` first. Empty if the model fails.
+    func rank(_ passages: [String], for text: String) -> [Int] {
+        guard let query = embed(text, prefix: "query: ") else { return [] }
+        let scores = passages.map { passage -> Float in
+            guard let vector = vectors[passage] ?? embed(passage, prefix: "passage: ") else { return -1 }
+            vectors[passage] = vector
+            return zip(query, vector).reduce(0) { $0 + $1.0 * $1.1 }
+        }
+        return passages.indices.sorted { scores[$0] > scores[$1] }
+    }
+
+    /// The same order, judged by the slower cross-encoder.
+    func rerank(_ passages: [String], for text: String) -> [Int] {
+        let scores = reranker.scoreBatch(query: text, passages: passages, tokenizer: pairTokenizer, maxLen: 160, maxQuery: 48)
+        guard scores.count == passages.count, scores.allSatisfy({ $0.isFinite && abs($0) < 1e6 }) else { return [] }
+        return passages.indices.sorted { scores[$0] > scores[$1] }
+    }
+
+    private func embed(_ text: String, prefix: String) -> [Float]? {
+        let encoded = tokenizer.encode(text, maxLen: 128, prefix: prefix)
+        return embedder.embed(inputIds: encoded.ids, attentionMask: encoded.mask)
     }
 
     public func search(text: String, topK: Int = 10, retrieveTopK: Int = 20, doRerank: Bool = true) -> [LessonResult] {

@@ -4,7 +4,7 @@ import Combine
 
 struct EmotionWheelView: View {
     let roots: [EmotionNode]
-    let onSelect: (String, GuidanceNeed?) -> Void
+    let onSelect: (GuidanceRequest) -> Void
     let initialVelocity = 0.07
     let initialInertiaDecay = 0.99
 
@@ -27,8 +27,7 @@ struct EmotionWheelView: View {
     @State private var themeTo: Color = .gray
     @State private var morphProgress: CGFloat = 1.0
     @State private var centerScale: CGFloat = 1.15
-    @State private var pendingQuery: String? = nil
-    @State private var pendingNeed: GuidanceNeed? = nil
+    @State private var pendingRequest: GuidanceRequest?
     @State private var didTriggerHapticForCurrentTap: Bool = false
     @State private var didSendQueryForCurrentTap: Bool = false
     @State private var ringRotation: Angle = .degrees(0)
@@ -386,14 +385,13 @@ struct EmotionWheelView: View {
                     let root = path.first?.label ?? tapped.label
                     let mid = path.dropFirst().first?.label ?? tapped.label
                     let leaf = tapped.label
-                    pendingQuery = EmotionQueryBuilder.build(root: root, mid: mid, leaf: leaf)
-                    pendingNeed = GuidanceNeedSorter.need(root: root, mid: mid, leaf: leaf)
+                    pendingRequest = .feeling(root: root, mid: mid, leaf: leaf)
                 }
                 triggerExpandHaptic(depth: targetDepth)
                 didTriggerHapticForCurrentTap = true
-                if !didSendQueryForCurrentTap, let q = pendingQuery {
+                if !didSendQueryForCurrentTap, let request = pendingRequest {
                     didSendQueryForCurrentTap = true
-                    onSelect(q, pendingNeed)
+                    onSelect(request)
                 }
                 innerCurrentOpacity = 1
                 withAnimation(.easeInOut(duration: 0.35)) { innerCurrentOpacity = 0 }
@@ -459,7 +457,7 @@ struct EmotionWheelView: View {
                         morphProgress = 1
                     }
                     // Query was sent at centering; just clear flags
-                    pendingQuery = nil
+                    pendingRequest = nil
                     didTriggerHapticForCurrentTap = false
                     didSendQueryForCurrentTap = false
                 }
@@ -591,7 +589,7 @@ private struct EmotionBubbleView: View {
                             }
                         }
                 } else {
-                    EmotionWheelView(roots: nodes) { _, _ in }
+                    EmotionWheelView(roots: nodes) { _ in }
                 }
             }
 

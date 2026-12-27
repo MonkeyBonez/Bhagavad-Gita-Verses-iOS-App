@@ -82,16 +82,16 @@ struct WeeklyPickSyncTests {
     // MARK: - Lesson rotation
 
     @Test func everyLessonIsShownBeforeAnyRepeats() {
-        let order = [5, 2] + (0..<77).filter { $0 != 5 && $0 != 2 }
+        let order = [5, 2] + (0..<122).filter { $0 != 5 && $0 != 2 }
         var lastShown: [Int: TimeInterval] = [:]
         var picks: [Int] = []
-        for week in 0..<154 {
+        for week in 0..<244 {
             let pick = WeeklyShownHistory.next(in: order, lastShown: lastShown)!
             lastShown[pick] = Double(week)
             picks.append(pick)
         }
-        #expect(Array(picks.prefix(77)) == order)
-        #expect(Array(picks.suffix(77)) == order)   // then the same cycle again
+        #expect(Array(picks.prefix(122)) == order)
+        #expect(Array(picks.suffix(122)) == order)   // then the same cycle again
     }
 
     // MARK: - Bookmark recency
@@ -113,9 +113,17 @@ struct WeeklyPickSyncTests {
     }
 
     /// End to end with the bundled models: a blank embedding would return lessons in file order.
-    @Test func searchFindsTheGriefLesson() throws {
-        let results = try #require(LessonSearchHelper()).search(text: "I'm grieving my father", topK: 3, retrieveTopK: 10)
-        #expect(results.first?.text.localizedCaseInsensitiveContains("griev") == true)
+    @Test func searchFindsTheForgivenessLesson() throws {
+        let results = try #require(LessonSearchHelper()).search(text: "How do I forgive someone?", topK: 3, retrieveTopK: 10)
+        #expect(results.contains { $0.text.localizedCaseInsensitiveContains("forgiv") })
         #expect(results.allSatisfy { $0.cosine > 0.5 })
+    }
+
+    /// Every weekly pick has to open as a lesson, on its first passage.
+    @Test func weeklyPicksLandOnAPassageOfTheirLesson() {
+        let pick = SattvicWeeklyHeuristic(shouldPersistShown: false).pick(for: now)
+        let first = LessonCatalog.passages(at: pick.lessonIndex).first
+        #expect(first?.chapter == pick.chapter && first?.start == pick.verse)
+        #expect(LessonCatalog.lesson(at: pick.lessonIndex) == pick.lessonText)
     }
 }

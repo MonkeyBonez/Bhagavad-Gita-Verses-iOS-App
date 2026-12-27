@@ -89,82 +89,216 @@ struct GlossaryTests {
 
 struct LessonSessionTests {
     private func index(_ c: Int, _ v: Int) -> Int { VersesInfo.getIndexOfVerse(chapter: c, verse: v) }
-    private let units = [UnitRange(chapter: 6, start: 12, end: 12), UnitRange(chapter: 6, start: 10, end: 14)]
+    private func session(_ c: Int, _ start: Int, _ end: Int) -> LessonSession {
+        LessonSession(lessonIndex: 0, passage: UnitRange(chapter: c, start: start, end: end))
+    }
 
-    @Test func runsFromTheLandingVerseToTheEndOfTheLesson() throws {
-        let s = try #require(LessonSession(lessonIndex: 0, landingOn: index(6, 12), units: units))
-        #expect(s.verses == index(6, 12)...index(6, 14))
+    @Test func readsThePassageFromStartToEnd() {
+        #expect(session(6, 10, 15).verses == index(6, 10)...index(6, 15))
+        #expect(session(2, 47, 47).verses == index(2, 47)...index(2, 47))
     }
 
     @Test func everyVerseIsAStepAndSoIsTheExplanation() {
-        let s = LessonSession(lessonIndex: 0, verses: 10...13)
+        let s = session(1, 11, 14)
         #expect(s.progress(at: 10, arrived: 0) == 0)
         #expect(s.progress(at: 10) == 0.2 && s.progress(at: 9.5) == 0.2)
         #expect(abs(s.progress(at: 10.5) - 0.3) < 1e-9)
         #expect(s.progress(at: 13) == 0.8)
         #expect(s.explanationPosition == 14 && s.progress(at: 14) == 1 && s.progress(at: 14.6) == 1)
-        let single = LessonSession(lessonIndex: 0, verses: 5...5)
+        let single = session(1, 6, 6)
         #expect(single.progress(at: 5) == 0.5 && single.progress(at: 5.5) == 0.75 && single.progress(at: 6) == 1)
     }
 
     @Test func wheelFadesOnTheWayOutOfTheLesson() {
-        let s = LessonSession(lessonIndex: 0, verses: 10...13)
+        let s = session(1, 11, 14)
         #expect(s.presence(at: 10) == 1 && s.presence(at: 12.5) == 1 && s.presence(at: 14) == 1)
         #expect(s.presence(at: 14.25) == 0.5 && s.presence(at: 15) == 0 && s.presence(at: 9) == 0)
-    }
-
-    @Test func spinIsOneQuickCircleThenSlow() {
-        #expect(LessonWheel.spin(after: 0, quickTurn: true) == 0)
-        #expect(abs(LessonWheel.spin(after: 1.8, quickTurn: true) - 365.4) < 1e-9)
-        #expect(abs(LessonWheel.spin(after: 11.8, quickTurn: true) - 395.4) < 1e-9)
-        #expect(LessonWheel.spin(after: 10, quickTurn: false) == 30)
     }
 
     @Test func wheelIsSmallUpToTheIPhone16AndMediumAbove() {
         #expect([667, 812, 844, 852].allSatisfy { LessonWheel.diameter(screenHeight: $0) == 96 })
         #expect([874, 896, 932].allSatisfy { LessonWheel.diameter(screenHeight: $0) == 130 })
     }
+}
 
-    @Test func needsAVerseInsideTheLesson() {
-        #expect(LessonSession(lessonIndex: 0, landingOn: index(2, 47), units: units) == nil)
+struct WheelPhaseTests {
+    private let done = LessonWheel.spinTime + LessonWheel.openTime
+    private func phase(_ offset: Double, _ seconds: Double = 0, opened: Bool = false, reduceMotion: Bool = false) -> WheelPhase {
+        WheelPhase(offset: offset, seconds: seconds, hasOpened: opened, reduceMotion: reduceMotion)
+    }
+
+    @Test func firstTimeTheWheelFillsThenWaitsInTheMiddleThenOpens() {
+        #expect(phase(-1).fill == 0 && phase(-1).center == 0)
+        let arrived = phase(0)
+        #expect(arrived.fill == 1 && arrived.center == 1 && arrived.open == 0 && arrived.pageOpacity == 0)
+        #expect(phase(0, LessonWheel.spinTime).open == 0 && phase(0, LessonWheel.spinTime).spin > 300)
+        #expect(phase(0, done).open == 1 && phase(0, done).pageOpacity == 1 && phase(0, done).pageScale == 1)
+    }
+
+    @Test func nothingJumpsWhenTheFirstOpeningEnds() {
+        let before = phase(0, done), after = phase(0, done, opened: true)
+        #expect(before.open == after.open && before.pageOpacity == after.pageOpacity && before.pageScale == after.pageScale)
+    }
+
+    @Test func afterwardsItFollowsTheFinger() {
+        let half = phase(-0.4, done, opened: true)
+        #expect(half.open > 0 && half.open < 1 && half.spin == 0)
+        #expect(phase(-1, done, opened: true).open == 0)
+    }
+
+    @Test func goingOnFadesThePageWithoutTheWheel() {
+        let past = phase(0.3, done, opened: true)
+        #expect(past.wheelOpacity == 0 && past.pageOpacity > 0 && past.pageOpacity < 1 && past.pageScale == 1)
+        #expect(phase(1, done, opened: true).pageOpacity == 0)
+    }
+
+    @Test func reduceMotionOnlyFades() {
+        for offset in [-1, -0.6, -0.2, 0, 0.4] {
+            let p = phase(offset, 0.5, reduceMotion: true)
+            #expect(p.open == 0 && p.center == 0 && p.spin == 0 && p.pageScale == 1)
+        }
+        #expect(phase(0, reduceMotion: true).pageOpacity == 1 && phase(0, reduceMotion: true).wheelOpacity == 0)
+    }
+
+    @MainActor @Test func interruptedOpeningsStartOverAndTapsHurry() {
+        let wheel = LessonWheel()
+        wheel.startOpening()
+        #expect(wheel.isOpening && wheel.hurryOpening())
+        #expect(wheel.openingSeconds(at: Date()) >= LessonWheel.spinTime)
+        wheel.pauseOpening()
+        #expect(!wheel.isOpening && !wheel.hasOpened)
+        wheel.closeUnlessOpened()
+        #expect(wheel.openingSeconds(at: Date()) == 0)
+        wheel.finishOpening()
+        wheel.closeUnlessOpened()
+        #expect(wheel.hasOpened && !wheel.hurryOpening())
+        wheel.reset()
+        #expect(!wheel.hasOpened)
     }
 }
 
 struct LessonExplanationTests {
+    private let main = UnitRange(chapter: 2, start: 47, end: 47), other = UnitRange(chapter: 4, start: 19, end: 21)
     private let source = LessonExplanations(
         openers: ["grief": "Opener."],
-        lessons: ["Act.": .init(explanation: "Why it follows.", connections: ["worry": "For worry."])])
+        lessons: ["Act.": .init(main: .init(explanation: "Why it follows.", connections: ["worry": "For worry."]),
+                                also: ["4:19-21": .init(explanation: "The other passage.", connections: [:])])])
 
     @Test func weeklyLessonShowsOnlyTheStaticExplanation() throws {
-        let e = try #require(LessonExplanation(lesson: "Act.", why: "old", reference: "2.47", need: nil, source: source))
-        #expect(e.connection == nil && e.body == "Why it follows.")
+        let e = try #require(LessonExplanation(lesson: "Act.", passage: main, need: nil, source: source))
+        #expect(e.connection == nil && e.body == "Why it follows." && e.reference == "2.47")
     }
 
     @Test func guidanceLeadsWithTheConnectionForTheNeed() {
-        #expect(LessonExplanation(lesson: "Act.", why: nil, reference: "", need: .worry, source: source)?.connection == "For worry.")
-        #expect(LessonExplanation(lesson: "Act.", why: nil, reference: "", need: .grief, source: source)?.connection == "Opener.")
+        #expect(LessonExplanation(lesson: "Act.", passage: main, need: .worry, source: source)?.connection == "For worry.")
+        #expect(LessonExplanation(lesson: "Act.", passage: main, need: .grief, source: source)?.connection == "Opener.")
     }
 
-    @Test func rewordedLessonFallsBackToItsWhy() {
-        #expect(LessonExplanation(lesson: "Reworded.", why: "Its why.", reference: "", need: nil, source: source)?.body == "Its why.")
-        #expect(LessonExplanation(lesson: "Reworded.", why: nil, reference: "", need: nil, source: source) == nil)
-        #expect(LessonExplanation(lesson: nil, why: "x", reference: "", need: nil, source: source) == nil)
+    @Test func everyPassageHasItsOwnExplanation() throws {
+        let e = try #require(LessonExplanation(lesson: "Act.", passage: other, need: nil, source: source))
+        #expect(e.body == "The other passage." && e.reference == "4.19–21")
+        #expect(LessonExplanation(lesson: "Reworded.", passage: main, need: nil, source: source) == nil)
     }
 
-    /// Every need has an opener and every shipped lesson has something to show at the end.
-    @Test func shippedAssetCoversEveryLessonAndNeed() throws {
+    /// Every need has an opener, and every passage in the app has its own text.
+    @Test func shippedAssetCoversEveryPassageAndNeed() throws {
         let shipped = LessonExplanations.shared
         let needs = Set(GuidanceNeed.allCases.map(\.rawValue))
         #expect(Set(shipped.openers.keys) == needs)
-        #expect(!shipped.lessons.isEmpty)
-        for (lesson, entry) in shipped.lessons {
-            #expect(!entry.explanation.isEmpty, "\(lesson)")
-            #expect(!entry.connections.isEmpty && needs.isSuperset(of: entry.connections.keys), "\(lesson)")
+        #expect(shipped.lessons.count == LessonCatalog.count)
+        var bodies = Set<String>(), passages = 0
+        for i in 0..<LessonCatalog.count {
+            let lesson = try #require(LessonCatalog.lesson(at: i))
+            #expect(!LessonCatalog.passages(at: i).isEmpty, "\(lesson)")
+            for passage in LessonCatalog.passages(at: i) {
+                let entry = try #require(shipped.entry(lesson: lesson, passage: passage))
+                bodies.insert(entry.explanation)
+                passages += 1
+                #expect(!entry.connections.isEmpty && needs.isSuperset(of: entry.connections.keys), "\(lesson)")
+                #expect(passage.end <= VersesInfo.versesPerChapter[passage.chapter - 1], "\(passage.key)")
+            }
         }
-        let texts = try #require(LessonTextsIndex())
-        for i in 0..<texts.count {
-            #expect(shipped.explanation(lesson: texts.text(forIndex: i)!, why: VerseLessonMap.why(at: i)) != nil)
+        #expect(passages == 130 && bodies.count == passages)
+    }
+}
+
+struct FeelingLessonsTests {
+    @Test func everyFeelingHasLessonsPickedByHand() throws {
+        let map = FeelingLessons.shared
+        var feelings = 0
+        for root in try EmotionWheelLoader.load() {
+            for mid in root.children ?? [] {
+                for leaf in mid.children ?? [] {
+                    let ids = map.lessons(for: .feeling(root: root.label, mid: mid.label, leaf: leaf.label))
+                    #expect((2...3).contains(ids.count) && ids.allSatisfy { LessonCatalog.lesson(at: $0) != nil }, "\(leaf.label)")
+                    feelings += 1
+                }
+            }
         }
+        #expect(map.wheel.count == feelings)
+    }
+
+    @Test func everyPickableColorEmotionHasLessons() {
+        for key in ColorEmotionEngine().evaluate(color: .blue).probs.keys {
+            #expect(!FeelingLessons.shared.lessons(for: .color(key)).isEmpty, "\(key)")
+        }
+    }
+
+    /// Pins the indices to the lessons they were picked as.
+    @Test func violatedOpensOnStandingUpForWhatIsRight() throws {
+        let first = try #require(FeelingLessons.shared.lessons(for: .feeling(root: "Mad", mid: "Hateful", leaf: "Violated")).first)
+        #expect(LessonCatalog.lesson(at: first) == "Stand up for what is right, even when it is hard.")
+        #expect(LessonCatalog.passages(at: first) == [UnitRange(chapter: 2, start: 31, end: 33)])
+    }
+}
+
+@MainActor
+struct GuidanceSearchTests {
+    @Test func everyNeedHasEnoughNotes() {
+        for need in GuidanceNeed.allCases {
+            #expect(GuidanceSearch.firstPerLesson(GuidanceSearch.notes(for: need)).count >= 12, "\(need)")
+        }
+    }
+
+    @Test func aPassageWithANoteForTheNeedComesFirst() throws {
+        for need in GuidanceNeed.allCases {
+            let noted = GuidanceSearch.notes(for: need).map(\.match)
+            for lesson in Set(noted.map(\.lessonIndex)) {
+                #expect(noted.contains(try #require(GuidanceSearch.match(lesson: lesson, need: need))))
+            }
+        }
+    }
+
+    @Test func readsNoteNumbersFromAReply() {
+        #expect(GuidanceSearch.picks(in: "3, 1, 12", count: 12) == [2, 0, 11])
+        #expect(GuidanceSearch.picks(in: "Notes 2, 2, 0, 13 and 5.", count: 12) == [1, 4])
+        #expect(GuidanceSearch.picks(in: "I can't help with that", count: 12).isEmpty)
+    }
+
+    @Test func feelingsAreAnsweredFromTheMapWithoutRepeating() async throws {
+        let search = GuidanceSearch()
+        let request = GuidanceRequest.feeling(root: "Sad", mid: "Lonely", leaf: "Isolated")
+        var last: Int?
+        for _ in 0..<12 {
+            let match = try #require(await search.find(request))
+            #expect(FeelingLessons.shared.lessons(for: request).contains(match.lessonIndex))
+            #expect(match.need == .alone && match.lessonIndex != last)
+            last = match.lessonIndex
+        }
+    }
+
+    /// End to end with the bundled models, with Apple Intelligence or without.
+    @Test func typedTextGetsALessonWrittenForItsNeed() async throws {
+        let match = try #require(await GuidanceSearch().find(.typed("My dad died last month and I miss him")))
+        #expect(match.need == .grief)
+        #expect(GuidanceSearch.notes(for: .grief).map(\.match).contains(match))
+    }
+
+    @Test func notesAreRankedByMeaning() throws {
+        let helper = try #require(LessonSearchHelper())
+        let notes = ["Food keeps the body strong.", "The person you lost is still loved.", "Work goes on every day."]
+        #expect(helper.rank(notes, for: "I'm grieving my father").first == 1)
+        #expect(helper.rerank(notes, for: "I'm grieving my father").first == 1)
     }
 }
 
@@ -184,6 +318,10 @@ struct GuidanceNeedSorterTests {
         #expect(GuidanceNeedSorter.need(root: "Sad", mid: "Guilty", leaf: "Remorse") == .guilt)
         #expect(GuidanceNeedSorter.need(root: "Sad", mid: "Guilty", leaf: "Ashamed") == .worth)
         #expect(GuidanceNeedSorter.need(root: "Sad", mid: "Depressed", leaf: "Empty") == .low)
+        #expect(GuidanceNeedSorter.need(root: "Mad", mid: "Critical", leaf: "Skeptical") == .lost)
+        #expect(GuidanceNeedSorter.need(root: "Mad", mid: "Critical", leaf: "Judging") == .conflict)
+        #expect(GuidanceNeedSorter.need(root: "Scared", mid: "Swamped", leaf: "Helpless") == .tired)
+        #expect(GuidanceNeedSorter.need(root: "Scared", mid: "Confused", leaf: "Discouraged") == .worth)
     }
 
     @Test func everyPickableColorEmotionHasANeed() {

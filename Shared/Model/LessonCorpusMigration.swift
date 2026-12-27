@@ -3,7 +3,7 @@ import Foundation
 /// Invalidates lesson-index-keyed state when the lesson corpus is replaced.
 ///
 /// Lesson "ids" are array positions in `lessons_meta.json`, not stable identifiers — when the
-/// corpus went from 396 generated lessons to 77 curated ones, index 12 stopped meaning what it
+/// corpus went from 396 generated lessons to 77 curated ones, and then to 122, index 12 stopped meaning what it
 /// used to mean, and the V2 assets dropped the `old_cluster_id` link that could have mapped the
 /// two. So old indices can't be translated, only discarded: `weekly_shown_history` (the
 /// "don't repeat a lesson for 180 days" set) would otherwise suppress arbitrary *new* lessons
@@ -18,7 +18,7 @@ enum LessonCorpusMigration {
     /// Identifies the shipped lesson corpus. **Bump this whenever a regeneration changes the
     /// lesson count or their order** — index meanings shift either way. `versionConstant`
     /// tests pin the numeric suffix against the bundled corpus so drift fails CI.
-    static let currentVersion = "v2-77"
+    static let currentVersion = "v4-122"
 
     /// Runs the reset once per corpus version. Safe to call on every launch and from every
     /// process (app + widgets); the stamped marker makes it idempotent.

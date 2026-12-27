@@ -1,9 +1,15 @@
 import Foundation
 
-public struct UnitRange: Decodable {
+/// One passage of a lesson.
+public struct UnitRange: Decodable, Equatable {
     public let chapter: Int
     public let start: Int
     public let end: Int
+
+    /// "6:10-15", the way the explanations file names a passage.
+    var key: String { start == end ? "\(chapter):\(start)" : "\(chapter):\(start)-\(end)" }
+    /// "6.10–15", the way the app shows it.
+    var reference: String { start == end ? "\(chapter).\(start)" : "\(chapter).\(start)–\(end)" }
 }
 
 private struct LessonUnitsEntry: Decodable {

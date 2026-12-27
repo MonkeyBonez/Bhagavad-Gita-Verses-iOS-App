@@ -1,13 +1,6 @@
 import Foundation
 
 public enum LessonNavigationHelper {
-    public static func pickRandomTarget(from units: [UnitRange]) -> (chapter: Int, verse: Int)? {
-        guard !units.isEmpty else { return nil }
-        let idx = Int.random(in: 0..<units.count)
-        let u = units[idx]
-        return (u.chapter, u.start)
-    }
-
     public static func globalIndex(forChapter chapter: Int, verse: Int) -> Int {
         return VersesInfo.getIndexOfVerse(chapter: chapter, verse: verse)
     }

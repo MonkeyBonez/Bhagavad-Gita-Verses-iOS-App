@@ -20,11 +20,7 @@ struct VerseView: View {
     @State private var showingBookmarkList: Bool = false
     /// The lesson being read. Only the weekly verse and guidance start one, so only they end in an explanation.
     @State private var session: LessonSession?
-    @AppStorage(DefaultsKeys.lessonEnding, store: SharedDefaults.defaults) private var ending = LessonEnding.page
-    @State private var explanationSheetHeight = CGFloat(0)
-    @State private var safeAreaBottom = CGFloat(0)
-    /// The pager's height, between the safe areas.
-    @State private var pageHeight = CGFloat(0)
+    @State private var safeAreaTop = CGFloat(0)
     @State private var wheel = LessonWheel()
     @State private var definition: GlossaryTerm?
     @State private var lastDefinitionTap = Date.distantPast
@@ -73,7 +69,6 @@ struct VerseView: View {
         }
         .foregroundStyle(foregroundColor)
         .frame(maxHeight: .infinity, alignment: .bottom)
-        .modifier(HiddenUnderSheet(wheel: wheel, sheetPosition: ending == .sheet ? session?.explanationPosition : nil))
     }
 
     private var headerActionView: some View {
@@ -154,39 +149,29 @@ struct VerseView: View {
                     Label("Pick Color", systemImage: "paintpalette")
                 }
             }
-            #if DEBUG
-            Section("Test build: end of a lesson") {
-                Picker("End of a lesson", selection: $ending) {
-                    Text("1. Sheet rises").tag(LessonEnding.sheet)
-                    Text("2. Next page").tag(LessonEnding.page)
-                }
-                Button("Start weekly verse again") { viewModel.setToVerseOfDay() }
-            }
-            #endif
         } label: {
             actionIcon(systemName: "sparkles")
         }
         .fullScreenCover(isPresented: $showGuidanceSheet) {
             JournalSheetView(
                 query: $guidanceQuery,
-                isSearching: guidance.isSearching,
-                onSearch: { runGuidanceSearch(text: guidanceQuery) },
+                onSearch: { runGuidanceSearch(.typed(guidanceQuery.trimmingCharacters(in: .whitespacesAndNewlines))) },
                 onClose: { showGuidanceSheet = false }
             )
         }
         .fullScreenCover(isPresented: $showingEmotionWheel) {
-            EmotionWheelContainerView(isBookmarked: viewModel.bookmarked, onQuery: { query, need in
+            EmotionWheelContainerView(isBookmarked: viewModel.bookmarked, onSelect: { request in
                 showingEmotionWheel = false
-                runGuidanceSearch(text: query, need: need)
+                runGuidanceSearch(request)
             })
         }
         .fullScreenCover(isPresented: $showingColorPicker) {
             ColorPickerSheetView(initialColor: colorScheme == .light ? AppColors.lightPeacock : AppColors.lavender,
                                  onPick: { _ in showingColorPicker = false },
                                  onClose: { showingColorPicker = false },
-                                 onSubmitQuery: { query, need in
+                                 onSubmit: { request in
                                      showingColorPicker = false
-                                     runGuidanceSearch(text: query, need: need)
+                                     runGuidanceSearch(request)
                                  })
         }
         .sheet(isPresented: $showingBookmarkList) {
@@ -260,17 +245,21 @@ struct VerseView: View {
 
     private func quotePage(globalIndex: Int) -> some View {
         GeometryReader { geo in
+            // How far the page is from the middle of the screen.
             let dx = geo.frame(in: .named("scroll")).midX - screenWidth / 2
-            // The explanation's page draws this verse standing still while the sheet rises over it.
-            let isUnderSheet = ending == .sheet && dx < -0.5 && pager.explanationFollows == globalIndex && !pager.isAnimating
             verseContent(globalIndex: globalIndex, dx: dx)
-                .opacity(isUnderSheet ? 0 : 1)
+                .opacity(sharesSwipeWithExplanation(globalIndex, dx: dx) ? max(0, 1 - 1.6 * abs(dx) / max(screenWidth, 1)) : 1)
         }
         .containerRelativeFrame(.horizontal)
         .id(globalIndex)
     }
 
-    /// `dx` is how far the page is from the middle of the screen.
+    /// The explanation doesn't slide, so the verses on either side of it fade as they pass over it.
+    private func sharesSwipeWithExplanation(_ index: Int, dx: CGFloat) -> Bool {
+        guard !pager.isAnimating, let last = session?.verses.upperBound else { return false }
+        return (index == last && dx < 0) || (index == last + 1 && dx > 0)
+    }
+
     private func verseContent(globalIndex: Int, dx: CGFloat) -> some View {
         let verse = viewModel.verse(atGlobalIndex: globalIndex)
         let normalized = min(abs(dx) / max(screenWidth, 1) / fadeThreshold, 1)
@@ -296,34 +285,14 @@ struct VerseView: View {
     @ViewBuilder
     private var explanationPage: some View {
         if let session, let explanation = explanation(for: session) {
-            let colors = PageColors(colorScheme, isBookmarked: viewModel.bookmarked)
-            let belowWheel = LessonWheel.topPadding + wheelDiameter + LessonWheel.gap
             GeometryReader { geo in
-                switch ending {
-                case .page:
-                    ExplanationPage(explanation: explanation, colors: colors, top: belowWheel, bottom: 100,
-                                    onDefine: showDefinition)
-                case .sheet:
-                    // Coming in, the page stands still and only the sheet moves; going on, the verse
-                    // leaves with the page and the sheet sinks where it is.
-                    let dx = geo.frame(in: .named("scroll")).minX
-                    let down = min(abs(dx) / max(geo.size.width, 1), 1)
-                    let isShowing = abs(dx) < geo.size.width - 0.5 // not while an earlier page is turning
-                    let maxHeight = max(geo.size.height - belowWheel, 0)
-                    ZStack(alignment: .bottom) {
-                        verseContent(globalIndex: session.verses.upperBound, dx: min(dx, 0))
-                            .offset(x: -max(dx, 0))
-                            .accessibilityHidden(true)
-                            .allowsHitTesting(false)
-                            .opacity(isShowing ? 1 : 0)
-                        ExplanationSheet(explanation: explanation, colors: colors, maxHeight: maxHeight,
-                                         bottomInset: safeAreaBottom, height: $explanationSheetHeight,
-                                         onDefine: showDefinition,
-                                         onClose: { pager.goToPrevious(animated: !reduceMotion) })
-                            .offset(x: -dx, y: down * ((explanationSheetHeight > 0 ? explanationSheetHeight : maxHeight) + safeAreaBottom + 20))
-                            .opacity(isShowing ? 1 : 0)
-                    }
-                }
+                let dx = geo.frame(in: .named("scroll")).minX
+                ExplanationPage(explanation: explanation, colors: PageColors(colorScheme, isBookmarked: viewModel.bookmarked),
+                                wheelDiameter: wheelDiameter, numberY: screenHeight * 0.36 - safeAreaTop, onDefine: showDefinition)
+                    .modifier(RevealedByWheel(wheel: wheel, session: session))
+                    // It stands still while the wheel opens onto it.
+                    .offset(x: -dx)
+                    .opacity(abs(dx) < geo.size.width - 0.5 ? 1 : 0)
             }
             .containerRelativeFrame(.horizontal)
             .id(VersePager.explanationPage)
@@ -354,7 +323,6 @@ struct VerseView: View {
             )
             .scrollTargetBehavior(.paging)
             .scrollIndicators(.hidden)
-            .scrollClipDisabled() // the sheet's paper runs to the bottom of the screen
             .coordinateSpace(.named("scroll"))
             .scrollPosition(id: $pager.scrollPosition, anchor: .center)
             .onScrollGeometryChange(for: Double.self) { geo in
@@ -369,7 +337,7 @@ struct VerseView: View {
                 if phase == .idle {
                     readerSettled()
                 } else {
-                    wheel.stopSpinning()
+                    wheel.pauseOpening()
                     wheel.show()
                 }
             }
@@ -379,8 +347,7 @@ struct VerseView: View {
                     Color.clear
                         .onAppear {
                             screenWidth = geometry.size.width
-                            pageHeight = geometry.size.height
-                            safeAreaBottom = geometry.safeAreaInsets.bottom
+                            safeAreaTop = geometry.safeAreaInsets.top
                             screenHeight = geometry.size.height + geometry.safeAreaInsets.top + geometry.safeAreaInsets.bottom
                         }
                 }
@@ -392,9 +359,7 @@ struct VerseView: View {
                 definition = nil
             }
             if let session {
-                LessonWheelView(wheel: wheel, session: session, diameter: wheelDiameter, color: foregroundColor)
-                    .padding(.top, LessonWheel.topPadding)
-                    .frame(maxHeight: .infinity, alignment: .top)
+                LessonWheelView(wheel: wheel, session: session, diameter: wheelDiameter, color: foregroundColor, topInset: safeAreaTop)
             }
             VStack {
                 headerActionView
@@ -479,11 +444,10 @@ extension VerseView {
     /// Begins the weekly verse's lesson, if that is what the app is opening on.
     private func startLesson() {
         definition = nil
-        guard viewModel.isWeeklyVerse else { return begin(nil) }
-        let verse = viewModel.quote
-        begin(VerseLessonMap.index(chapter: verse.chapterNumber, verse: verse.verseNumber).flatMap {
-            LessonSession(lessonIndex: $0, landingOn: viewModel.currentGlobalIndex, units: VerseLessonMap.units(at: $0))
-        })
+        guard let pick = viewModel.weeklyPick else { return begin(nil) }
+        // Verses can belong to more than one lesson, so the pick says which this is.
+        let passage = LessonCatalog.passages(at: pick.lessonIndex).first { $0.chapter == pick.chapter && $0.start == pick.verse }
+        begin(passage.map { LessonSession(lessonIndex: pick.lessonIndex, passage: $0) })
     }
 
     /// Puts a lesson in the pager, with its explanation after its last verse, or takes the last one out.
@@ -494,15 +458,18 @@ extension VerseView {
     }
 
     /// The page came to rest. Nothing is decided mid-swipe, because the reader may still turn back.
+    /// The lesson stays in the pager when they go on, so that they can come back to its explanation.
     private func readerSettled() {
         guard let session else { return }
         if pager.isOnExplanation {
             wheel.show()
-            if !reduceMotion { wheel.spin() }
+            if reduceMotion { wheel.finishOpening() } else { wheel.startOpening() }
         } else if session.verses.contains(pager.selectedIndex) {
+            wheel.closeUnlessOpened()
             wheel.showBriefly()
         } else {
-            begin(nil)
+            if pager.selectedIndex > session.verses.upperBound { wheel.finishOpening() }
+            wheel.hide()
         }
     }
 
@@ -515,15 +482,7 @@ extension VerseView {
     }
 
     private func explanation(for session: LessonSession) -> LessonExplanation? {
-        LessonExplanation(lesson: VerseLessonMap.lesson(at: session.lessonIndex),
-                          why: VerseLessonMap.why(at: session.lessonIndex),
-                          reference: reference(VerseLessonMap.units(at: session.lessonIndex)),
-                          need: session.need)
-    }
-
-    private func reference(_ units: [UnitRange]) -> String {
-        guard let u = units.max(by: { $0.end - $0.start < $1.end - $1.start }) else { return "" }
-        return u.start == u.end ? "\(u.chapter).\(u.start)" : "\(u.chapter).\(u.start)–\(u.end)"
+        LessonExplanation(lesson: LessonCatalog.lesson(at: session.lessonIndex), passage: session.passage, need: session.need)
     }
 
     // MARK: Definitions
@@ -553,9 +512,8 @@ extension VerseView {
             guard !wasDragging, lastDrag < recent, lastDefinitionTap < recent else { return }
             if cardWasOpen {
                 withAnimation(.easeOut(duration: 0.2)) { definition = nil }
-            } else if pager.isOnExplanation, ending == .sheet {
-                // The verse above the sheet closes it, and so does the handle; the rest is for reading.
-                if location.y < pageHeight - explanationSheetHeight + ExplanationSheet.handleHeight { pager.goToPrevious(animated: !reduceMotion) }
+            } else if forward, pager.isOnExplanation, wheel.hurryOpening() {
+                return
             } else if forward {
                 pager.goToNext(animated: !reduceMotion)
             } else {
@@ -583,25 +541,18 @@ extension VerseView {
 
 // MARK: - Guidance search
 extension VerseView {
-    /// `need` is known up front for the emotion wheel and color picker; typed text is sorted while
-    /// the search runs.
-    private func runGuidanceSearch(text: String, need: GuidanceNeed? = nil) {
+    private func runGuidanceSearch(_ request: GuidanceRequest) {
         showGuidanceSheet = false
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
         let origin = pager.selectedIndex
         definition = nil
         // Faint pages turn until the search is done, then slow down onto its verse
         pager.flipUntilNavigated(reduceMotion: reduceMotion)
         begin(nil)
         Task {
-            if let match = await guidance.findVerse(for: trimmed) {
-                begin(LessonSession(lessonIndex: match.lessonIndex, landingOn: match.verse,
-                                    units: VerseLessonMap.units(at: match.lessonIndex)))
-                pager.navigate(to: match.verse)
-                // The verse needn't wait for this: it is only used once the lesson is finished.
-                let sorted: GuidanceNeed? = if let need { need } else { await GuidanceNeedSorter.need(for: trimmed) }
-                if session?.lessonIndex == match.lessonIndex { session?.need = sorted }
+            if let match = await guidance.find(request) {
+                let lesson = LessonSession(lessonIndex: match.lessonIndex, passage: match.passage, need: match.need)
+                begin(lesson)
+                pager.navigate(to: lesson.verses.lowerBound)
             } else {
                 pager.navigate(to: origin)
                 // An alert can't present while the guidance screen is still closing
@@ -617,7 +568,7 @@ extension VerseView {
     struct EmotionWheelContainerView: View {
         @Environment(\.colorScheme) private var colorScheme
         let isBookmarked: Bool
-        let onQuery: ((String, GuidanceNeed?) -> Void)?
+        let onSelect: (GuidanceRequest) -> Void
         @State private var nodes: [EmotionNode] = []
         var body: some View {
             ZStack {
@@ -630,9 +581,7 @@ extension VerseView {
                                 if let loaded = try? EmotionWheelLoader.load() { nodes = loaded }
                             }
                     } else {
-                        EmotionWheelView(roots: nodes) { query, need in
-                            onQuery?(query, need)
-                        }
+                        EmotionWheelView(roots: nodes, onSelect: onSelect)
                     }
                 }
             }

@@ -15,44 +15,6 @@ struct NotificationTapTests {
 }
 
 @MainActor
-struct GuidanceRankingTests {
-    @Test func appleRankingRequiresThreeDistinctCatalogIDs() {
-        #expect(GuidanceSearch.validAppleIDs([0, 1, 76], catalogCount: 77))
-        #expect(!GuidanceSearch.validAppleIDs([0, 1], catalogCount: 77))
-        #expect(!GuidanceSearch.validAppleIDs([0, 1, 1], catalogCount: 77))
-        #expect(!GuidanceSearch.validAppleIDs([0, 1, 77], catalogCount: 77))
-        #expect(!GuidanceSearch.validAppleIDs([-1, 1, 2], catalogCount: 77))
-        #expect(!GuidanceSearch.validAppleIDs([0, 1, 2], catalogCount: 0))
-        #expect(!GuidanceSearch.validAppleIDs([0, 1, 2], catalogCount: -1))
-    }
-
-    @Test func bundledCatalogHasTextForEveryAppleID() throws {
-        let index = try #require(LessonTextsIndex())
-        #expect(index.count > 0)
-        for id in 0..<index.count {
-            #expect(index.text(forIndex: id)?.isEmpty == false)
-        }
-    }
-
-    @Test func appleSuccessSkipsMiniLM() async {
-        var fallbackCalled = false
-        let verse = await GuidanceSearch.chooseVerse(apple: { 0 }, fallback: {
-            fallbackCalled = true
-            return 42
-        })
-        #expect(verse == 0)
-        #expect(!fallbackCalled)
-    }
-
-    @Test func unavailableOrRefusedAppleUsesMiniLM() async {
-        let verse = await GuidanceSearch.chooseVerse(apple: { nil }, fallback: { 42 })
-        #expect(verse == 42)
-        let missing = await GuidanceSearch.chooseVerse(apple: { nil as Int? }, fallback: { nil })
-        #expect(missing == nil)
-    }
-}
-
-@MainActor
 struct VersePagerTests {
     @Test func explanationIsAPageAfterTheLessonsLastVerse() {
         let pager = VersePager(verseCount: 5, index: 2)

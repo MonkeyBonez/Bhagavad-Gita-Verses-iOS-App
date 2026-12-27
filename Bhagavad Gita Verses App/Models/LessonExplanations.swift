@@ -8,29 +8,38 @@ enum GuidanceNeed: String, CaseIterable {
 /// Explanations written ahead of time (`utils/lesson_regen_v2/build_explanations.py`). Nothing
 /// here is generated on the device: the app only chooses which prewritten text to show.
 ///
-/// Keyed by lesson text, so a reworded lesson falls back to its `why` instead of showing an
-/// explanation that was written for a different line.
+/// Keyed by lesson text, so a reworded lesson shows nothing instead of an explanation that was
+/// written for a different line. The tests check that every shipped lesson has one.
 struct LessonExplanations: Decodable {
+    /// One passage explained.
     struct Entry: Decodable {
         let explanation: String
         /// Need → a sentence or two tying this lesson to it. Only the needs the lesson serves well.
         let connections: [String: String]
     }
 
+    struct Lesson: Decodable {
+        let main: Entry
+        /// The lesson's other passages, by verse range ("4:19-21").
+        let also: [String: Entry]
+
+        private enum Keys: String, CodingKey { case also }
+
+        init(main: Entry, also: [String: Entry] = [:]) { self.main = main; self.also = also }
+
+        init(from decoder: Decoder) throws {
+            main = try Entry(from: decoder)
+            also = try decoder.container(keyedBy: Keys.self).decodeIfPresent([String: Entry].self, forKey: .also) ?? [:]
+        }
+    }
+
     static let shared = loadBundled()
 
     let openers: [String: String]
-    let lessons: [String: Entry]
+    let lessons: [String: Lesson]
 
-    /// The lesson explained on its own (weekly flow).
-    func explanation(lesson: String, why: String?) -> String? {
-        lessons[lesson]?.explanation ?? why
-    }
-
-    /// The sentence tying a lesson to what the reader came for (guidance flow). A lesson with no
-    /// line for that need gets an opener that is true of any lesson.
-    func connection(lesson: String, need: GuidanceNeed) -> String? {
-        lessons[lesson]?.connections[need.rawValue] ?? openers[need.rawValue]
+    func entry(lesson: String, passage: UnitRange) -> Entry? {
+        lessons[lesson].map { $0.also[passage.key] ?? $0.main }
     }
 
     private static func loadBundled() -> LessonExplanations {
@@ -44,22 +53,21 @@ struct LessonExplanations: Decodable {
     }
 }
 
-/// Everything the explanation sheet shows for one lesson.
+/// Everything the explanation page shows for one lesson.
 struct LessonExplanation: Identifiable, Equatable {
     let id = UUID()
     let reference: String
     let lesson: String
-    /// Guidance flow only: how the lesson meets what the reader came with.
+    /// Guidance flow only: how the lesson meets what the reader came with. A lesson with no line
+    /// for that need gets an opener that is true of any lesson.
     let connection: String?
     let body: String
 
-    /// Nil when the verse belongs to no lesson, or its lesson has no explanation.
-    init?(lesson: String?, why: String?, reference: String, need: GuidanceNeed?,
-          source: LessonExplanations = .shared) {
-        guard let lesson, let body = source.explanation(lesson: lesson, why: why) else { return nil }
-        self.reference = reference
+    init?(lesson: String?, passage: UnitRange, need: GuidanceNeed?, source: LessonExplanations = .shared) {
+        guard let lesson, let entry = source.entry(lesson: lesson, passage: passage) else { return nil }
+        self.reference = passage.reference
         self.lesson = lesson
-        self.body = body
-        self.connection = need.flatMap { source.connection(lesson: lesson, need: $0) }
+        self.body = entry.explanation
+        self.connection = need.flatMap { entry.connections[$0.rawValue] ?? source.openers[$0.rawValue] }
     }
 }
