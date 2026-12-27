@@ -1,18 +1,13 @@
 import Foundation
 
 /// A lesson being read, from the verse the reader landed on to the end of the lesson's verses.
-/// Pulling (or tapping) forward on the last verse finishes it; the page stays where it is.
+/// The page after its last verse is the explanation.
 struct LessonSession: Equatable {
     let lessonIndex: Int
     /// Global verse indices still to read.
     let verses: ClosedRange<Int>
     /// Set in the guidance flow once the reader's need is known.
     var need: GuidanceNeed?
-    var isFinished = false
-
-    /// How far past the last verse, in pages, counts as finishing. The scroll view resists there,
-    /// so this is a drag of about a sixth of the screen.
-    static let finishPull = 0.08
 
     init(lessonIndex: Int, verses: ClosedRange<Int>, need: GuidanceNeed? = nil) {
         self.lessonIndex = lessonIndex
@@ -30,18 +25,27 @@ struct LessonSession: Equatable {
         self.init(lessonIndex: lessonIndex, verses: verse...range.upperBound)
     }
 
-    /// How much of the lesson has been read, 0 to 1, for a scroll position in pages. Nothing on the
-    /// first verse, part of a step partway through a swipe. Pulling past the last verse fills the
-    /// last step.
-    func progress(at position: Double) -> Double {
-        if isFinished { return 1 }
-        let read = min(max(position - Double(verses.lowerBound), 0), Double(verses.count - 1))
-        let pull = min(max((position - Double(verses.upperBound)) / Self.finishPull, 0), 1)
-        return (read + pull) / Double(verses.count)
+    /// The explanation's place in the pager.
+    var explanationPosition: Double { Double(verses.upperBound + 1) }
+
+    /// How much of the lesson has been read, 0 to 1, for a scroll position in pages. Every verse is a
+    /// step and so is the explanation. `arrived` fills the first step as the lesson opens.
+    func progress(at position: Double, arrived: Double = 1) -> Double {
+        let read = min(max(position - Double(verses.lowerBound), 0), Double(verses.count))
+        return (read + arrived) / Double(verses.count + 1)
     }
 
-    /// Whether letting go at this scroll position finishes the lesson.
-    func isFinishing(at position: Double) -> Bool {
-        !isFinished && position >= Double(verses.upperBound) + Self.finishPull
+    /// 1 anywhere in the lesson, falling to 0 halfway through the swipe that leaves it.
+    func presence(at position: Double) -> Double {
+        let outside = max(Double(verses.lowerBound) - position, position - explanationPosition, 0)
+        return max(0, 1 - outside * 2)
     }
+}
+
+/// Two versions of the end of a lesson, to compare on the phone. Only test builds can switch.
+enum LessonEnding: String, CaseIterable {
+    /// The explanation is the next page.
+    case page
+    /// The last verse stays put while the explanation rises over it, as far as the reader swipes.
+    case sheet
 }

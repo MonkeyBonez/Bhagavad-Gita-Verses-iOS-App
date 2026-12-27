@@ -96,24 +96,28 @@ struct LessonSessionTests {
         #expect(s.verses == index(6, 12)...index(6, 14))
     }
 
-    @Test func finishesOnlyByPullingPastTheLastVerse() {
-        var s = LessonSession(lessonIndex: 0, verses: 10...13)
-        #expect(!s.isFinishing(at: 12.9) && !s.isFinishing(at: 13) && !s.isFinishing(at: 13.05))
-        #expect(s.isFinishing(at: 13.1))
-        s.isFinished = true
-        #expect(!s.isFinishing(at: 13.1))   // once only
-        #expect(s.progress(at: 13) == 1)
+    @Test func everyVerseIsAStepAndSoIsTheExplanation() {
+        let s = LessonSession(lessonIndex: 0, verses: 10...13)
+        #expect(s.progress(at: 10, arrived: 0) == 0)
+        #expect(s.progress(at: 10) == 0.2 && s.progress(at: 9.5) == 0.2)
+        #expect(abs(s.progress(at: 10.5) - 0.3) < 1e-9)
+        #expect(s.progress(at: 13) == 0.8)
+        #expect(s.explanationPosition == 14 && s.progress(at: 14) == 1 && s.progress(at: 14.6) == 1)
+        let single = LessonSession(lessonIndex: 0, verses: 5...5)
+        #expect(single.progress(at: 5) == 0.5 && single.progress(at: 5.5) == 0.75 && single.progress(at: 6) == 1)
     }
 
-    @Test func progressFollowsTheScrollPosition() {
+    @Test func wheelFadesOnTheWayOutOfTheLesson() {
         let s = LessonSession(lessonIndex: 0, verses: 10...13)
-        #expect(s.progress(at: 10) == 0 && s.progress(at: 9.5) == 0)
-        #expect(abs(s.progress(at: 10.4) - 0.1) < 1e-9)
-        #expect(s.progress(at: 13) == 0.75)
-        #expect(abs(s.progress(at: 13 + LessonSession.finishPull / 2) - 0.875) < 1e-9)
-        #expect(s.progress(at: 13.2) == 1)
-        let single = LessonSession(lessonIndex: 0, verses: 5...5)
-        #expect(single.progress(at: 5) == 0 && single.progress(at: 5.2) == 1)
+        #expect(s.presence(at: 10) == 1 && s.presence(at: 12.5) == 1 && s.presence(at: 14) == 1)
+        #expect(s.presence(at: 14.25) == 0.5 && s.presence(at: 15) == 0 && s.presence(at: 9) == 0)
+    }
+
+    @Test func spinIsOneQuickCircleThenSlow() {
+        #expect(LessonWheel.spin(after: 0, quickTurn: true) == 0)
+        #expect(abs(LessonWheel.spin(after: 1.8, quickTurn: true) - 365.4) < 1e-9)
+        #expect(abs(LessonWheel.spin(after: 11.8, quickTurn: true) - 395.4) < 1e-9)
+        #expect(LessonWheel.spin(after: 10, quickTurn: false) == 30)
     }
 
     @Test func wheelIsSmallUpToTheIPhone16AndMediumAbove() {

@@ -37,4 +37,6 @@ public enum DefaultsKeys {
     public static let lessonCorpusVersion = "lesson_corpus_version"
     /// Whether the one-time "tap dotted words" tip has been dismissed or used. Stored as `Bool`.
     public static let definitionHintSeen = "definition_hint_seen"
+    /// Test builds only: which version of the end of a lesson to show (`LessonEnding`).
+    public static let lessonEnding = "lesson_ending"
 }

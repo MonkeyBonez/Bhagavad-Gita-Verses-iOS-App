@@ -54,6 +54,25 @@ struct GuidanceRankingTests {
 
 @MainActor
 struct VersePagerTests {
+    @Test func explanationIsAPageAfterTheLessonsLastVerse() {
+        let pager = VersePager(verseCount: 5, index: 2)
+        #expect(pager.pages == [0, 1, 2, 3, 4])
+        pager.explanationFollows = 2
+        #expect(pager.pages == [0, 1, 2, -1, 3, 4])
+        pager.goToNext(animated: false)
+        #expect(pager.scrollPosition == VersePager.explanationPage)
+        pager.didScroll(to: pager.scrollPosition!)
+        #expect(pager.isOnExplanation && pager.selectedIndex == 2)   // still the verse before it
+        pager.goToNext(animated: false)
+        #expect(pager.scrollPosition == 3)
+        pager.didScroll(to: 3)
+        #expect(!pager.isOnExplanation && pager.selectedIndex == 3)
+        pager.goToPrevious(animated: false)
+        #expect(pager.scrollPosition == VersePager.explanationPage)
+        pager.explanationFollows = 4   // the end of the book
+        #expect(pager.pages.last == VersePager.explanationPage)
+    }
+
     private func waitUntilIdle(_ pager: VersePager) async throws {
         for _ in 0..<100 {
             try await Task.sleep(for: .milliseconds(50))

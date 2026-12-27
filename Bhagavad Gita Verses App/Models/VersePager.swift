@@ -2,11 +2,19 @@ import SwiftUI
 
 /// Position and transitions of the full-screen verse pager.
 ///
-/// Pages are global verse indices. `onSettle` reports the page a transition ended on.
+/// Pages are identified by global verse index. While a lesson is being read, its explanation is one
+/// more page, after the lesson's last verse. `onSettle` reports the verse a transition ended on.
 @MainActor
 @Observable
 final class VersePager {
+    /// The page that isn't a verse.
+    static let explanationPage = -1
+
     let verseCount: Int
+    /// The verse the explanation follows, during a lesson.
+    var explanationFollows: Int?
+    /// Whether the reader is on the explanation. `selectedIndex` is then still the verse before it.
+    private(set) var isOnExplanation = false
     /// Bound to the scroll view.
     var scrollPosition: Int?
     private(set) var selectedIndex: Int
@@ -38,28 +46,38 @@ final class VersePager {
         self.scrollPosition = index
     }
 
+    var pages: [Int] {
+        guard !isAnimating, let last = explanationFollows, last < verseCount else { return Array(0..<verseCount) }
+        return Array(0...last) + [Self.explanationPage] + Array((last + 1)..<verseCount)
+    }
+
     /// Jumps without a transition.
     func jump(to index: Int) {
+        isOnExplanation = false
         selectedIndex = index
         scrollPosition = index
     }
 
-    /// The user paged to a verse.
-    func didScroll(to index: Int) {
-        selectedIndex = index
+    /// The user paged to a verse, or to the explanation.
+    func didScroll(to page: Int) {
+        isOnExplanation = page == Self.explanationPage
+        if !isOnExplanation { selectedIndex = page }
     }
 
     /// Taps slide the page like a swipe does, so the lesson wheel moves with it.
     func goToPrevious(animated: Bool = true) {
-        if selectedIndex > 0 { turn(to: selectedIndex - 1, animated: animated) }
+        turn(by: -1, animated: animated)
     }
 
     func goToNext(animated: Bool = true) {
-        if selectedIndex + 1 < verseCount { turn(to: selectedIndex + 1, animated: animated) }
+        turn(by: 1, animated: animated)
     }
 
-    private func turn(to index: Int, animated: Bool) {
-        withAnimation(animated ? .smooth(duration: 0.45) : nil) { scrollPosition = index }
+    private func turn(by step: Int, animated: Bool) {
+        let pages = pages
+        guard let here = pages.firstIndex(of: isOnExplanation ? Self.explanationPage : selectedIndex),
+              pages.indices.contains(here + step) else { return }
+        withAnimation(animated ? .smooth(duration: 0.45) : nil) { scrollPosition = pages[here + step] }
     }
 
     /// Goes to a verse now, or as soon as the running transition ends. Links and search results
@@ -76,6 +94,7 @@ final class VersePager {
     /// `navigate(to:)` ends it: the pages fade out, then fade back in slowing down onto the verse.
     func flipUntilNavigated(reduceMotion: Bool = false) {
         guard verseCount > 1, !isAnimating else { return }
+        leaveExplanation()
         isAnimating = true
         withAnimation(.easeInOut(duration: 0.5)) { opacity = Self.flippingOpacity }
         Task {
@@ -129,6 +148,7 @@ final class VersePager {
             onSettle(target)
             return
         }
+        leaveExplanation()
         isAnimating = true
         // Phase 1: jump past the target without animation
         DispatchQueue.main.async {
@@ -150,7 +170,16 @@ final class VersePager {
         }
     }
 
+    /// The explanation's page goes away during a transition, so start from the verse before it.
+    private func leaveExplanation() {
+        guard isOnExplanation else { return }
+        var txn = Transaction()
+        txn.disablesAnimations = true
+        withTransaction(txn) { jump(to: selectedIndex) }
+    }
+
     private func settle(on index: Int) {
+        isOnExplanation = false
         selectedIndex = index
         onSettle(index)
         isAnimating = false
