@@ -71,7 +71,7 @@ struct Glossary {
             let ns = text as NSString
             for p in patterns {
                 for m in p.regex.matches(in: text, range: NSRange(location: 0, length: ns.length)) {
-                    if p.sanskrit && Self.isExplainedInline(ns, after: m.range) { continue }
+                    if Self.isExplainedInline(ns, after: m.range, sanskrit: p.sanskrit) { continue }
                     hits.append(Hit(term: p.term, sanskrit: p.sanskrit, text: textIndex, range: m.range))
                 }
             }
@@ -105,10 +105,11 @@ struct Glossary {
         return result.map { $0.sorted { $0.range.lowerBound < $1.range.lowerBound } }
     }
 
-    /// The text already gives the meaning: "Samadhi (superconscious state)", "Kutastha—the unchanging—".
-    private static func isExplainedInline(_ text: NSString, after range: NSRange) -> Bool {
+    /// The text already gives the meaning: "Samadhi (superconscious state)", "Kutastha—the unchanging—",
+    /// "the pairs of opposites known as pleasure and pain".
+    private static func isExplainedInline(_ text: NSString, after range: NSRange, sanskrit: Bool) -> Bool {
         let rest = text.substring(from: range.location + range.length)
-        return rest.hasPrefix(" (") || rest.hasPrefix("—")
+        return rest.hasPrefix(" known as ") || sanskrit && (rest.hasPrefix(" (") || rest.hasPrefix("—"))
     }
 
     private static func loadBundled() -> [GlossaryTerm] {

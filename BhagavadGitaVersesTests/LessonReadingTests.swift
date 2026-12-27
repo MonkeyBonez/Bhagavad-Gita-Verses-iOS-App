@@ -33,6 +33,17 @@ struct GlossaryTests {
         #expect(ids("Fixed on Samadhi (superconscious state).") == [[]])
     }
 
+    @Test func pairsOfOppositesIsMarkedUnlessTheVerseExplainsIt() throws {
+        let path = Bundle.main.path(forResource: "verses-formatted", ofType: "json")
+        let verses = try #require(FileReader.getVerses(filePath: path))
+        func marked(_ c: Int, _ v: Int) -> [String] {
+            glossary.marks(in: [verses[VersesInfo.getIndexOfVerse(chapter: c, verse: v)].text])[0].map(\.term.id)
+        }
+        for (c, v) in [(4, 22), (5, 3), (7, 27), (7, 28)] { #expect(marked(c, v).contains("opposites")) }
+        #expect(marked(2, 45) == ["vedas", "sattva"])   // the cap leaves no room
+        #expect(!marked(15, 5).contains("opposites"))
+    }
+
     @Test func ideasComeBeforeNames() {
         #expect(ids("O Kesava, tell me of dharma and the Self.") == [["dharma", "atman"]])
         #expect(ids("O Kesava, tell me of dharma.") == [["krishna", "dharma"]])
