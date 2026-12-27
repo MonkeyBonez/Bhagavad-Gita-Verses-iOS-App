@@ -33,6 +33,18 @@ struct GlossaryTests {
         #expect(ids("Fixed on Samadhi (superconscious state).") == [[]])
     }
 
+    @Test func ideasComeBeforeNames() {
+        #expect(ids("O Kesava, tell me of dharma and the Self.") == [["dharma", "atman"]])
+        #expect(ids("O Kesava, tell me of dharma.") == [["krishna", "dharma"]])
+    }
+
+    @Test func namesAreTiedToTheRightPerson() {
+        #expect(ids("King Yudhishthira, the son of Kunti, blew his conch.") == [[]])
+        #expect(ids("Fight, O son of Kunti.") == [["arjuna"]])
+        #expect(ids("Action comes from Brahma.") == [[]])
+        #expect(ids("Those who know the day of Brahma.") == [["brahma"]])
+    }
+
     @Test func everydayEnglishIsNotMarked() {
         #expect(ids("Desire, faith, knowledge and devotion; the senses, the intellect, meditation, a yogi.") == [[]])
     }

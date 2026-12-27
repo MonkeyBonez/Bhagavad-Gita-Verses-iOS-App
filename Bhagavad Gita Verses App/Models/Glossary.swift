@@ -7,6 +7,8 @@ struct GlossaryTerm: Decodable, Identifiable, Equatable {
     let definition: String
     let sanskrit: [String]
     let english: [String]
+    /// A person or god rather than an idea. Marked only when ideas leave room.
+    var isName: Bool = false
 }
 
 /// A place in a text where a term is marked.
@@ -43,12 +45,15 @@ struct Glossary {
 
     /// Terms that are too close to mark together in one lesson.
     private static func family(_ id: String) -> String {
-        ["yoga", "karma", "karma-yoga"].contains(id) ? "yoga" : id
+        switch id {
+        case "yoga", "karma", "karma-yoga": "yoga"
+        case "gunas", "sattva", "rajas", "tamas": "gunas"   // each card explains all three
+        default: id
+        }
     }
-    private static let singleGunas: Set<String> = ["sattva", "rajas", "tamas"]
 
     /// Marks for a lesson, given its texts in reading order: the first occurrence of at most
-    /// `maxPerLesson` terms across all of them. Sanskrit words come before English ones.
+    /// `maxPerLesson` terms across all of them. Sanskrit words come before English ones, and names last.
     func marks(in texts: [String]) -> [[GlossaryMark]] {
         struct Hit { let term: Int; let sanskrit: Bool; let text: Int; let range: NSRange }
         var hits: [Hit] = []
@@ -69,6 +74,8 @@ struct Glossary {
             }
         }
         hits.sort {
+            let names = (terms[$0.term].isName, terms[$1.term].isName)
+            if names.0 != names.1 { return names.1 }
             if $0.sanskrit != $1.sanskrit { return $0.sanskrit }
             return ($0.text, $0.range.location) < ($1.text, $1.range.location)
         }
@@ -77,8 +84,6 @@ struct Glossary {
         var families = Set<String>()
         for hit in hits where chosen.count < Self.maxPerLesson {
             let id = terms[hit.term].id
-            if id == "gunas", !families.isDisjoint(with: Self.singleGunas) { continue }
-            if Self.singleGunas.contains(id), families.contains("gunas") { continue }
             if families.insert(Self.family(id)).inserted { chosen.append(hit) }
         }
 
