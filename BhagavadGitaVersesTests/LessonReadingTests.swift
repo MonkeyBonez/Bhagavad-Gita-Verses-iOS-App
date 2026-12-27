@@ -45,12 +45,19 @@ struct GlossaryTests {
         #expect(ids("Those who know the day of Brahma.") == [["brahma"]])
     }
 
-    @Test func namesAreTitledWithTheWordThatWasTapped() throws {
-        let krishna = try #require(glossary.term(id: "krishna")), yoga = try #require(glossary.term(id: "yoga"))
+    /// Every marked word in the book opens a card with that word as its title.
+    @Test func cardsAreTitledWithTheWordThatWasTapped() throws {
+        let path = Bundle.main.path(forResource: "verses-formatted", ofType: "json")
+        for v in try #require(FileReader.getVerses(filePath: path)) {
+            for m in glossary.marks(in: [v.text])[0] {
+                let word = String(v.text[m.range]), title = m.term.shown(for: word).title
+                #expect(word.lowercased().hasSuffix(title.lowercased()))
+            }
+        }
+        let krishna = try #require(glossary.term(id: "krishna"))
         #expect(krishna.shown(for: "Kesava").title == "Kesava")
         #expect(krishna.shown(for: "slayer of Kesi").title == "Slayer of Kesi")
         #expect(glossary.term(id: "arjuna")?.shown(for: "O son of Kunti").title == "Son of Kunti")
-        #expect(yoga.shown(for: "Yogic").title == "Yoga")
     }
 
     @Test func everydayEnglishIsNotMarked() {

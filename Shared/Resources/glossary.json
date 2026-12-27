@@ -20,8 +20,7 @@
   "title": "Sattva",
   "definition": "Clarity, calm and goodness. One of three forces said to shape every mind, along with restlessness (rajas) and dullness (tamas).",
   "sanskrit": [
-   "sattva",
-   "sattvic"
+   "sattva"
   ],
   "english": [],
   "isName": false
@@ -31,8 +30,7 @@
   "title": "Rajas",
   "definition": "Restlessness, passion and craving. One of three forces said to shape every mind, along with clarity (sattva) and dullness (tamas).",
   "sanskrit": [
-   "rajas",
-   "rajasic"
+   "rajas"
   ],
   "english": [],
   "isName": false
@@ -42,7 +40,36 @@
   "title": "Tamas",
   "definition": "Dullness, laziness and confusion. One of three forces said to shape every mind, along with clarity (sattva) and restlessness (rajas).",
   "sanskrit": [
-   "tamas",
+   "tamas"
+  ],
+  "english": [],
+  "isName": false
+ },
+ {
+  "id": "sattvic",
+  "title": "Sattvic",
+  "definition": "Clear, calm and good. One of three kinds; the others are restless (rajasic) and dull (tamasic).",
+  "sanskrit": [
+   "sattvic"
+  ],
+  "english": [],
+  "isName": false
+ },
+ {
+  "id": "rajasic",
+  "title": "Rajasic",
+  "definition": "Restless, driven by passion and craving. One of three kinds; the others are clear (sattvic) and dull (tamasic).",
+  "sanskrit": [
+   "rajasic"
+  ],
+  "english": [],
+  "isName": false
+ },
+ {
+  "id": "tamasic",
+  "title": "Tamasic",
+  "definition": "Dull, lazy or confused. One of three kinds; the others are clear (sattvic) and restless (rajasic).",
+  "sanskrit": [
    "tamasic"
   ],
   "english": [],
@@ -85,12 +112,21 @@
   "title": "Karma yoga",
   "definition": "The spiritual path of action: doing what needs doing without being driven by what you'll get for it.",
   "sanskrit": [
-   "karma yoga",
-   "karma yogis"
+   "karma yoga"
   ],
   "english": [
    "Yoga of action"
   ],
+  "isName": false
+ },
+ {
+  "id": "karma-yogis",
+  "title": "Karma yogis",
+  "definition": "People on the spiritual path of action, who do what needs doing without being driven by what they'll get for it.",
+  "sanskrit": [
+   "karma yogis"
+  ],
+  "english": [],
   "isName": false
  },
  {
@@ -141,7 +177,16 @@
   "title": "Brahman",
   "definition": "The one ultimate reality behind everything that exists, without beginning, end or form.",
   "sanskrit": [
-   "Brahman",
+   "Brahman"
+  ],
+  "english": [],
+  "isName": false
+ },
+ {
+  "id": "brahmic",
+  "title": "Brahmic",
+  "definition": "Belonging to Brahman, the one ultimate reality behind everything that exists.",
+  "sanskrit": [
    "Brahmic"
   ],
   "english": [],
@@ -250,8 +295,26 @@
   "title": "Sannyasa",
   "definition": "Giving up possessions, home and worldly life for a spiritual one.",
   "sanskrit": [
-   "sannyasa",
-   "sannyasi",
+   "sannyasa"
+  ],
+  "english": [],
+  "isName": false
+ },
+ {
+  "id": "sannyasi",
+  "title": "Sannyasi",
+  "definition": "Someone who has given up possessions, home and worldly life for a spiritual one.",
+  "sanskrit": [
+   "sannyasi"
+  ],
+  "english": [],
+  "isName": false
+ },
+ {
+  "id": "sannyasins",
+  "title": "Sannyasins",
+  "definition": "People who have given up possessions, home and worldly life for a spiritual one.",
+  "sanskrit": [
    "Sannyasins"
   ],
   "english": [],
@@ -282,7 +345,16 @@
   "title": "Sankhya",
   "definition": "An old Indian philosophy that reaches freedom through knowledge, by telling spirit apart from matter.",
   "sanskrit": [
-   "sankhya",
+   "sankhya"
+  ],
+  "english": [],
+  "isName": false
+ },
+ {
+  "id": "sankhyas",
+  "title": "Sankhyas",
+  "definition": "Followers of an old Indian philosophy that reaches freedom through knowledge.",
+  "sanskrit": [
    "sankhyas"
   ],
   "english": [],
@@ -304,7 +376,7 @@
   "definition": "The fruit is the result of an action: what you hope to get out of it.",
   "sanskrit": [],
   "english": [
-   "motive is the fruit"
+   "the fruit"
   ],
   "isName": false
  },
@@ -547,7 +619,7 @@
  },
  {
   "id": "krishna",
-  "title": "",
+  "title": "Krishna",
   "definition": "A name for Krishna, Arjuna's friend and chariot driver, who is God in human form.",
   "sanskrit": [
    "Kesava",
@@ -566,7 +638,7 @@
  },
  {
   "id": "arjuna",
-  "title": "",
+  "title": "Arjuna",
   "definition": "A name for Arjuna, the warrior Krishna is speaking to.",
   "sanskrit": [
    "Partha",
@@ -638,7 +710,7 @@
  },
  {
   "id": "vedic-gods",
-  "title": "",
+  "title": "Groups of gods",
   "definition": "One of the groups of gods in India's oldest scriptures.",
   "sanskrit": [
    "Adityas",
@@ -652,7 +724,7 @@
  },
  {
   "id": "spirits",
-  "title": "",
+  "title": "Spirits",
   "definition": "Beings from Indian legend: Yakshas guard treasure, Rakshasas are fierce demons, and Gandharvas are heavenly musicians.",
   "sanskrit": [
    "Yakshas",

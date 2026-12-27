@@ -10,10 +10,8 @@ struct GlossaryTerm: Decodable, Identifiable, Equatable {
     /// A person or god rather than an idea. Marked only when ideas leave room.
     var isName: Bool = false
 
-    /// The term as shown for the word that was tapped. One entry can cover many names (Kesava,
-    /// Madhusudana), so those have no title of their own and use the word: "O son of Kunti" → "Son of Kunti".
+    /// The term titled with the word that was tapped: "Kesava", or "O son of Kunti" → "Son of Kunti".
     func shown(for word: String) -> GlossaryTerm {
-        guard title.isEmpty else { return self }
         let name = word.hasPrefix("O ") ? String(word.dropFirst(2)) : word
         return GlossaryTerm(id: id, title: name.prefix(1).uppercased() + name.dropFirst(), definition: definition,
                             sanskrit: sanskrit, english: english, isName: isName)
@@ -55,8 +53,11 @@ struct Glossary {
     /// Terms that are too close to mark together in one lesson.
     private static func family(_ id: String) -> String {
         switch id {
-        case "yoga", "karma", "karma-yoga": "yoga"
-        case "gunas", "sattva", "rajas", "tamas": "gunas"   // each card explains all three
+        case "yoga", "karma", "karma-yoga", "karma-yogis": "yoga"
+        case "gunas", "sattva", "rajas", "tamas", "sattvic", "rajasic", "tamasic": "gunas"   // each card explains all three
+        case "brahman", "brahmic": "brahman"
+        case "sannyasa", "sannyasi", "sannyasins": "sannyasa"
+        case "sankhya", "sankhyas": "sankhya"
         default: id
         }
     }
