@@ -454,6 +454,7 @@ extension VerseView {
     /// Begins the lesson of the verse the app is opening on, if it has one.
     private func startLesson() {
         definition = nil
+        guard !viewModel.isResuming else { return session = nil }
         let verse = viewModel.quote
         session = VerseLessonMap.index(chapter: verse.chapterNumber, verse: verse.verseNumber).flatMap {
             LessonSession(lessonIndex: $0, landingOn: viewModel.currentGlobalIndex, units: VerseLessonMap.units(at: $0))
@@ -467,6 +468,7 @@ extension VerseView {
         settledIndex = index
         switch session?.move(to: index) {
         case .finished:
+            if let session { viewModel.lessonFinished(lessonIndex: session.lessonIndex, verses: session.verses) }
             let finished = session.flatMap(explanation(for:))
             wheel.show()
             // A moment to see the circle complete.

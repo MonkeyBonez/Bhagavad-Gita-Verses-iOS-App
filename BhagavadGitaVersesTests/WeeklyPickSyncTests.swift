@@ -69,6 +69,25 @@ struct WeeklyPickSyncTests {
         }
     }
 
+    // MARK: - Finishing the week's lesson
+
+    @Test func finishedLessonResumesReadingUntilTheNextWeek() {
+        withCleanDefaults { d in
+            let ny = calendar("America/New_York")
+            func resume(_ date: Date, _ c: Calendar) -> Int? {
+                WeeklyLessonCompletion.resumeVerse(verseCount: 701, now: date, calendar: c, defaults: d)
+            }
+            d.set(95, forKey: DefaultsKeys.lastReadVerse)
+            #expect(resume(now, ny) == nil)                                    // not finished yet
+            WeeklyLessonCompletion.markFinished(now: now, calendar: ny, defaults: d)
+            #expect(resume(now, ny) == 95)
+            #expect(resume(now, calendar("Asia/Tokyo")) == 95)                 // travel
+            #expect(resume(now.addingTimeInterval(7 * 86400), ny) == nil)      // new week, new verse
+            d.set(9999, forKey: DefaultsKeys.lastReadVerse)
+            #expect(resume(now, ny) == nil)                                    // unusable position
+        }
+    }
+
     // MARK: - Lesson rotation
 
     @Test func everyLessonIsShownBeforeAnyRepeats() {

@@ -399,6 +399,30 @@ public struct WeeklyPickSync {
     }
 }
 
+/// Whether this week's lesson has been read to the end. Once it has, opening the app returns the
+/// reader to where they left off; a new week's pick shows as usual. Keyed by `WeekID`, so it
+/// survives travel and needs no reset.
+enum WeeklyLessonCompletion {
+    static func isFinished(now: Date = Date(), calendar: Calendar = .current,
+                           defaults: UserDefaults = SharedDefaults.defaults) -> Bool {
+        defaults.object(forKey: DefaultsKeys.weeklyLessonFinishedWeek) as? Int == WeekID.id(for: now, calendar: calendar)
+    }
+
+    static func markFinished(now: Date = Date(), calendar: Calendar = .current,
+                             defaults: UserDefaults = SharedDefaults.defaults) {
+        defaults.set(WeekID.id(for: now, calendar: calendar), forKey: DefaultsKeys.weeklyLessonFinishedWeek)
+    }
+
+    /// The verse to reopen on instead of the weekly one, or nil to show the weekly one.
+    static func resumeVerse(verseCount: Int, now: Date = Date(), calendar: Calendar = .current,
+                            defaults: UserDefaults = SharedDefaults.defaults) -> Int? {
+        guard isFinished(now: now, calendar: calendar, defaults: defaults),
+              let verse = defaults.object(forKey: DefaultsKeys.lastReadVerse) as? Int,
+              (0..<verseCount).contains(verse) else { return nil }
+        return verse
+    }
+}
+
 fileprivate final class ColdStartWeeklyHeuristic: WeeklyHeuristic {
     private struct ColdStartEntry: Decodable { let index: Int; let chapter: Int; let verse: Int }
     private struct ColdStartMap: Decodable { let lessons: [ColdStartEntry] }

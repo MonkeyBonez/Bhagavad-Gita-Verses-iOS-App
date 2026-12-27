@@ -13,6 +13,8 @@ import SwiftUI
     var viewBookmarkAddIndicator: Bool = false
     // Increment this token to signal views to run an intro animation
     var animateFromEndToken: Int = 0
+    /// The app opened where the reader left off, because this week's lesson is already finished.
+    private(set) var isResuming = false
 
     var quote: Verse {
         versesReader.currentVerse
@@ -57,19 +59,27 @@ import SwiftUI
 
     init() {
         self.versesReader = VersesReader()
-        setToWeeklyPick()
+        if let verse = WeeklyLessonCompletion.resumeVerse(verseCount: versesReader.totalVerseCount) {
+            versesReader.setCurrentByGlobalIndex(verse)
+            isResuming = true
+        } else {
+            setToWeeklyPick()
+        }
     }
     
     init(quote: String, author: String, chapter: Int, verse: Int, bookmarked: Bool = false) {
         self.versesReader = VersesReader(currentVerse: Verse(text: quote, chapterNumber: chapter, verseNumber: verse, bookmarked: bookmarked))
     }
     
+    /// Also used by widgets and notifications, which open the weekly verse even once it is finished.
     func setToVerseOfDay() {
+        isResuming = false
         setToWeeklyPick()
         animateFromEndToken &+= 1
     }
 
     func setToChapterVerse(chapter: Int, verse: Int) {
+        isResuming = false
         versesReader.setCurrentByChapterVerse(chapter, verse)
         animateFromEndToken &+= 1
     }
@@ -95,6 +105,7 @@ extension QuoteModel {
     func scenePhaseChange(from oldPhase: ScenePhase, to newPhase: ScenePhase) {
         if newPhase == .background {
             lastBackgroundedTime = Date()
+            SharedDefaults.defaults.set(currentGlobalIndex, forKey: DefaultsKeys.lastReadVerse)
             versesReader.bookmarkedVersesModel.persistData()
         }
         else if newPhase == .inactive && oldPhase == .background {
@@ -104,7 +115,8 @@ extension QuoteModel {
 
     private func checkResetToQuoteOfDay() {
         if let lastBackgroundedTime = lastBackgroundedTime,
-           lastBackgroundedTime.timeIntervalSinceNow.isLess(than: -thresholdInSeconds){
+           lastBackgroundedTime.timeIntervalSinceNow.isLess(than: -thresholdInSeconds),
+           !WeeklyLessonCompletion.isFinished() {
             setToVerseOfDay()
         }
     }
@@ -123,6 +135,15 @@ extension QuoteModel {
 
 // MARK: - Weekly pick sync
 extension QuoteModel {
+    /// Records the week's lesson as done if that is the one just read, however the reader reached it.
+    func lessonFinished(lessonIndex: Int, verses: ClosedRange<Int>, now: Date = Date()) {
+        guard let pick = WeeklyPickSync.loadPick(forWeekOf: now) else { return }
+        let pickVerse = VersesInfo.getIndexOfVerse(chapter: pick.chapter, verse: pick.verse)
+        guard pick.lessonIndex == lessonIndex || verses.contains(pickVerse) else { return }
+        WeeklyLessonCompletion.markFinished(now: now)
+        SharedDefaults.defaults.set(currentGlobalIndex, forKey: DefaultsKeys.lastReadVerse)
+    }
+
     private func setToWeeklyPick(for date: Date = Date()) {
         let pick = WeeklyPickSync.getOrComputePick(forWeekOf: date, with: weeklyHeuristic)
         versesReader.setCurrentByChapterVerse(pick.chapter, pick.verse)
