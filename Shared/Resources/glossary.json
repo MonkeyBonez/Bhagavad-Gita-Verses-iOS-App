@@ -403,12 +403,13 @@
  {
   "id": "sacrifice",
   "title": "Sacrifice",
-  "definition": "An offering to God or the gods: first a ritual gift placed in a fire, and in the Gita, anything done selflessly.",
+  "definition": "Not giving something up here. An offering to God, such as a gift placed in a sacred fire. In the Gita, any selfless act can be one.",
   "sanskrit": [
    "yajna"
   ],
   "english": [
-   "sacrifice"
+   "sacrifice",
+   "sacrifices"
   ],
   "isName": false
  },
@@ -630,7 +631,7 @@
  {
   "id": "krishna",
   "title": "Krishna",
-  "definition": "A name for Krishna, Arjuna's friend and chariot driver, who is God in human form.",
+  "definition": "A name for Krishna, who speaks most of the Gita. He is God in human form, and Arjuna's friend and chariot driver.",
   "sanskrit": [
    "Kesava",
    "Janardana",
@@ -649,7 +650,7 @@
  {
   "id": "arjuna",
   "title": "Arjuna",
-  "definition": "A name for Arjuna, the warrior Krishna is speaking to.",
+  "definition": "A name for Arjuna, the prince at the center of the Gita. He is afraid to fight a war against his own family, and Krishna helps him through it.",
   "sanskrit": [
    "Partha",
    "Parantapa",

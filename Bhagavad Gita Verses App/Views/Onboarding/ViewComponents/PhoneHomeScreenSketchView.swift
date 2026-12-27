@@ -10,7 +10,7 @@ struct PhoneHomeScreenSketchView: View {
     }
     var lineWidth: CGFloat = 2
     var cornerRadius: CGFloat = 44
-    var widgetText: String = "Act with steadiness, free from attachment to results."
+    var widgetText: String = "Act without attachment to the outcome."
     // Onboarding customization
     var showEditMode: Bool = false            // shows minus badges and the system "+" affordance
     var showMediumWidget: Bool = true         // render the medium widget at the top
@@ -195,7 +195,7 @@ struct HomeScreenWidgetTextView: View {
 
 struct HomeScreenWidgetMockUp: View {
     @Environment(\.colorScheme) private var colorScheme
-    var text: String = "Act with steadiness, free from attachment to results."
+    var text: String = "Act without attachment to the outcome."
     var width: CGFloat = 300
     var height: CGFloat = 130
     var cornerRadius: CGFloat = 24

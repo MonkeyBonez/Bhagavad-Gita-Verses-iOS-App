@@ -29,7 +29,7 @@ struct PhoneScreenWithDateTimeAndWidgetTextView: View {
     }()
 
     // Widget text
-    var widgetText: String = "Act with steadiness, free from\nattachment to results."
+    var widgetText: String = "Act without attachment\nto the outcome."
     // Onboarding customizations
     var showWidgetText: Bool = true
     var showCustomizePill: Bool = false
@@ -163,7 +163,7 @@ struct PhoneScreenWithDateTimeAndWidgetTextView: View {
 
 struct LockScreenWidgetTextView: View {
     @Environment(\.colorScheme) private var colorScheme
-    var text: String = "Act with steadiness, free from\nattachment to results."
+    var text: String = "Act without attachment\nto the outcome."
     // Appearance defaults match PhoneScreenWithDateTimeAndWidgetTextView
     var widthFraction: CGFloat = 0.80
     var shadowOpacity: Double = 0.9
