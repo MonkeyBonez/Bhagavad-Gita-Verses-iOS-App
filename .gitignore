@@ -2,8 +2,3 @@
 *.xcuserstate
 .DS_Store
 **/.DS_Store
-
-# Bundled MLX LLM weights — fetched via ./fetch_llm_weights.sh, too large for git
-# (see Shared/Inference/llm/Model/Llama-3.2-3B-Instruct-4bit/README.md). Keep the README.
-Shared/Inference/llm/Model/Llama-3.2-3B-Instruct-4bit/*
-!Shared/Inference/llm/Model/Llama-3.2-3B-Instruct-4bit/README.md
