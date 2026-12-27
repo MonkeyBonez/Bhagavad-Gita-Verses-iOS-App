@@ -8,7 +8,7 @@ struct GlossaryTests {
     private func ids(_ texts: String...) -> [[String]] { glossary.marks(in: texts).map { $0.map(\.term.id) } }
 
     @Test func everyEntryHasADefinitionAndAUniqueID() {
-        #expect(glossary.terms.count >= 64)
+        #expect(glossary.terms.count >= 50)
         #expect(Set(glossary.terms.map(\.id)).count == glossary.terms.count)
         #expect(glossary.terms.allSatisfy { !$0.definition.isEmpty && !($0.sanskrit + $0.english).isEmpty })
     }
@@ -18,7 +18,7 @@ struct GlossaryTests {
     }
 
     @Test func capsMarksPerLessonAndPrefersSanskrit() {
-        let marked = ids("Desire, faith, delusion and equanimity.", "Then samadhi and dharma.").flatMap { $0 }
+        let marked = ids("The Self is beyond Nature.", "Then samadhi and dharma.").flatMap { $0 }
         #expect(marked.count == Glossary.maxPerLesson)
         #expect(marked.contains("samadhi") && marked.contains("dharma"))
     }
@@ -31,6 +31,10 @@ struct GlossaryTests {
 
     @Test func skipsSanskritThatTheTextAlreadyExplains() {
         #expect(ids("Fixed on Samadhi (superconscious state).") == [[]])
+    }
+
+    @Test func everydayEnglishIsNotMarked() {
+        #expect(ids("Desire, faith, knowledge and devotion; the senses, the intellect, meditation, a yogi.") == [[]])
     }
 
     @Test func longestFormWinsAndRelatedTermsAreNotStacked() {

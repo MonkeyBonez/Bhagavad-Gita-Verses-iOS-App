@@ -18,7 +18,7 @@ struct GlossaryMark: Equatable {
 /// Picks which words of a lesson get a definition. `glossary.json` is built by
 /// `utils/glossary/build_glossary.py`.
 struct Glossary {
-    static let maxPerLesson = 3
+    static let maxPerLesson = 2
     static let shared = Glossary(terms: loadBundled())
 
     let terms: [GlossaryTerm]

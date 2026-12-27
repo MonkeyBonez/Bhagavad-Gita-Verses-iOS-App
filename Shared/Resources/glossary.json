@@ -61,9 +61,7 @@
   "sanskrit": [
    "swadharma"
   ],
-  "english": [
-   "one's own duty"
-  ]
+  "english": []
  },
  {
   "id": "karma-yoga",
@@ -104,9 +102,7 @@
   "sanskrit": [
    "bhakti"
   ],
-  "english": [
-   "devotion"
-  ]
+  "english": []
  },
  {
   "id": "jnana",
@@ -117,9 +113,7 @@
    "jnanis",
    "jnani"
   ],
-  "english": [
-   "knowledge"
-  ]
+  "english": []
  },
  {
   "id": "atman",
@@ -170,9 +164,7 @@
   "sanskrit": [
    "purushottama"
   ],
-  "english": [
-   "Supreme Person"
-  ]
+  "english": []
  },
  {
   "id": "maya",
@@ -181,9 +173,7 @@
   "sanskrit": [
    "maya"
   ],
-  "english": [
-   "divine illusion"
-  ]
+  "english": []
  },
  {
   "id": "samsara",
@@ -201,9 +191,7 @@
   "sanskrit": [
    "moksha"
   ],
-  "english": [
-   "liberation"
-  ]
+  "english": []
  },
  {
   "id": "vairagya",
@@ -212,38 +200,7 @@
   "sanskrit": [
    "vairagya"
   ],
-  "english": [
-   "dispassion"
-  ]
- },
- {
-  "id": "renunciation",
-  "title": "Renunciation",
-  "definition": "Giving up attachment to actions and their fruits — in the Gita, inner letting-go while still acting, not necessarily leaving the world.",
-  "sanskrit": [],
-  "english": [
-   "renunciation"
-  ]
- },
- {
-  "id": "attachment",
-  "title": "Attachment",
-  "definition": "Attachment is clinging to people, things or outcomes as \"mine\" and needing them to go a certain way; non-attachment is acting fully without that clinging.",
-  "sanskrit": [],
-  "english": [
-   "attachment",
-   "non-attachment",
-   "detachment"
-  ]
- },
- {
-  "id": "equanimity",
-  "title": "Equanimity",
-  "definition": "Evenness of mind in success and failure, pleasure and pain — steadiness that circumstances don't knock over.",
-  "sanskrit": [],
-  "english": [
-   "equanimity"
-  ]
+  "english": []
  },
  {
   "id": "discrimination",
@@ -262,9 +219,7 @@
    "indriyas",
    "indriya"
   ],
-  "english": [
-   "senses"
-  ]
+  "english": []
  },
  {
   "id": "egoism",
@@ -273,9 +228,7 @@
   "sanskrit": [
    "ahamkara"
   ],
-  "english": [
-   "egoism"
-  ]
+  "english": []
  },
  {
   "id": "intellect",
@@ -284,9 +237,7 @@
   "sanskrit": [
    "buddhi"
   ],
-  "english": [
-   "intellect"
-  ]
+  "english": []
  },
  {
   "id": "desire",
@@ -295,9 +246,7 @@
   "sanskrit": [
    "kama"
   ],
-  "english": [
-   "desire"
-  ]
+  "english": []
  },
  {
   "id": "sacrifice",
@@ -306,9 +255,7 @@
   "sanskrit": [
    "yajna"
   ],
-  "english": [
-   "sacrifice"
-  ]
+  "english": []
  },
  {
   "id": "austerity",
@@ -317,10 +264,7 @@
   "sanskrit": [
    "tapas"
   ],
-  "english": [
-   "austerity",
-   "austerities"
-  ]
+  "english": []
  },
  {
   "id": "faith",
@@ -329,9 +273,7 @@
   "sanskrit": [
    "shraddha"
   ],
-  "english": [
-   "faith"
-  ]
+  "english": []
  },
  {
   "id": "meditation",
@@ -340,19 +282,7 @@
   "sanskrit": [
    "dhyana"
   ],
-  "english": [
-   "meditation"
-  ]
- },
- {
-  "id": "self-realisation",
-  "title": "Self-realisation",
-  "definition": "Directly knowing your true Self (atman) as one with Brahman — the goal the paths lead to.",
-  "sanskrit": [],
-  "english": [
-   "Self-realisation",
-   "Self-realization"
-  ]
+  "english": []
  },
  {
   "id": "steadfast",
@@ -361,10 +291,7 @@
   "sanskrit": [
    "sthitaprajna"
   ],
-  "english": [
-   "steady wisdom",
-   "steadfast"
-  ]
+  "english": []
  },
  {
   "id": "delusion",
@@ -373,9 +300,7 @@
   "sanskrit": [
    "moha"
   ],
-  "english": [
-   "delusion"
-  ]
+  "english": []
  },
  {
   "id": "field",
@@ -408,19 +333,6 @@
    "Veda"
   ],
   "english": []
- },
- {
-  "id": "surrender",
-  "title": "Taking refuge",
-  "definition": "Giving oneself over to God in trust, letting go of ego's claim to control outcomes.",
-  "sanskrit": [],
-  "english": [
-   "surrender",
-   "take refuge",
-   "taking refuge",
-   "taken refuge",
-   "refuge"
-  ]
  },
  {
   "id": "samadhi",
@@ -656,17 +568,6 @@
    "ahimsa"
   ],
   "english": []
- },
- {
-  "id": "yogi",
-  "title": "Yogi",
-  "definition": "A person who follows a path of yoga: someone training mind and heart toward union with the Divine.",
-  "sanskrit": [
-   "yogi",
-   "yogis"
-  ],
-  "english": [],
-  "draft": true
  },
  {
   "id": "kalpa",
