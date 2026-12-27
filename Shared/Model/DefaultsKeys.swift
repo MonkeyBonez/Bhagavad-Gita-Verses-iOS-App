@@ -37,8 +37,4 @@ public enum DefaultsKeys {
     public static let lessonCorpusVersion = "lesson_corpus_version"
     /// Whether the one-time "tap dotted words" tip has been dismissed or used. Stored as `Bool`.
     public static let definitionHintSeen = "definition_hint_seen"
-    /// `WeekID` of the last week whose weekly lesson was read to the end. Stored as `Int`.
-    public static let weeklyLessonFinishedWeek = "weekly_lesson_finished_week"
-    /// Global index of the verse the reader was last on. Stored as `Int`.
-    public static let lastReadVerse = "last_read_verse"
 }

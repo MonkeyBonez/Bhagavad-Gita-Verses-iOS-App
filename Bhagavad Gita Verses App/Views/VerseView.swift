@@ -451,7 +451,6 @@ extension VerseView {
         self.session?.isFinished = true
         wheel.isFinishing = false
         wheel.show()
-        viewModel.lessonFinished(lessonIndex: session.lessonIndex, verses: session.verses)
         definition = nil
         explanation = explanation(for: session)
         if explanation == nil { wheel.showBriefly() }
