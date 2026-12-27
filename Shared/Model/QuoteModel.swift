@@ -3,9 +3,9 @@ import SwiftUI
 
 @Observable class QuoteModel {
     private var versesReader: VersesReader
-    private let weeklyHeuristic: SattvaWeeklyHeuristic = {
+    private let weeklyHeuristic: SattvicWeeklyHeuristic = {
         let url = Bundle.main.url(forResource: "verse_to_lesson", withExtension: "json")
-        return SattvaWeeklyHeuristic(verseToLessonJSON: url)
+        return SattvicWeeklyHeuristic(verseToLessonJSON: url)
     }()
     private var lastBackgroundedTime: Date?
     private let backgroundTimeRefreshThresholdHours: Double = 1

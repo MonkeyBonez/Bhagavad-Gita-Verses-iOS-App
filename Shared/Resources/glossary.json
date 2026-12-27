@@ -1,0 +1,802 @@
+[
+ {
+  "id": "gunas",
+  "title": "The gunas",
+  "definition": "The three qualities woven through all of nature and mind — sattva (clarity), rajas (activity/desire), and tamas (inertia) — whose mix shapes how you think and act.",
+  "sanskrit": [
+   "gunas",
+   "guna"
+  ],
+  "english": [
+   "three qualities",
+   "qualities of Nature",
+   "three attributes",
+   "qualities born of Nature"
+  ]
+ },
+ {
+  "id": "sattva",
+  "title": "Sattva",
+  "definition": "The guna of clarity, balance, purity and light; sattvic means shaped by that quality.",
+  "sanskrit": [
+   "sattva",
+   "sattvic"
+  ],
+  "english": []
+ },
+ {
+  "id": "rajas",
+  "title": "Rajas",
+  "definition": "The guna of activity, passion, restlessness and desire; rajasic means driven by that quality.",
+  "sanskrit": [
+   "rajas",
+   "rajasic"
+  ],
+  "english": []
+ },
+ {
+  "id": "tamas",
+  "title": "Tamas",
+  "definition": "The guna of inertia, dullness, darkness and delusion; tamasic means weighed down by that quality.",
+  "sanskrit": [
+   "tamas",
+   "tamasic"
+  ],
+  "english": []
+ },
+ {
+  "id": "dharma",
+  "title": "Dharma",
+  "definition": "Your duty and the right order of things — what is yours to do, done in line with truth; not just \"religion.\"",
+  "sanskrit": [
+   "dharma",
+   "dharmas"
+  ],
+  "english": []
+ },
+ {
+  "id": "swadharma",
+  "title": "Swadharma",
+  "definition": "Your own duty, the work that fits your nature and place in life, as opposed to someone else's path.",
+  "sanskrit": [
+   "swadharma"
+  ],
+  "english": [
+   "one's own duty"
+  ]
+ },
+ {
+  "id": "karma-yoga",
+  "title": "Karma yoga",
+  "definition": "The path of selfless action: doing your duty fully while giving up claim to the results.",
+  "sanskrit": [
+   "karma yoga",
+   "karma yogis",
+   "karma yogi"
+  ],
+  "english": [
+   "Yoga of action"
+  ]
+ },
+ {
+  "id": "karma",
+  "title": "Karma",
+  "definition": "Action — and the law that actions bear fruit: what you do shapes what comes back to you, now and later.",
+  "sanskrit": [
+   "karma"
+  ],
+  "english": []
+ },
+ {
+  "id": "yoga",
+  "title": "Yoga",
+  "definition": "A disciplined path of union — joining the self to the Divine; in the Gita it names whole paths (of action, devotion, knowledge, meditation), not physical exercise.",
+  "sanskrit": [
+   "yoga",
+   "yogic"
+  ],
+  "english": []
+ },
+ {
+  "id": "bhakti",
+  "title": "Devotion",
+  "definition": "Loving devotion to God — trust, surrender and love directed to the Divine, not just belief.",
+  "sanskrit": [
+   "bhakti"
+  ],
+  "english": [
+   "devotion"
+  ]
+ },
+ {
+  "id": "jnana",
+  "title": "Knowledge",
+  "definition": "Spiritual knowledge: direct understanding of the Self and reality, not information or book-learning.",
+  "sanskrit": [
+   "jnana",
+   "jnanis",
+   "jnani"
+  ],
+  "english": [
+   "knowledge"
+  ]
+ },
+ {
+  "id": "atman",
+  "title": "The Self",
+  "definition": "Your true Self — the eternal, unchanging consciousness in you, distinct from body, mind and ego.",
+  "sanskrit": [
+   "atman"
+  ],
+  "english": [
+   "Self"
+  ]
+ },
+ {
+  "id": "brahman",
+  "title": "Brahman",
+  "definition": "The Absolute: the one ultimate Reality underlying everything, infinite and unchanging.",
+  "sanskrit": [
+   "Brahman"
+  ],
+  "english": []
+ },
+ {
+  "id": "prakriti",
+  "title": "Nature",
+  "definition": "Nature: the material, changing side of reality — body, mind, senses and the whole manifested world, made of the three gunas.",
+  "sanskrit": [
+   "prakriti"
+  ],
+  "english": [
+   "Nature"
+  ]
+ },
+ {
+  "id": "purusha",
+  "title": "Purusha",
+  "definition": "The conscious Spirit, the witnessing Self that stands apart from Nature (prakriti) and its changes.",
+  "sanskrit": [
+   "purusha"
+  ],
+  "english": [
+   "Spirit"
+  ]
+ },
+ {
+  "id": "purushottama",
+  "title": "The Supreme Person",
+  "definition": "The Supreme Person — God as higher than both the perishable world and the imperishable Self.",
+  "sanskrit": [
+   "purushottama"
+  ],
+  "english": [
+   "Supreme Person"
+  ]
+ },
+ {
+  "id": "maya",
+  "title": "Maya",
+  "definition": "The Divine power of appearance that makes the one Reality look like a separate, changing world — and makes us take it as final.",
+  "sanskrit": [
+   "maya"
+  ],
+  "english": [
+   "divine illusion"
+  ]
+ },
+ {
+  "id": "samsara",
+  "title": "Samsara",
+  "definition": "The cycle of birth, death and rebirth that beings move through until liberation.",
+  "sanskrit": [
+   "samsara"
+  ],
+  "english": []
+ },
+ {
+  "id": "moksha",
+  "title": "Liberation",
+  "definition": "Liberation: freedom from samsara and from bondage to desire and ego — the Gita's final goal.",
+  "sanskrit": [
+   "moksha"
+  ],
+  "english": [
+   "liberation"
+  ]
+ },
+ {
+  "id": "vairagya",
+  "title": "Dispassion",
+  "definition": "Dispassion: loosening desire's grip on sense-objects, so the mind can rest in the Self.",
+  "sanskrit": [
+   "vairagya"
+  ],
+  "english": [
+   "dispassion"
+  ]
+ },
+ {
+  "id": "renunciation",
+  "title": "Renunciation",
+  "definition": "Giving up attachment to actions and their fruits — in the Gita, inner letting-go while still acting, not necessarily leaving the world.",
+  "sanskrit": [],
+  "english": [
+   "renunciation"
+  ]
+ },
+ {
+  "id": "attachment",
+  "title": "Attachment",
+  "definition": "Attachment is clinging to people, things or outcomes as \"mine\" and needing them to go a certain way; non-attachment is acting fully without that clinging.",
+  "sanskrit": [],
+  "english": [
+   "attachment",
+   "non-attachment",
+   "detachment"
+  ]
+ },
+ {
+  "id": "equanimity",
+  "title": "Equanimity",
+  "definition": "Evenness of mind in success and failure, pleasure and pain — steadiness that circumstances don't knock over.",
+  "sanskrit": [],
+  "english": [
+   "equanimity"
+  ]
+ },
+ {
+  "id": "discrimination",
+  "title": "Discrimination",
+  "definition": "The ability to tell the real from the unreal, the Self from the not-Self — discernment, not prejudice.",
+  "sanskrit": [],
+  "english": [
+   "discrimination"
+  ]
+ },
+ {
+  "id": "senses",
+  "title": "The senses",
+  "definition": "The five sense-faculties (seeing, hearing, smelling, tasting, touching) plus the mind that coordinates them — the channels through which desire pulls.",
+  "sanskrit": [
+   "indriyas",
+   "indriya"
+  ],
+  "english": [
+   "senses"
+  ]
+ },
+ {
+  "id": "egoism",
+  "title": "Egoism",
+  "definition": "The \"I-maker\": the sense of \"I\" and \"mine\" that claims doership and ownership and hides the Self.",
+  "sanskrit": [
+   "ahamkara"
+  ],
+  "english": [
+   "egoism"
+  ]
+ },
+ {
+  "id": "intellect",
+  "title": "Intellect",
+  "definition": "The discriminating faculty that decides and discerns, higher than the wavering mind; when steady, it guides the senses.",
+  "sanskrit": [
+   "buddhi"
+  ],
+  "english": [
+   "intellect"
+  ]
+ },
+ {
+  "id": "desire",
+  "title": "Desire",
+  "definition": "Craving that pulls the mind toward sense-objects; in the Gita, desire (with anger and greed) is a chief enemy of peace.",
+  "sanskrit": [
+   "kama"
+  ],
+  "english": [
+   "desire"
+  ]
+ },
+ {
+  "id": "sacrifice",
+  "title": "Sacrifice",
+  "definition": "An offering made for a higher purpose; in the Gita it expands from ritual offerings to any selfless act offered to God.",
+  "sanskrit": [
+   "yajna"
+  ],
+  "english": [
+   "sacrifice"
+  ]
+ },
+ {
+  "id": "austerity",
+  "title": "Austerity",
+  "definition": "Disciplined practice that burns away impurity — self-restraint of body, speech and mind, not self-punishment.",
+  "sanskrit": [
+   "tapas"
+  ],
+  "english": [
+   "austerity",
+   "austerities"
+  ]
+ },
+ {
+  "id": "faith",
+  "title": "Faith",
+  "definition": "Deep trust and conviction that orients a person toward the Divine; the Gita says you become what your faith is.",
+  "sanskrit": [
+   "shraddha"
+  ],
+  "english": [
+   "faith"
+  ]
+ },
+ {
+  "id": "meditation",
+  "title": "Meditation",
+  "definition": "Sustained, one-pointed contemplation of the Divine/Self, stilling the mind's wanderings.",
+  "sanskrit": [
+   "dhyana"
+  ],
+  "english": [
+   "meditation"
+  ]
+ },
+ {
+  "id": "self-realisation",
+  "title": "Self-realisation",
+  "definition": "Directly knowing your true Self (atman) as one with Brahman — the goal the paths lead to.",
+  "sanskrit": [],
+  "english": [
+   "Self-realisation",
+   "Self-realization"
+  ]
+ },
+ {
+  "id": "steadfast",
+  "title": "Steadfast",
+  "definition": "One whose wisdom is steady and unshaken by pleasure, pain or desire — the Gita's portrait of the realised person.",
+  "sanskrit": [
+   "sthitaprajna"
+  ],
+  "english": [
+   "steady wisdom",
+   "steadfast"
+  ]
+ },
+ {
+  "id": "delusion",
+  "title": "Delusion",
+  "definition": "Confusion about who you are — taking body, ego and world as final reality; the root the teaching cuts.",
+  "sanskrit": [
+   "moha"
+  ],
+  "english": [
+   "delusion"
+  ]
+ },
+ {
+  "id": "field",
+  "title": "The Field and its Knower",
+  "definition": "The Field is the body-mind and all that can be observed; the Knower of the Field is the consciousness that observes it.",
+  "sanskrit": [
+   "kshetra",
+   "kshetrajna"
+  ],
+  "english": [
+   "knower of the field",
+   "knowers of the field"
+  ]
+ },
+ {
+  "id": "om",
+  "title": "Om",
+  "definition": "The sacred syllable symbolising Brahman, the Absolute; uttered in meditation and at the start of sacred acts.",
+  "sanskrit": [
+   "Om"
+  ],
+  "english": []
+ },
+ {
+  "id": "vedas",
+  "title": "The Vedas",
+  "definition": "The ancient scriptures of India, source of ritual, duty and knowledge of the Self.",
+  "sanskrit": [
+   "Vedas",
+   "Veda"
+  ],
+  "english": []
+ },
+ {
+  "id": "surrender",
+  "title": "Taking refuge",
+  "definition": "Giving oneself over to God in trust, letting go of ego's claim to control outcomes.",
+  "sanskrit": [],
+  "english": [
+   "surrender",
+   "take refuge",
+   "taking refuge",
+   "taken refuge",
+   "refuge"
+  ]
+ },
+ {
+  "id": "samadhi",
+  "title": "Samadhi",
+  "definition": "Deep meditative absorption in which the mind rests one-pointedly in the Self.",
+  "sanskrit": [
+   "samadhi"
+  ],
+  "english": []
+ },
+ {
+  "id": "sannyasa",
+  "title": "Sannyasa",
+  "definition": "Formal renunciation: the life-stage/path of one who has renounced worldly ties for liberation.",
+  "sanskrit": [
+   "sannyasa",
+   "sannyasi"
+  ],
+  "english": []
+ },
+ {
+  "id": "tyaga",
+  "title": "Tyaga",
+  "definition": "Abandonment of attachment to the fruits of action, while still performing one's duty.",
+  "sanskrit": [
+   "tyaga"
+  ],
+  "english": []
+ },
+ {
+  "id": "manas",
+  "title": "Manas",
+  "definition": "The wavering, desiring mind that coordinates the senses and must be steadied in meditation.",
+  "sanskrit": [
+   "manas"
+  ],
+  "english": []
+ },
+ {
+  "id": "chitta",
+  "title": "Chitta",
+  "definition": "The mind-stuff where impressions and memories are stored, and from which thoughts arise.",
+  "sanskrit": [
+   "chitta"
+  ],
+  "english": []
+ },
+ {
+  "id": "prana",
+  "title": "Prana",
+  "definition": "The vital life-force/breath energy that animates the body.",
+  "sanskrit": [
+   "prana"
+  ],
+  "english": []
+ },
+ {
+  "id": "sankhya",
+  "title": "Sankhya",
+  "definition": "The philosophy of enumeration: analysing reality into Spirit (purusha) and Nature (prakriti) and their evolutes.",
+  "sanskrit": [
+   "sankhya",
+   "sankhyas"
+  ],
+  "english": []
+ },
+ {
+  "id": "vedanta",
+  "title": "Vedanta",
+  "definition": "The philosophy of the Upanishads: the Self is Brahman, and liberation is realising that identity.",
+  "sanskrit": [
+   "vedanta"
+  ],
+  "english": []
+ },
+ {
+  "id": "upanishads",
+  "title": "The Upanishads",
+  "definition": "The philosophical concluding portion of the Vedas, teaching the identity of Self and Brahman.",
+  "sanskrit": [
+   "upanishads",
+   "upanishad"
+  ],
+  "english": []
+ },
+ {
+  "id": "guru",
+  "title": "Guru",
+  "definition": "A spiritual teacher who dispels ignorance and guides the disciple to Self-knowledge.",
+  "sanskrit": [
+   "guru"
+  ],
+  "english": []
+ },
+ {
+  "id": "avatara",
+  "title": "Avatar",
+  "definition": "A descent of the Divine into the world in a form, to restore dharma.",
+  "sanskrit": [
+   "avatara",
+   "avatar"
+  ],
+  "english": []
+ },
+ {
+  "id": "yuga",
+  "title": "Yuga",
+  "definition": "A cosmic age/era; the Gita speaks of God appearing \"age after age.\"",
+  "sanskrit": [
+   "yuga",
+   "yugas"
+  ],
+  "english": []
+ },
+ {
+  "id": "loka",
+  "title": "Loka",
+  "definition": "A world or plane of existence (earthly, heavenly, etc.) within the manifested cosmos.",
+  "sanskrit": [
+   "loka",
+   "lokas"
+  ],
+  "english": []
+ },
+ {
+  "id": "vyakta",
+  "title": "Vyakta",
+  "definition": "The expressed, visible world — reality in its manifested form.",
+  "sanskrit": [
+   "vyakta"
+  ],
+  "english": []
+ },
+ {
+  "id": "avyakta",
+  "title": "Avyakta",
+  "definition": "Reality in its unexpressed, seed state, before manifestation.",
+  "sanskrit": [
+   "avyakta"
+  ],
+  "english": []
+ },
+ {
+  "id": "kshara",
+  "title": "Kshara and akshara",
+  "definition": "The perishable is all changing beings; the imperishable is the unchanging Self beyond them.",
+  "sanskrit": [
+   "kshara",
+   "akshara"
+  ],
+  "english": []
+ },
+ {
+  "id": "dehin",
+  "title": "Dehin",
+  "definition": "The Self as dwelling in a body, passing through its stages and beyond death.",
+  "sanskrit": [
+   "dehin"
+  ],
+  "english": []
+ },
+ {
+  "id": "jiva",
+  "title": "Jiva",
+  "definition": "The individual soul (jiva); a jivanmukta is one liberated while still living.",
+  "sanskrit": [
+   "jiva",
+   "jivanmukta"
+  ],
+  "english": []
+ },
+ {
+  "id": "nirvana",
+  "title": "Nirvana",
+  "definition": "Extinction of ego and desire; in Sivananda's preface, a synonym for Brahman/liberation.",
+  "sanskrit": [
+   "nirvana"
+  ],
+  "english": []
+ },
+ {
+  "id": "dvandva",
+  "title": "Dvandva",
+  "definition": "Dualities like pleasure/pain, heat/cold, honour/dishonour that the steady person learns to endure evenly.",
+  "sanskrit": [
+   "dvandva",
+   "dvandvas"
+  ],
+  "english": []
+ },
+ {
+  "id": "krodha",
+  "title": "Krodha",
+  "definition": "Anger — with desire (kama) and greed (lobha), one of the three gates to self-destruction named in ch. 16.",
+  "sanskrit": [
+   "krodha"
+  ],
+  "english": []
+ },
+ {
+  "id": "lobha",
+  "title": "Lobha",
+  "definition": "Greed — grasping wanting-more; with desire and anger, a gate to self-destruction in ch. 16.",
+  "sanskrit": [
+   "lobha"
+  ],
+  "english": []
+ },
+ {
+  "id": "vishvarupa",
+  "title": "Vishvarupa",
+  "definition": "Krishna's universal form, in which Arjuna sees all beings and worlds within God.",
+  "sanskrit": [
+   "vishvarupa"
+  ],
+  "english": []
+ },
+ {
+  "id": "vibhuti",
+  "title": "Vibhuti",
+  "definition": "The manifestations through which God's splendour shines in the world (\"I am the taste in water…\").",
+  "sanskrit": [
+   "vibhuti",
+   "vibhutis"
+  ],
+  "english": []
+ },
+ {
+  "id": "ahimsa",
+  "title": "Ahimsa",
+  "definition": "Harmlessness in thought, word and deed toward all beings.",
+  "sanskrit": [
+   "ahimsa"
+  ],
+  "english": []
+ },
+ {
+  "id": "yogi",
+  "title": "Yogi",
+  "definition": "A person who follows a path of yoga: someone training mind and heart toward union with the Divine.",
+  "sanskrit": [
+   "yogi",
+   "yogis"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "kalpa",
+  "title": "Kalpa",
+  "definition": "A vast cosmic age, from the beginning of a universe to its end.",
+  "sanskrit": [
+   "kalpa"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "adhyatma",
+  "title": "Adhyatma",
+  "definition": "What concerns the inner Self; one's own essential nature.",
+  "sanskrit": [
+   "adhyatma"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "adhibhuta",
+  "title": "Adhibhuta",
+  "definition": "What concerns the material elements: the changing, physical side of existence.",
+  "sanskrit": [
+   "adhibhuta"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "adhidaiva",
+  "title": "Adhidaiva",
+  "definition": "What concerns the gods: the divine powers at work behind nature.",
+  "sanskrit": [
+   "adhidaiva"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "adhiyajna",
+  "title": "Adhiyajna",
+  "definition": "The Divine as the one present in, and receiving, every sacrifice.",
+  "sanskrit": [
+   "adhiyajna"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "apana",
+  "title": "Apana",
+  "definition": "The outgoing, downward breath; the partner of prana.",
+  "sanskrit": [
+   "apana"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "abhyasa",
+  "title": "Abhyasa",
+  "definition": "Steady, repeated practice.",
+  "sanskrit": [
+   "abhyasa"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "om-tat-sat",
+  "title": "Tat and Sat",
+  "definition": "Tat means \"That\" (the Absolute) and Sat means \"the real, the good\"; with Om they name Brahman.",
+  "sanskrit": [
+   "Tat",
+   "Sat"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "asat",
+  "title": "Asat",
+  "definition": "The unreal; something empty of truth or lasting worth.",
+  "sanskrit": [
+   "Asat"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "kratu",
+  "title": "Kratu",
+  "definition": "A kind of Vedic ritual offering.",
+  "sanskrit": [
+   "Kratu"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "vaisvanara",
+  "title": "Vaisvanara",
+  "definition": "The fire of life within the body that digests food.",
+  "sanskrit": [
+   "Vaisvanara"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "soma",
+  "title": "Soma",
+  "definition": "A sacred plant juice drunk in Vedic rituals.",
+  "sanskrit": [
+   "Soma"
+  ],
+  "english": [],
+  "draft": true
+ },
+ {
+  "id": "gayatri",
+  "title": "Gayatri",
+  "definition": "A sacred Vedic verse meter, and the well-known prayer composed in it.",
+  "sanskrit": [
+   "Gayatri"
+  ],
+  "english": [],
+  "draft": true
+ }
+]

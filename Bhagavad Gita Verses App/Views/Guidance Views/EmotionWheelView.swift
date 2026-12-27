@@ -4,7 +4,7 @@ import Combine
 
 struct EmotionWheelView: View {
     let roots: [EmotionNode]
-    let onSelect: (String) -> Void
+    let onSelect: (String, GuidanceNeed?) -> Void
     let initialVelocity = 0.07
     let initialInertiaDecay = 0.99
 
@@ -28,6 +28,7 @@ struct EmotionWheelView: View {
     @State private var morphProgress: CGFloat = 1.0
     @State private var centerScale: CGFloat = 1.15
     @State private var pendingQuery: String? = nil
+    @State private var pendingNeed: GuidanceNeed? = nil
     @State private var didTriggerHapticForCurrentTap: Bool = false
     @State private var didSendQueryForCurrentTap: Bool = false
     @State private var ringRotation: Angle = .degrees(0)
@@ -386,12 +387,13 @@ struct EmotionWheelView: View {
                     let mid = path.dropFirst().first?.label ?? tapped.label
                     let leaf = tapped.label
                     pendingQuery = EmotionQueryBuilder.build(root: root, mid: mid, leaf: leaf)
+                    pendingNeed = GuidanceNeedSorter.need(root: root, mid: mid, leaf: leaf)
                 }
                 triggerExpandHaptic(depth: targetDepth)
                 didTriggerHapticForCurrentTap = true
                 if !didSendQueryForCurrentTap, let q = pendingQuery {
                     didSendQueryForCurrentTap = true
-                    onSelect(q)
+                    onSelect(q, pendingNeed)
                 }
                 innerCurrentOpacity = 1
                 withAnimation(.easeInOut(duration: 0.35)) { innerCurrentOpacity = 0 }
@@ -589,7 +591,7 @@ private struct EmotionBubbleView: View {
                             }
                         }
                 } else {
-                    EmotionWheelView(roots: nodes) { _ in }
+                    EmotionWheelView(roots: nodes) { _, _ in }
                 }
             }
 

@@ -11,7 +11,7 @@ public enum SharedDefaults {
 
 /// Shared "already shown" history for the weekly lesson pick.
 /// Stored as JSON `[{index, ts}]` in the App Group under `DefaultsKeys.weeklyShownHistory`.
-/// Used by both SattvaWeeklyHeuristic and ColdStartWeeklyHeuristic.
+/// Used by both SattvicWeeklyHeuristic and ColdStartWeeklyHeuristic.
 enum WeeklyShownHistory {
     static func load(excludingNewerThanDays days: Int) -> Set<Int> {
         guard let data = SharedDefaults.defaults.data(forKey: DefaultsKeys.weeklyShownHistory),
@@ -101,7 +101,7 @@ public struct WeeklyParams {
     public init() {}
 }
 
-public final class SattvaWeeklyHeuristic: WeeklyHeuristic {
+public final class SattvicWeeklyHeuristic: WeeklyHeuristic {
     private let embeddings: LessonEmbeddingIndex?
     private let unitsIndex: LessonUnitsIndex?
     private let textsIndex: LessonTextsIndex?

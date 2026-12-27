@@ -4,8 +4,7 @@ import Foundation
 /// `verse_to_lesson.json` ("ch:vs" → lesson index) + `lessons_meta.json` (index → text) —
 /// the same assets the weekly heuristic and retriever already ship. Loaded once, cached.
 ///
-/// This is what lets the explanation surface ground itself in the lesson (and what the
-/// stub streams when no on-device model is available) instead of receiving `lesson: nil`.
+/// This lets the explanation surface ground itself in the lesson instead of receiving `lesson: nil`.
 /// `lessons_context.json` adds the V2 per-lesson `context`/`why` at the same index.
 enum VerseLessonMap {
     private static let store: (map: [String: Int], lessons: LessonTextsIndex?, contexts: LessonContextIndex?) = {
@@ -24,7 +23,7 @@ enum VerseLessonMap {
         return (map, lessons, contexts)
     }()
 
-    private static func index(chapter: Int, verse: Int) -> Int? {
+    static func index(chapter: Int, verse: Int) -> Int? {
         store.map["\(chapter):\(verse)"]
     }
 
@@ -32,6 +31,15 @@ enum VerseLessonMap {
         guard let idx = index(chapter: chapter, verse: verse) else { return nil }
         return store.lessons?.text(forIndex: idx)   // bounds-checked accessor
     }
+
+    static func lesson(at index: Int) -> String? { store.lessons?.text(forIndex: index) }
+
+    static func why(at index: Int) -> String? { store.contexts?.why(forIndex: index) }
+
+    private static let units = LessonUnitsIndex()
+
+    /// The verse ranges of a lesson.
+    static func units(at index: Int) -> [UnitRange] { units?.units(forEmbeddingIndex: index) ?? [] }
 
     /// The V2 scene-setter for this verse's lesson, if shipped.
     static func lessonContext(chapter: Int, verse: Int) -> String? {

@@ -30,17 +30,11 @@ public enum DefaultsKeys {
     public static let appGroupMigratedV1 = "app_group_migrated_v1_debug"
     /// One-shot flag for the corrected v2 App Group migration.
     public static let appGroupMigratedV2 = "app_group_migrated_v2"
-    /// Developer override forcing the on-device explanation backend, for on-device A/B
-    /// testing. Values: "3b" (bundled MLX Llama-3.2-3B) | "stub". Absent = automatic device
-    /// tiering (`ExplainerTier.recommended`). Not surfaced in UI; set via a debug affordance.
-    public static let explainerBackendOverride = "explainer_backend_override"
     /// Marks which lesson corpus the stored lesson-index-keyed state belongs to. Compared
     /// against `LessonCorpusMigration.currentVersion`; a mismatch triggers a one-shot reset
     /// of that state (`weeklyShownHistory`), because lesson "ids" are array positions and do
     /// not survive a corpus change. Verse-keyed state (bookmarks) is never touched.
     public static let lessonCorpusVersion = "lesson_corpus_version"
-    /// Prompt framing for the explanation surface. Values: "lesson" (lesson-first — the
-    /// lesson is the subject, verse only its source) | "verse" (verse-first — explains the
-    /// scene). Absent = lesson-first. Toggled via the debug menu for on-device comparison.
-    public static let explainerPromptStyle = "explainer_prompt_style"
+    /// Whether the one-time "tap dotted words" tip has been dismissed or used. Stored as `Bool`.
+    public static let definitionHintSeen = "definition_hint_seen"
 }

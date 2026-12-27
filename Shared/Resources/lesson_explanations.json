@@ -1,0 +1,891 @@
+{
+ "openers": {
+  "worry": "You came here with something weighing on your mind. Take this slowly; it doesn't have to solve everything today.",
+  "grief": "You came here carrying something painful. Nothing here asks you to hurry past it.",
+  "low": "You came here feeling low. You don't need a reason for it, and you don't have to feel better by the end of this.",
+  "anger": "You came here with something that hurt or angered you. Those feelings make sense, and there is room for them here.",
+  "conflict": "You came here with something hard between you and someone else. Take whatever helps with your side of it.",
+  "guilt": "You came here with something you regret. It bothers you because you care, and that is a good place to start.",
+  "tired": "You came here worn out. Take only what helps, and leave the rest for another day.",
+  "worth": "You came here being hard on yourself. Try reading this the way you'd say it to a friend.",
+  "lost": "You came here looking for direction. This may not be the whole answer, but it can be a place to start.",
+  "alone": "You came here feeling alone. People have turned to these words in that same feeling for a very long time.",
+  "restless": "You came here feeling pulled around by a habit or a busy mind. You don't have to win the whole fight today.",
+  "good": "You came here with something good in your life. This is a way to stay close to it."
+ },
+ "lessons": {
+  "Find the courage to rise above weakness of heart.": {
+   "verses": "2:2-3",
+   "explanation": "Arjuna has collapsed just when he is needed, and Krishna's first words call him back to his feet. Courage here is not the absence of fear. It is deciding that a shaken heart does not get the final say.",
+   "connections": {
+    "worry": "You can feel afraid and still take the next step. Pick the smallest part of what you're dreading and begin there; courage often shows up after you start.",
+    "worth": "Krishna speaks this way because he knows Arjuna is stronger than he feels right now. The same can be true of you on a day when you don't believe it.",
+    "tired": "Rising doesn't have to mean doing everything today. It can mean one honest step from where you are."
+   }
+  },
+  "Hold pleasure and pain lightly; both come and go.": {
+   "verses": "2:14-15",
+   "explanation": "Krishna compares pleasure and pain to heat and cold: they arrive, they stay a while, and they pass. Holding them lightly doesn't mean you stop feeling them. It means you remember that no feeling is permanent.",
+   "connections": {
+    "worry": "The tightness you feel now is a season, not the whole year. You don't have to make it leave; you only have to let it move through.",
+    "grief": "This isn't asking you to hurt less. It is a promise that the sharpest part of pain changes, even when it seems it never will.",
+    "good": "Good times pass too, and knowing that can make you more present for them. Enjoy this one fully, without gripping it.",
+    "low": "Feeling low can seem like it was always here and always will be. It wasn't, and it won't."
+   }
+  },
+  "Meet what cannot be avoided with acceptance.": {
+   "verses": "2:26-28",
+   "explanation": "Krishna points out that whatever is born will one day end, and that this part of life cannot be argued with. Acceptance doesn't mean liking what happened. It means no longer spending your strength fighting what can't be changed.",
+   "connections": {
+    "grief": "Loss is not something you failed to prevent. Letting it be real, a little at a time, leaves you more room to love what was.",
+    "worry": "Some of what you fear may be outside your control. Setting that part down frees you to look after the part that isn't.",
+    "anger": "Part of anger is the wish that it had gone another way. You can admit it was wrong and still stop fighting the fact that it happened."
+   }
+  },
+  "Trust that no sincere effort toward good is ever lost.": {
+   "verses": "2:40",
+   "explanation": "Krishna promises that on this path nothing is wasted and no step is a step backward. Even a little sincere effort protects you, whether or not you can see the result yet.",
+   "connections": {
+    "worth": "Falling short doesn't erase what you've already built. The effort you made still counts, and you start again from there, not from zero.",
+    "tired": "You may not see what your effort has done, but it has not disappeared. A small amount today is enough.",
+    "restless": "One slip does not undo your progress. What you practiced before it is still yours to return to.",
+    "guilt": "One wrong turn doesn't cancel the good you've done. The next honest thing you do counts too."
+   }
+  },
+  "Gather your mind around one clear purpose.": {
+   "verses": "2:41",
+   "explanation": "Krishna contrasts a mind with one clear aim to a mind whose thoughts branch in every direction. When you know what matters most, many smaller decisions get easier.",
+   "connections": {
+    "lost": "You don't need an answer to everything. Ask which one thing matters most in this season, and let the other choices line up behind it.",
+    "restless": "A scattered mind settles when it has somewhere to go. Choose one thing to give yourself to next, and let the rest wait.",
+    "tired": "Overwhelm is often too many aims at once. Naming the one that matters most gives you permission to put some of the others down."
+   }
+  },
+  "Act without attachment to the outcome.": {
+   "verses": "2:47",
+   "explanation": "This is the heart of the Gita's teaching on work: the effort is yours, but the result is not. When you stop measuring yourself by how things turn out, you can put your whole attention into what you are doing.",
+   "connections": {
+    "worry": "Much of worry lives in the outcome, which was never fully yours to control. Give your care to the part in front of you, and let the result be what it is.",
+    "anger": "You did the work, and the result went another way. That hurts, but the result was never the measure of what you gave.",
+    "worth": "How something turns out is not a verdict on you. Your part is the honest effort, and that is something you can stand on.",
+    "lost": "Since no one can see how a choice will turn out, choose by what is right to do, not by which outcome you can guarantee.",
+    "conflict": "You can choose how you speak, but not how they answer. Say the honest, kind thing, and let the rest be theirs."
+   }
+  },
+  "Keep an even mind in success and failure.": {
+   "verses": "2:48",
+   "explanation": "Krishna describes yoga itself as evenness of mind: staying steady whether things go well or badly. You still care and still try, but your balance no longer depends on the score.",
+   "connections": {
+    "worry": "Picture it going well, then picture it going badly. In both, you are still you. That steadiness is something you can bring with you.",
+    "anger": "A setback can knock you flat or simply be a setback. Evenness gives you a moment to decide what it will mean.",
+    "good": "Success is easier to enjoy when you aren't leaning your whole weight on it. Take it in, and stay the same person."
+   }
+  },
+  "Find your contentment within, not in what you desire.": {
+   "verses": "2:55-57",
+   "explanation": "Arjuna asks what a truly wise person is like, and Krishna begins with this: they are content in themselves. When your peace comes from within, getting or missing what you want no longer decides your day.",
+   "connections": {
+    "restless": "Wanting tells you that relief is in the next thing. Try pausing before you reach for it, and notice what is already all right.",
+    "alone": "Company matters, and it's natural to miss it. You can also become a kinder companion to yourself while you wait for it.",
+    "worth": "If your worth rises and falls with approval, it will never rest. There is a steadier place in you that no one hands out."
+   }
+  },
+  "Gently draw your senses back from what pulls at them.": {
+   "verses": "2:58-61",
+   "explanation": "Krishna's image is a tortoise drawing in its limbs. You can step back from what pulls at you, not because the world is bad, but because your attention is worth protecting.",
+   "connections": {
+    "restless": "Make the pull a little harder to answer: put it in another room, close it for the evening. Drawing back gently works better than fighting all night.",
+    "tired": "Too much coming in wears a person down. Give your senses a quiet hour, and let your mind catch up with you."
+   }
+  },
+  "Catch a craving early, while it is still only a thought.": {
+   "verses": "2:62-63",
+   "explanation": "Krishna traces how a passing thought becomes wanting, wanting becomes anger, and anger clouds judgment. The earlier you notice the chain, the easier it is to step out of it.",
+   "connections": {
+    "restless": "The moment to act is before the urge is strong. Notice the first thought, name it, and do something else with your hands.",
+    "anger": "Anger usually began earlier, as a small wish that wasn't met. If you can find that moment, you can choose differently next time.",
+    "guilt": "Looking back at how it started isn't about blame. It shows you the early point where a different choice is easiest."
+   }
+  },
+  "Move through life without clinging or aversion, and find peace.": {
+   "verses": "2:64-66",
+   "explanation": "Krishna says that a person who moves among things without grabbing or pushing away becomes calm. Peace doesn't come from arranging life perfectly. It comes from needing it less to be a certain way.",
+   "connections": {
+    "worry": "Notice what you are bracing against. You can prepare for it without spending the whole day pushing it away.",
+    "restless": "You don't have to follow every pull or fight every push. Let one pass today and see how quickly it fades.",
+    "good": "This ease is worth noticing. It stays longest when you don't try to hold it in place.",
+    "guilt": "Going over it again and again won't change it. Do what you can to put it right, and then let your mind rest.",
+    "grief": "You don't have to push the sadness away, and you don't have to hold on to it to prove your love. Let it move at its own pace."
+   }
+  },
+  "Live lightly, without possessiveness or self-importance.": {
+   "verses": "2:70-71",
+   "explanation": "The sea stays full and calm however many rivers pour into it. Krishna says peace comes to a person who can let desires arrive without being ruled by them, and who doesn't need everything to be \"mine\".",
+   "connections": {
+    "restless": "Wanting will keep flowing in; that part isn't a failure. You can feel it arrive without letting it move you.",
+    "anger": "Ask how much of the hurt is about what was \"mine\". Loosening that word, even slightly, can take some heat out of it.",
+    "good": "You can enjoy what you have without needing it to prove anything about you. That is what makes it light."
+   }
+  },
+  "Find freedom through action, not by avoiding it.": {
+   "verses": "3:4-5",
+   "explanation": "Krishna tells Arjuna that no one becomes free by refusing to act, because no one can stop acting even for a moment. Freedom comes from how you act, not from getting out of it.",
+   "connections": {
+    "lost": "Waiting for certainty is also a choice, and it has its own cost. One small step will teach you more than another week of weighing.",
+    "low": "When nothing feels worth starting, start something very small anyway. Motivation often follows movement.",
+    "worry": "Avoiding the thing can make it grow. A small action toward it usually shrinks it."
+   }
+  },
+  "Let restraint begin in the mind.": {
+   "verses": "3:6-7",
+   "explanation": "Krishna warns against a person who holds back on the outside while the mind keeps feasting. Real restraint is quieter: it begins with where you let your thoughts settle.",
+   "connections": {
+    "restless": "Holding back is hard while the mind keeps rehearsing. Give your thoughts something better to rest on, and the holding gets lighter.",
+    "anger": "You may have kept the words in while still arguing in your head. Let the inner argument end too, when you're ready."
+   }
+  },
+  "Offer your work in service of something larger than yourself.": {
+   "verses": "3:8-9",
+   "explanation": "Krishna asks Arjuna to do his work as an offering, not only for himself. When work serves something larger, it stops being only a burden or a way to get ahead.",
+   "connections": {
+    "tired": "Think of one person your effort helps. The work may be the same size, but it can feel less heavy when it is for someone.",
+    "lost": "Instead of asking only what you want to do, ask who you'd like to be useful to. The answer often points somewhere."
+   }
+  },
+  "Give back in return for all you receive.": {
+   "verses": "3:10-13",
+   "explanation": "Krishna describes life as a circle of giving: we are sustained by others and by the world, and we sustain them in turn. Giving back is how we take our place in that circle.",
+   "connections": {
+    "good": "Gratitude wants somewhere to go. Pass some of this on to a person who helped make it possible.",
+    "alone": "Giving is one way back into the circle. A small kindness to someone nearby can open a door for both of you.",
+    "grief": "What they gave you is still with you. When you're ready, passing some of it on is one way to honor it."
+   }
+  },
+  "Find your contentment within.": {
+   "verses": "3:17-18",
+   "explanation": "Krishna describes a person who is at rest in themselves and doesn't depend on anyone or anything to feel complete. That contentment is not something to earn. It is something to come back to.",
+   "connections": {
+    "alone": "You are allowed to want people around you. In the meantime, there is a place in you that is not empty, and you can visit it.",
+    "worth": "You may be waiting to feel like enough once you achieve something. This teaching suggests that you can begin from enough.",
+    "restless": "The next thing may please you, but it can't complete you. Sit for a minute without it and see what's there."
+   }
+  },
+  "Do what needs doing, without attachment.": {
+   "verses": "3:19",
+   "explanation": "Krishna says to keep doing the work that is yours, without clinging to it. Doing a thing because it needs doing is simpler, and often calmer, than doing it for what it might bring.",
+   "connections": {
+    "tired": "Let go of doing it perfectly or being thanked for it. Just do what needs doing next, and then rest.",
+    "worry": "Set aside how it will be received. Ask only what needs doing now, and do that.",
+    "low": "Pick one small thing that needs doing today, like the dishes or a short walk. You don't have to feel like it for it to count.",
+    "grief": "Today, only the next small thing needs doing. The rest can wait, and so can the people asking for it."
+   }
+  },
+  "Live as an example worth following.": {
+   "verses": "3:20-24",
+   "explanation": "Krishna reminds Arjuna that people follow what they see others do. You teach by how you live, whether or not you mean to.",
+   "connections": {
+    "conflict": "Someone may be learning from how you handle this, even now. Repairing things after a hard moment is also an example worth setting.",
+    "guilt": "You don't have to be flawless to be a good example. Owning a mistake shows others how it's done."
+   }
+  },
+  "Guide others gently, meeting them where they are.": {
+   "verses": "3:25-26",
+   "explanation": "Krishna asks the wise not to unsettle people who are still learning, but to encourage them by example. Real help starts from where someone is, not from where you think they should be.",
+   "connections": {
+    "conflict": "The person testing your patience may be further back on the road than you hoped. Meeting them there works better than pulling.",
+    "alone": "Closeness often grows when we stop trying to fix each other. Be curious about where the other person is."
+   }
+  },
+  "Act without the pride of being the sole doer.": {
+   "verses": "3:27-28",
+   "explanation": "Krishna says that every action comes from many forces of nature working together, though the ego claims, \"I did it.\" Seeing this loosens both pride and blame.",
+   "connections": {
+    "guilt": "You are not the only cause of how things went. Take your honest share of it, and put down the rest.",
+    "anger": "Being overlooked stings. Your work still did its good, whoever's name was put on it. You can speak up about it without bitterness.",
+    "good": "Many hands and a little luck helped bring you here. Remembering them makes success feel warmer.",
+    "conflict": "What happened between you had more than one cause. Own your part without taking on all of it."
+   }
+  },
+  "Meet your work with a calm mind, free of anxious hope.": {
+   "verses": "3:30",
+   "explanation": "Krishna asks Arjuna to hand his actions over to something higher and to act without feverish hope or worry. The task stays the same, but the inner strain falls away.",
+   "connections": {
+    "worry": "Anxious hope is still anxiety. Do the preparing, then hand over the part you can't do anything about.",
+    "tired": "Some of the weight may be the task, and some may be the strain around it. See if you can put the second one down."
+   }
+  },
+  "Follow your true nature, not the pull of your senses.": {
+   "verses": "3:33-34",
+   "explanation": "Krishna notes that people act according to their nature, and that likes and dislikes lie in wait along the way. Knowing who you are is different from obeying every pull you feel.",
+   "connections": {
+    "lost": "Set the loud wants and fears aside for a moment. What remains when they go quiet is a better guide.",
+    "restless": "This pull is not the same as who you are. You can notice it and still go the way you meant to."
+   }
+  },
+  "Walk your own path, even if you do it imperfectly.": {
+   "verses": "3:35",
+   "explanation": "Krishna says it is better to do your own duty imperfectly than someone else's perfectly. A borrowed life never quite fits, however well you perform it.",
+   "connections": {
+    "lost": "You may do someone else's plan well and still feel lost in it. Your own way can be uneven and still be right for you.",
+    "worth": "You're comparing your rough beginning with someone else's polish. Your path only asks that you walk it.",
+    "anger": "Envy often measures you against a path that isn't yours. Their success takes nothing from your own."
+   }
+  },
+  "Recognize desire and anger as what clouds your wisdom.": {
+   "verses": "3:37-41",
+   "explanation": "Arjuna asks what drives people to do wrong even against their will. Krishna names desire and the anger that comes from it, and compares them to smoke that hides a fire. Your wisdom is still there; it is only covered.",
+   "connections": {
+    "anger": "Anger makes one side of things very loud. Wait for the smoke to clear before you decide what this means.",
+    "restless": "Even Arjuna asks why we do what we don't want to do. The craving is covering your judgment for a while; it hasn't replaced it.",
+    "guilt": "Something clouded you, and you acted from inside the cloud. That explains it without excusing it, and it can clear."
+   }
+  },
+  "Let your deepest self steady your mind and senses.": {
+   "verses": "3:42-43",
+   "explanation": "Krishna describes an order within us: the senses, then the mind, then understanding, and deepest of all the Self. When the deeper part leads, the louder parts settle.",
+   "connections": {
+    "restless": "The urge is loud, but it isn't the deepest thing in you. Ask what the steadier part of you wants tonight.",
+    "worry": "Beneath the racing thoughts there is a part of you that is simply watching them. Rest there for a few breaths."
+   }
+  },
+  "Seek a heart free of attachment, fear, and anger.": {
+   "verses": "4:10",
+   "explanation": "Krishna says that many people have found their way to him by letting go of attachment, fear, and anger. The three are linked: we fear losing what we cling to, and we grow angry when it is taken.",
+   "connections": {
+    "anger": "Under anger there is often a fear of losing something. Naming what you're afraid of can soften the rest.",
+    "worry": "Ask what you are afraid to lose. Holding it a little more loosely can quiet the fear around it."
+   }
+  },
+  "Respect everyone, whatever path they walk.": {
+   "verses": "4:11",
+   "explanation": "Krishna says that however people approach him, he meets them, because every path is his. If the divine can welcome so many ways of seeking, we can be generous about them too.",
+   "connections": {
+    "conflict": "You don't have to agree with someone to respect that they are trying. That bit of room can change a conversation.",
+    "alone": "People who live differently from you may still have a place for you. Begin with curiosity."
+   }
+  },
+  "Keep doing your work, as those before you did.": {
+   "verses": "4:14-15",
+   "explanation": "Krishna says that action does not bind him because he has no craving for its fruit, and that seekers before Arjuna worked in this same spirit. You are joining a long line of people who simply kept going.",
+   "connections": {
+    "tired": "Others have stood where you are, worn out and unsure, and kept on with what was theirs to do. You are in good company.",
+    "lost": "When you can't see far ahead, look at people you admire and how they kept working. Then do the next piece of yours."
+   }
+  },
+  "Find stillness in the midst of action.": {
+   "verses": "4:16-18",
+   "explanation": "Krishna says that even the wise are puzzled by what action really is, and that a clear person can find stillness while acting. Calm doesn't have to wait until the work is over.",
+   "connections": {
+    "tired": "Rest may be a while off, but you can find small stillness inside the day. Do one thing at a time, with one full breath before the next.",
+    "restless": "A busy mind can grow quiet inside a simple task. Give your whole attention to something ordinary.",
+    "worry": "You don't need to clear your schedule to feel calm. Slow down inside what you're already doing."
+   }
+  },
+  "Know that choosing not to act is a choice too.": {
+   "verses": "4:18",
+   "explanation": "Krishna says that a wise person sees action even in inaction. Standing still, staying silent, and putting something off all have effects of their own.",
+   "connections": {
+    "lost": "Not deciding feels safe, but it is also a decision. If staying is right, choose it on purpose.",
+    "tired": "Rest can be a choice too, not a failure to act. If you need to stop, stop on purpose and without guilt."
+   }
+  },
+  "Act without clinging to results, resting content within.": {
+   "verses": "4:19-21",
+   "explanation": "Krishna describes a person who is always content and depends on nothing, fully active yet free of grasping. They don't need the result in order to be all right.",
+   "connections": {
+    "worry": "You can want this to go well without needing it in order to be all right. Those are two different things.",
+    "good": "Contentment like this doesn't come from having everything in place. Notice that it is here now, and let that be enough."
+   }
+  },
+  "Accept what comes, steady in success and failure.": {
+   "verses": "4:22",
+   "explanation": "Krishna praises a person who is satisfied with what comes, free from envy, and steady whether they succeed or fail. Accepting what comes is where a wise response begins.",
+   "connections": {
+    "anger": "This wasn't what you worked for. You can admit that, stay steady, and then decide what to do about it.",
+    "worth": "A failure is something that happened, not something you are. Steadiness lets you learn from it without being crushed.",
+    "guilt": "You got this wrong, and you can own that without being crushed by it. Steady people make better repairs."
+   }
+  },
+  "Do your work as an offering to something larger.": {
+   "verses": "4:23-24",
+   "explanation": "Krishna describes work done as an offering, in which the giver, the gift, and the act all belong to something larger. Any ordinary task can be done in that spirit.",
+   "connections": {
+    "tired": "The daily work of caring can feel invisible. Treated as an offering, even the smallest part of it has meaning.",
+    "good": "You have something to give right now. Let your work today be a way of saying thank you."
+   }
+  },
+  "Let all your efforts ripen into understanding.": {
+   "verses": "4:33",
+   "explanation": "Krishna says that offering understanding is worth more than offering things, because all action finds its completion in wisdom. What you learn from your effort outlasts the effort itself.",
+   "connections": {
+    "guilt": "Even this can teach you something. Ask what you understand now that you didn't before.",
+    "anger": "The outcome disappointed you, but what you learned on the way is yours to keep, and no one can hand it to someone else."
+   }
+  },
+  "Approach life with humility, ready to learn.": {
+   "verses": "4:34",
+   "explanation": "Krishna tells Arjuna to seek out those who see clearly, and to come with humility and honest questions. Learning starts when we can say, \"I don't know yet.\"",
+   "connections": {
+    "lost": "You don't have to work this out alone. Think of one person whose judgment you trust, and ask them plainly.",
+    "worth": "Not knowing everything doesn't make you a fraud. It makes you a learner, and asking is how learners grow."
+   }
+  },
+  "See yourself in all beings.": {
+   "verses": "4:35",
+   "explanation": "Krishna says that with real understanding you will see all beings in yourself, and in the divine. The line between \"me\" and \"them\" grows thinner.",
+   "connections": {
+    "alone": "The people around you carry worries and hopes much like your own. You are less separate from them than it feels.",
+    "anger": "The person who hurt you wants to be safe and loved, as you do. Seeing that doesn't excuse them, but it can loosen the grip on you.",
+    "conflict": "They may be as hurt or as stubborn as you feel. Remembering that can make the first message easier to send.",
+    "grief": "Almost everyone you pass has lost someone or something they loved. You are not alone in this, even when it feels private."
+   }
+  },
+  "Let deeper understanding free you from your past.": {
+   "verses": "4:36-38",
+   "explanation": "Krishna says that even someone who has done great wrong can cross over it on the raft of understanding. Your past is something you can learn from, and you don't have to keep living inside it.",
+   "connections": {
+    "guilt": "Guilt can show you what matters to you. Once you have understood it and made what repair you can, you're allowed to go forward.",
+    "restless": "What happened before does not decide what happens next. Learn what it has to show you, and begin again."
+   }
+  },
+  "Seek peace through wisdom, and wisdom through devotion and self-mastery.": {
+   "verses": "4:39",
+   "explanation": "Krishna says that a person with faith, devotion, and mastery over the senses gains wisdom, and that wisdom soon brings peace. Peace is what grows from a way of living.",
+   "connections": {
+    "lost": "You may be looking for peace first and direction second. Try a steady practice, and let both grow from it.",
+    "restless": "Settling down takes a little trust and a little practice. Neither has to be perfect to start working."
+   }
+  },
+  "Clear your doubts with understanding, then rise and act.": {
+   "verses": "4:40-42",
+   "explanation": "Krishna warns that endless doubt leaves a person with no peace anywhere, and tells Arjuna to cut through it with understanding and stand up. Doubt is a question that wants an answer, not a place to live.",
+   "connections": {
+    "lost": "Write down what you would need to know to decide. Find out what you can, then give yourself a date to act.",
+    "worth": "Test the doubt against what you actually know about yourself. Then do the next thing, even with a little of it left."
+   }
+  },
+  "Let go inwardly, and keep doing your part in the world.": {
+   "verses": "5:1-6",
+   "explanation": "Arjuna asks whether it is better to give up action or to act. Krishna answers that acting while letting go inside is the easier and better way. You can stay in your life and still put down the weight of it.",
+   "connections": {
+    "tired": "Letting go doesn't mean walking away from people who need you. It means releasing the idea that all of it rests on you.",
+    "lost": "You may not need to leave everything to feel free. See first what changes when you loosen your grip on it.",
+    "grief": "Life keeps asking things of you, even now. You can do a few of them and still be grieving. One doesn't cancel the other."
+   }
+  },
+  "Act fully, free of the ego of being the doer.": {
+   "verses": "5:7-9",
+   "explanation": "Krishna describes a clear-minded person who sees, hears, and works while knowing, \"I am not the only one doing this.\" Without the ego's running commentary, action becomes lighter.",
+   "connections": {
+    "worth": "Feeling like a fraud comes from watching yourself. Turn your attention back to the work, and the watcher grows quiet.",
+    "worry": "Much of the fear is about how you will look. Put your attention on what you're there to give."
+   }
+  },
+  "Work without clinging to its rewards.": {
+   "verses": "5:10-12",
+   "explanation": "A lotus leaf sits in water without getting wet. Krishna says a person can work in the world the same way, giving fully without being soaked by the need for reward.",
+   "connections": {
+    "anger": "You deserved recognition, and it's fine to say so. But don't let its absence spoil the good in what you did.",
+    "tired": "Wanting thanks and not getting it is exhausting. See if you can give this one freely, and look for care elsewhere too."
+   }
+  },
+  "See the same worth in every being.": {
+   "verses": "5:18",
+   "explanation": "Krishna says that the wise look at a scholar, a cow, an elephant, and an outcast and see the same worth in each. Status is only the surface.",
+   "connections": {
+    "worth": "This includes you. The worth you easily see in others is not missing in you.",
+    "alone": "You belong among other people as much as anyone does. Nothing about you puts you beneath them.",
+    "conflict": "You can disagree with what someone did and still remember that their worth equals yours."
+   }
+  },
+  "Meet the pleasant and unpleasant with a steady mind.": {
+   "verses": "5:20",
+   "explanation": "Krishna describes someone who isn't swept up by good news or thrown by bad news. The feelings come, but they don't take over.",
+   "connections": {
+    "worry": "Whatever comes tomorrow, you can meet it from the same place. Practice now with one slow breath.",
+    "good": "Let the good be good without needing it to stay. Steadiness is what helps joy last.",
+    "low": "A flat day isn't a sign that you're doing life wrong. You can be steady on this kind of day too.",
+    "grief": "Some hours will be gentle and some will be awful. You don't have to be ready for either one, only honest about which this is."
+   }
+  },
+  "Find your happiness within rather than in passing pleasures.": {
+   "verses": "5:21-22",
+   "explanation": "Krishna says that pleasures which come from outside have a beginning and an end, so they can't hold us up for long. The joy found within doesn't run out in the same way.",
+   "connections": {
+    "restless": "The relief is real, but it's short, and it leaves you wanting again. Try something quieter that still feels good an hour later.",
+    "good": "Notice which parts of this happiness depend on circumstances and which come from within. Feed the second kind."
+   }
+  },
+  "Hold steady when desire or anger rises.": {
+   "verses": "5:23",
+   "explanation": "Krishna says that a person who can withstand the surge of desire and anger is truly at peace. He doesn't say that the surge won't come, only that you can stay standing until it passes.",
+   "connections": {
+    "anger": "The surge usually passes if you don't feed it. Step away, breathe, and speak after it has moved through.",
+    "restless": "An urge is a wave. It rises, peaks, and falls, even if you do nothing about it.",
+    "conflict": "The next hard talk will have a moment when you want to strike back. If you can wait through it, the talk can go somewhere new."
+   }
+  },
+  "Keep the welfare of all beings at heart.": {
+   "verses": "5:25",
+   "explanation": "Krishna says that people who find lasting peace are those who delight in the good of all beings. Caring for others is part of how we become whole.",
+   "connections": {
+    "alone": "One way through loneliness is to be of some use to someone. It can be as small as asking how they are and really listening.",
+    "good": "When life is good, there is more to share. Let your happiness make someone else's day easier.",
+    "tired": "You are one of the beings whose welfare matters. Include yourself in the care you give.",
+    "low": "Doing something kind for someone can bring a little light into a grey day. Keep it small, and let it be enough."
+   }
+  },
+  "Let go inwardly while still doing your part.": {
+   "verses": "6:1-4",
+   "explanation": "Krishna says that a true renunciate is not the one who stops working but the one who does what is needed without leaning on the result. The letting go happens inside.",
+   "connections": {
+    "tired": "You can keep caring and still let go of controlling how it all goes. That second part is often what wears us out.",
+    "worry": "Do your part, and practice leaving the rest alone. You can be responsible without carrying everything."
+   }
+  },
+  "Befriend yourself: only you can lift yourself up or bring yourself down.": {
+   "verses": "6:5-6",
+   "explanation": "Krishna says that your own self can be your friend or your enemy. How you speak to yourself decides which one you wake up with.",
+   "connections": {
+    "worth": "Listen to how you've been talking to yourself. Try the words you would use with a friend in the same spot.",
+    "tired": "Start by being on your own side. One kind act toward yourself today is a real beginning.",
+    "restless": "Harshness rarely ends a habit. Be the friend who helps you up and says, \"Let's try again.\"",
+    "alone": "You are with yourself more than with anyone else. Making that a friendly place is worth the effort.",
+    "low": "When you feel low, it's easy to turn on yourself. Stay on your own side today, the way you would for a friend.",
+    "guilt": "Punishing yourself doesn't help the person you hurt. Be honest with yourself, then be a friend to yourself while you put it right.",
+    "grief": "Be the friend you need right now. Eat something, rest, and let someone help if they offer."
+   }
+  },
+  "Keep an even mind through pleasure and pain.": {
+   "verses": "6:7-8",
+   "explanation": "Krishna describes someone at peace in cold and heat, pleasure and pain, honor and dishonor. Their calm comes from knowing themselves, so it doesn't rise and fall with the day.",
+   "connections": {
+    "worry": "Praise or criticism may come, and neither one changes who you are. Let that be the ground you stand on.",
+    "grief": "An even mind can still be a sad one. Here it means letting the hard hours come and go without fighting each one."
+   }
+  },
+  "Keep an even heart toward all.": {
+   "verses": "6:9",
+   "explanation": "Krishna praises the person who keeps the same goodwill toward friends, strangers, and even enemies. This doesn't mean trusting everyone equally. It means not letting anyone turn you bitter.",
+   "connections": {
+    "anger": "You can step back from someone and still not wish them harm. That goodwill protects your heart more than theirs.",
+    "alone": "Offer a little warmth without first deciding who deserves it. Friendships often begin that way.",
+    "conflict": "You can hold your view and still wish them well. That leaves a door open, even if neither of you is ready to use it."
+   }
+  },
+  "Make quiet time to gather and steady the mind.": {
+   "verses": "6:10-15",
+   "explanation": "Krishna gives practical advice: find a quiet, clean place, sit steadily, and gather the mind. Stillness is something you make room for, not something you wait to feel.",
+   "connections": {
+    "restless": "Keep it simple: the same place, the same time, a few minutes. You don't have to be good at it.",
+    "worry": "Ten quiet minutes won't remove the problem, but they can change the mind that meets it.",
+    "tired": "You need time that asks nothing of you. Even a few minutes, protected, can help.",
+    "grief": "Give the sadness a quiet place to be. A few minutes alone with it can be easier than holding it back all day."
+   }
+  },
+  "Practice moderation in all things.": {
+   "verses": "6:16-17",
+   "explanation": "Krishna says that this path isn't for those who eat, sleep, or work too much, or too little. Balance in ordinary things is what makes the deeper things possible.",
+   "connections": {
+    "tired": "Begin with the basics: food, sleep, a little rest between efforts. They are part of the path, not a break from it.",
+    "restless": "You don't have to give it up forever tonight. Bring it back to a size that lets you sleep.",
+    "worth": "Being hard on your body or your schedule won't make you worthier. Steady, moderate care is the better way.",
+    "low": "Start with the plain things: a meal, some sleep, a little time outside. They won't fix everything, but they give you something to stand on."
+   }
+  },
+  "Find contentment within yourself.": {
+   "verses": "6:18-22",
+   "explanation": "Krishna compares a settled mind to a lamp in a place with no wind. In that quiet there is a contentment that even great sorrow can't fully shake.",
+   "connections": {
+    "grief": "You may not feel this today, and that's all right. Beneath the grief there is a quiet that it hasn't destroyed.",
+    "good": "You have touched some of this contentment already. Quiet time is how you learn the way back to it.",
+    "alone": "Being by yourself can become a kind of company. Start with a few minutes of not filling the silence.",
+    "low": "You may not feel content right now, and you don't have to pretend. Sit quietly for a minute and see if any part of you is at rest."
+   }
+  },
+  "Gently bring the wandering mind back.": {
+   "verses": "6:23-26",
+   "explanation": "Krishna knows that the mind will wander. His instruction is simply to bring it back, patiently, as many times as it takes. The returning is the practice.",
+   "connections": {
+    "restless": "Wandering doesn't mean that you're doing it wrong. Each time you notice and come back, you have done the exercise.",
+    "worry": "Your mind will go back to the worry. Bring it home without scolding it, again and again.",
+    "grief": "Your mind will go back to them, or to how it used to be, many times a day. That isn't failing. Come back gently when you can."
+   }
+  },
+  "See yourself in every being, and every being in you.": {
+   "verses": "6:29-32",
+   "explanation": "Krishna describes seeing yourself in every being and feeling their joy and pain as if they were your own. Compassion comes naturally when the other person no longer seems so separate.",
+   "connections": {
+    "alone": "You're not the only one feeling this right now. Reaching out to one person may help you both.",
+    "conflict": "For a moment, imagine the day from the other side. You don't have to agree with it to understand it.",
+    "good": "Joy grows when you can feel other people's too. Let someone else's good news make you happy today."
+   }
+  },
+  "Train the restless mind with practice and letting go.": {
+   "verses": "6:35-36",
+   "explanation": "Arjuna complains that the mind is as hard to hold as the wind. Krishna agrees that it is hard, and says that it can be done with practice and letting go.",
+   "connections": {
+    "restless": "Even Arjuna found this nearly impossible, and he was told to keep practicing. A few minutes a day is how it changes.",
+    "worry": "You can't order your mind to stop worrying, but you can train it. Practice coming back to what is here."
+   }
+  },
+  "Trust that no good effort is ever wasted.": {
+   "verses": "6:40-45",
+   "explanation": "Arjuna fears that someone who tries and falls away will be lost. Krishna answers that no one who does good comes to a bad end, and that they pick up where they left off.",
+   "connections": {
+    "restless": "All those days you managed are still part of you. You aren't back at the start; you are continuing.",
+    "worth": "Falling away is so common that Arjuna asked about it by name. The answer he got was full of hope.",
+    "tired": "When you can't see progress, trust that your good efforts are still working underneath.",
+    "guilt": "You slipped, and the care you showed before still counts. Go back to it."
+   }
+  },
+  "Let your strength be free of craving and attachment.": {
+   "verses": "7:11",
+   "explanation": "Krishna says that he is the strength in the strong when it is free from craving and attachment. Strength is at its best when it isn't trying to grab something.",
+   "connections": {
+    "conflict": "You can be firm without being harsh. Ask what you'd say if you weren't trying to win.",
+    "good": "Your confidence is a gift. Use it to serve, and it will stay clean."
+   }
+  },
+  "See past your desires and aversions.": {
+   "verses": "7:27-28",
+   "explanation": "Krishna says that wanting and disliking cast a kind of spell, and that under it we don't see things as they are. Clear sight begins when we notice the spell.",
+   "connections": {
+    "lost": "Fear and wanting each tell a story about this choice. Set both aside for an hour and look at the plain facts.",
+    "conflict": "Strong dislike makes a person look simpler than they are. There may be more here than you can see right now."
+   }
+  },
+  "Keep what matters most in mind through everything you do.": {
+   "verses": "8:6-8",
+   "explanation": "Krishna says that we move toward whatever fills our mind, so he asks Arjuna to remember him and also fight his battle. You can keep what matters close even on a crowded day.",
+   "connections": {
+    "restless": "What you return to most often shapes you. Choose something worth returning to, and put it where you'll see it.",
+    "lost": "Ask what you'd like to be true of your life at the end. Keep that in view while you decide.",
+    "grief": "You can carry the person you love with you through ordinary days. Remembering them is one way of keeping what matters."
+   }
+  },
+  "Offer the world what you have with love, however small it seems.": {
+   "verses": "9:26",
+   "explanation": "Krishna says that a leaf, a flower, a fruit, or a little water is enough when it is offered with love. The size of the gift was never the point.",
+   "connections": {
+    "worth": "You may think that what you have isn't much. Given with care, it is enough.",
+    "tired": "You can't do everything for them, and you don't have to. The small things you do with love are what they will remember.",
+    "alone": "A small, sincere gesture is enough to begin. A note, a cup of tea, a hello.",
+    "grief": "Light a candle, say their name, or write down one memory. Small things done with love are enough."
+   }
+  },
+  "Do everything as an offering to something greater.": {
+   "verses": "9:27-28",
+   "explanation": "Krishna asks that everything Arjuna does, from eating to working to giving, be done as an offering. No part of life is too ordinary to have meaning.",
+   "connections": {
+    "tired": "The endless small tasks can feel like nothing. Offered to something greater, each one becomes a way of loving.",
+    "lost": "Purpose may not be somewhere else. Try bringing it to what is already in your hands.",
+    "good": "This is a good time to live with thanks. Let even the simple parts of today be your offering."
+   }
+  },
+  "Anyone can change once they truly resolve to.": {
+   "verses": "9:30-31",
+   "explanation": "Krishna says that even someone who has lived badly should be counted as good once they have truly resolved to change. What you turn toward matters more than where you have been.",
+   "connections": {
+    "guilt": "You're not your worst moment. Make amends where you can, and let your resolve show in what you do next.",
+    "restless": "You have changed direction before, and you can again. It starts with the next choice, not a perfect record."
+   }
+  },
+  "Enlighten one another, and delight in growing together.": {
+   "verses": "10:8-9",
+   "explanation": "Krishna describes people who love the same truth, talk about it together, and take joy in it. Some kinds of growth only happen in company.",
+   "connections": {
+    "alone": "Look for people who care about what you care about. A class, a group, or a regular place is often where it starts.",
+    "lost": "Talk it through with someone who wants good things for you. Their questions may show you what you already know.",
+    "good": "Share what is lighting you up. Joy like this grows when it's passed around."
+   }
+  },
+  "Keep loving steadily, and you will come to see clearly.": {
+   "verses": "10:10-11",
+   "explanation": "Krishna promises that to those who stay loving and steady he gives understanding, like a lamp lit from within. Clarity often comes to us along the way.",
+   "connections": {
+    "lost": "You don't need the whole answer before you begin. Stay close to what you love, and the way will get clearer.",
+    "grief": "Love didn't end with the loss. Keep loving in whatever way you can, and let the light come back slowly.",
+    "low": "You may not feel much today. Keep doing one thing you love, even without the spark, and give the feeling time to come back."
+   }
+  },
+  "Recognize the sacred in everything great.": {
+   "verses": "10:41",
+   "explanation": "Krishna says that whatever is glorious, beautiful, or strong comes from a spark of his splendor. Greatness anywhere can remind us of something sacred.",
+   "connections": {
+    "anger": "Someone else's gift is not taken from you. See if you can admire it for a moment, and notice what that does to the envy.",
+    "good": "What is moving you right now is worth pausing for. Let yourself be amazed by it."
+   }
+  },
+  "Do your part; the outcome is never yours alone to carry.": {
+   "verses": "11:32-34",
+   "explanation": "Krishna tells Arjuna that larger forces are already at work and asks him to play his part in them. You are responsible for your part, not for the whole.",
+   "connections": {
+    "worry": "You were never carrying the outcome by yourself. Prepare well, show up, and let the rest be shared.",
+    "tired": "You've been acting as if everything depends on you. Your part is enough, and some of this can be put down.",
+    "guilt": "Many things shaped how this turned out. Look honestly at your part, and don't take on the rest."
+   }
+  },
+  "Hold no ill will toward any living being.": {
+   "verses": "11:55",
+   "explanation": "After the great vision, Krishna sums up the way to him: act with devotion, free of attachment, with no hatred toward any creature. Ill will is the one thing to leave behind.",
+   "connections": {
+    "anger": "You can protect yourself and still refuse to carry hatred. Letting go of ill will is a gift to your own peace.",
+    "alone": "Old hurts can keep us closed off. Putting one down may make room for someone new.",
+    "conflict": "You may be right, and still be tired of being at odds. Letting go of ill will doesn't mean you agree."
+   }
+  },
+  "Keep your mind set on what truly matters.": {
+   "verses": "12:6-8",
+   "explanation": "Krishna asks Arjuna to rest his mind and understanding on him, and promises to lift him up. When your mind is set on what matters, the smaller storms lose some of their force.",
+   "connections": {
+    "worry": "Your mind keeps returning to what might go wrong. Give it something truer to return to.",
+    "lost": "When everything seems equally urgent, come back to what you love and trust most. Decide from there.",
+    "grief": "When everything has changed, hold on to one thing that still matters to you. It can be very small."
+   }
+  },
+  "Work toward what truly matters, even if it is little by little.": {
+   "verses": "12:9-10",
+   "explanation": "Krishna is practical here: if you can't hold your mind steady, practice; if you can't do that, simply work for good. There is always a next step that you can manage.",
+   "connections": {
+    "tired": "If the full version is too much today, do a smaller one. It still counts.",
+    "worth": "Falling short of the ideal doesn't rule you out. Krishna keeps offering an easier step until one fits.",
+    "restless": "Don't measure yourself against perfect. Take the step that is small enough to repeat tomorrow.",
+    "low": "If a full day feels like too much, find the smallest piece that matters to you. Little by little is a real way forward."
+   }
+  },
+  "To find peace, do your duty without the burden of needing its reward.": {
+   "verses": "12:11-12",
+   "explanation": "Krishna says that letting go of the fruits of action brings peace right away. It's the needing that weighs us down, more than the doing.",
+   "connections": {
+    "anger": "The reward didn't come, and that is a real disappointment. Peace can come before the reward does.",
+    "worry": "Try asking, \"What would I do here if I didn't need it to go a certain way?\" Then do that.",
+    "tired": "Notice how much energy goes into hoping to be noticed. You could use some of it to rest."
+   }
+  },
+  "Meet every being with kindness.": {
+   "verses": "12:13",
+   "explanation": "Krishna begins his portrait of the person he loves with this: no hatred, only friendliness and compassion. Kindness is not a small virtue here. It comes first.",
+   "connections": {
+    "anger": "Kindness doesn't mean pretending it didn't hurt. It means not letting the hurt choose your next words.",
+    "worth": "\"Every being\" includes you. Offer yourself the kindness you'd give to anyone else who was struggling.",
+    "alone": "Someone near you may be waiting for a kind word too. You could be the one who goes first.",
+    "guilt": "Be kind to the person you hurt by telling them the truth. Be kind to yourself by not turning one act into who you are."
+   }
+  },
+  "Find contentment in whatever life brings.": {
+   "verses": "12:14",
+   "explanation": "Krishna loves the person who is content, steady, and settled in their resolve. Contentment here is active: it means meeting each day as it comes and finding something in it to be glad about.",
+   "connections": {
+    "good": "You're already doing this. Notice what makes today enough, and it will be easier to find again on a harder day.",
+    "restless": "Before you reach for more, name one thing that is already good. Wanting gets quieter when it's seen."
+   }
+  },
+  "Be at peace with the world, and let the world not disturb your peace.": {
+   "verses": "12:15",
+   "explanation": "Krishna describes someone who doesn't disturb the world and isn't disturbed by it. Peace runs in both directions: what you give out, and what you let in.",
+   "connections": {
+    "anger": "You can decide how far this gets inside you. And you can decide not to pass it on to the next person.",
+    "worry": "The world will go on being noisy. You can choose how much of the noise to bring home.",
+    "tired": "Notice what disturbs your peace most often. One boundary there may help more than another hour of sleep.",
+    "conflict": "Ask what you could do to make this a little calmer. It may be a softer word, or it may be a clear limit."
+   }
+  },
+  "Let your peace not depend on where you are or what you have.": {
+   "verses": "12:18-19",
+   "explanation": "Krishna loves the person who is the same in honor and disgrace, warmth and cold, and who is at home anywhere. If your peace doesn't hang on one place or one thing, it can travel with you.",
+   "connections": {
+    "alone": "A new place takes time to feel like home. You brought some of your home with you, and it's in how you live each day.",
+    "worth": "Praise lifts us and blame sinks us, but neither one knows us fully. Let your peace rest on something steadier."
+   }
+  },
+  "Let your wisdom show in how you live, not just what you know.": {
+   "verses": "13:8-12",
+   "explanation": "Asked what wisdom is, Krishna lists ways of living: humility, patience, honesty, not harming. Real knowledge is something that people can see in how you treat them.",
+   "connections": {
+    "worth": "You don't need to know everything to be good at this. Humility and patience already count as wisdom.",
+    "anger": "This is one of the moments where wisdom gets to be lived. Patience here is worth more than being right.",
+    "guilt": "Wisdom here can be very simple. Say what you did, say you're sorry, and don't add a reason.",
+    "conflict": "Try listening once without preparing your answer. Being patient isn't the same as giving in."
+   }
+  },
+  "Recognize the same light in every living being.": {
+   "verses": "13:28-29",
+   "explanation": "Krishna says that a person sees truly when they see the same divine presence in every being. Someone who sees this way doesn't harm others, because it would be harming themselves.",
+   "connections": {
+    "alone": "The same light is in you and in the strangers you pass. That is a quiet kind of belonging.",
+    "worth": "That light isn't given to some and withheld from others. It's in you, on this day too.",
+    "anger": "It may be very hard to see in this person right now. You can still remember that it's there."
+   }
+  },
+  "Notice what holds you: sloth, action, even your own happiness.": {
+   "verses": "14:5-9",
+   "explanation": "Krishna explains that three qualities of nature hold us: clarity, restlessness, and dullness. Even clarity can bind us when we cling to feeling good. Noticing what holds you is how you begin to loosen it.",
+   "connections": {
+    "low": "Heaviness is a state that visits everyone. Name it without judging it, then see if one small movement shifts it.",
+    "restless": "Notice when you're being driven and not choosing. That moment of noticing is already a little freedom.",
+    "good": "Enjoy this clear stretch, and hold it lightly. You are more than your good days, too."
+   }
+  },
+  "Learn to read your inner weather as it shifts.": {
+   "verses": "14:10-13",
+   "explanation": "Krishna describes how clarity, restlessness, and dullness take turns within us, and how to recognize each one. Like weather, they shift, and it helps to know what today's is.",
+   "connections": {
+    "low": "Today may simply be a low, heavy day inside. That's weather, not a verdict on you, and it will move.",
+    "worry": "Restlessness makes everything look urgent. Naming it as today's weather can give you a little room.",
+    "lost": "Big decisions are best made in clear weather. If you're stormy or foggy today, it may be wise to wait.",
+    "grief": "Grief changes from hour to hour. A lighter moment doesn't mean you've forgotten, and a heavy one doesn't mean you're going backward."
+   }
+  },
+  "Stay above the moods that move you.": {
+   "verses": "14:19-20",
+   "explanation": "Krishna says that when you see that it is nature's qualities doing the moving, and know what lies beyond them, you become free. You can have a mood without being carried off by it.",
+   "connections": {
+    "anger": "This mood is strong, and it will want to act. You can watch it from slightly above and let it pass.",
+    "low": "Low moods tell convincing stories. You don't have to believe this one while it's here."
+   }
+  },
+  "Meet what comes without resisting, and what goes without longing.": {
+   "verses": "14:22-25",
+   "explanation": "Krishna describes someone who doesn't hate a state when it comes or long for it when it goes. They sit like a calm witness and let life move.",
+   "connections": {
+    "grief": "Let the sadness come when it comes, and let it ease when it eases. Neither one is a betrayal of the person you love.",
+    "good": "You don't have to hold on tightly for this to have been real. Enjoy it now, and trust that you can meet what comes next.",
+    "worry": "Fighting the feeling often makes it bigger. Try letting it be here, without needing it to leave.",
+    "low": "You don't need a reason to feel this way, and you don't need to argue with it. Let it be here, and let it leave in its own time."
+   }
+  },
+  "Live free of pride and attachment.": {
+   "verses": "15:3-5",
+   "explanation": "Krishna compares our entanglements to a great tree whose roots must be cut with detachment. Pride and attachment are two of the deepest roots, and life is freer without them.",
+   "connections": {
+    "anger": "Ask whether some of this hurt is pride. If it is, letting go of that part may be easier than you think.",
+    "restless": "What has a hold on you grew over time, and it has a root. Look for what it gives you, and begin there.",
+    "guilt": "Pride may be what makes the apology hard. Put it down for a minute, and say the plain thing.",
+    "conflict": "Someone usually has to go first. If pride is all that's in the way, it could be you."
+   }
+  },
+  "Let forgiveness come easily to you.": {
+   "verses": "16:3",
+   "explanation": "Krishna counts forgiveness among the qualities of a noble heart, alongside vigor, patience, and freedom from pride. Forgiving is a kind of strength, and it frees the one who does it.",
+   "connections": {
+    "anger": "Forgiving doesn't mean it was fine, or that trust comes back at once. It means that you stop carrying it. Take the time you need.",
+    "guilt": "Let this include yourself. Say sorry where it's owed, and then let forgiveness come to you as well.",
+    "conflict": "You can forgive someone and still need things to change. Both can be said in the same talk."
+   }
+  },
+  "Give from the heart, not for show.": {
+   "verses": "16:17",
+   "explanation": "Krishna describes people who give and perform good deeds only to be seen. A gift from the heart needs no audience.",
+   "connections": {
+    "alone": "Closeness grows from small, sincere things more than impressive ones. Give what is real.",
+    "good": "You have something to share just now. Give some of it quietly, and enjoy that no one knows."
+   }
+  },
+  "Let go of lust, anger, and greed.": {
+   "verses": "16:21-22",
+   "explanation": "Krishna calls lust, anger, and greed three gates that lead a person to ruin, and says that whoever turns away from them does what is good for themselves. Each one promises relief and takes your freedom.",
+   "connections": {
+    "restless": "You know this gate and where it leads. Turning from it tonight is an act of care for yourself.",
+    "anger": "Anger can feel like strength, but it costs you most of all. You can put it down for your own sake."
+   }
+  },
+  "Weigh the consequences before you act.": {
+   "verses": "18:25",
+   "explanation": "Krishna says that action begun in confusion, without regard for consequence, harm, or one's own capacity, comes from darkness. A pause before acting is an act of care.",
+   "connections": {
+    "lost": "Write down what this would cost, who it would touch, and what you'd need. The choice may look clearer on paper.",
+    "anger": "Before you send it or say it, imagine tomorrow morning. A short wait costs very little.",
+    "restless": "Think ahead to how you'll feel an hour after. That version of you deserves a say.",
+    "guilt": "Now you can see what it cost. Let that guide what you do next, more than what you call yourself.",
+    "conflict": "Before the next argument, ask what winning it would cost. Sometimes the relationship matters more than the point."
+   }
+  },
+  "Work with steady enthusiasm, whether you succeed or fail.": {
+   "verses": "18:26-28",
+   "explanation": "Krishna praises the person who works with firmness and enthusiasm, free of ego, unshaken by success or failure. Steady enthusiasm lasts longer than excitement.",
+   "connections": {
+    "worry": "Bring your energy to the work and let the verdict take care of itself. You can be eager and calm at once.",
+    "anger": "One result didn't go your way. Your love for the work doesn't have to depend on it.",
+    "good": "This is a good time to build. Let your energy be steady, so that it's still here next month."
+   }
+  },
+  "Seek the clarity to know what should and shouldn't be done.": {
+   "verses": "18:30-32",
+   "explanation": "Krishna says that a clear understanding knows when to act and when to hold back, and what to fear and what not to. This clarity can be sought, and it grows with use.",
+   "connections": {
+    "lost": "Ask two questions: what is mine to do here, and what isn't? Clarity often starts with the second one.",
+    "worry": "Some fears are warnings, and others are only noise. Sorting one from the other is a skill, and you can practice it now."
+   }
+  },
+  "Live above sloth and attachment.": {
+   "verses": "18:33-35",
+   "explanation": "Krishna contrasts a firm will with one that won't let go of sleep, fear, grief, and pride. Steadiness lifts us above both the pull to give up and the pull to cling.",
+   "connections": {
+    "tired": "Sometimes the body needs rest, and sometimes the heaviness only wants more of itself. Be honest and gentle about which this is.",
+    "restless": "Late at night, tiredness and attachment pull together. Decide earlier in the day, while your will is fresh."
+   }
+  },
+  "Choose the joy that is hard at first and sweet in the end.": {
+   "verses": "18:36-39",
+   "explanation": "Krishna says that the best happiness can feel like poison at first and turn to nectar in the end, while easy pleasure often goes the other way. How something begins isn't how it ends.",
+   "connections": {
+    "restless": "The hard first days are the bitter part, and they don't last. What you're working toward gets sweeter with time.",
+    "lost": "Of the choices in front of you, one may be harder now and better later. That's worth noticing."
+   }
+  },
+  "Let your everyday work be a form of devotion.": {
+   "verses": "18:45-46",
+   "explanation": "Krishna says that a person finds fulfillment by giving themselves to their own work, and that work itself can be worship. You don't have to leave your daily life to live a sacred one.",
+   "connections": {
+    "lost": "Meaning may come from how you do your work as much as from which work you do. Try both questions.",
+    "tired": "What you do each day for others is already a form of devotion. Let that be true even when no one says it."
+   }
+  },
+  "Follow your path, even if you walk it imperfectly.": {
+   "verses": "18:47-48",
+   "explanation": "Krishna says that every undertaking has some flaw, as fire has smoke, and that your own path is still the one to walk. An imperfect life that is truly yours is better than a perfect copy.",
+   "connections": {
+    "worth": "Everyone's path has smoke in it, even those that look clean from a distance. Keep walking yours.",
+    "lost": "You may be waiting for a choice without any downside. There isn't one, so choose the path that is yours."
+   }
+  },
+  "Hold things lightly, without needing to own or control them.": {
+   "verses": "18:49-53",
+   "explanation": "Krishna describes someone ready for the deepest peace: they have let go of ego, force, pride, and the sense of \"mine\". What you hold lightly can't pull you off balance.",
+   "connections": {
+    "worry": "Much of this may be out of your hands. Loosen your grip on the part you can't control, and see what eases.",
+    "grief": "Love doesn't need to own. You can go on loving someone deeply without being able to keep them.",
+    "anger": "Trying to control how others act is exhausting. Put that down, and look after your own response.",
+    "conflict": "You can't make them see it your way. You can say your piece clearly, and then stop pulling."
+   }
+  },
+  "Meet every being with the same open heart.": {
+   "verses": "18:54",
+   "explanation": "Krishna says that a person at peace neither grieves nor craves, and is the same toward all beings. An open heart is easier when you aren't guarding or wanting something.",
+   "connections": {
+    "alone": "You can be open before you feel certain of being welcomed. Try it with one person today.",
+    "anger": "Staying open doesn't mean staying in harm's way. It means that this hurt won't close you to everyone else.",
+    "conflict": "See if you can meet them as they are today, not only as they were in your last fight."
+   }
+  },
+  "Work with your own nature instead of against it.": {
+   "verses": "18:59-60",
+   "explanation": "Krishna tells Arjuna that his own nature will move him, whatever he decides out of ego. Things go better when we understand how we're made and work with it.",
+   "connections": {
+    "lost": "Notice what you keep coming back to, even when no one is asking you to. That says something about where you belong.",
+    "worth": "You may be forcing yourself into someone else's shape. Ask what your own way of doing this would be.",
+    "restless": "Build your plan around how you really are, not how you wish you were. It's more likely to hold."
+   }
+  },
+  "Reflect deeply, then choose for yourself.": {
+   "verses": "18:63",
+   "explanation": "After all his teaching, Krishna doesn't give an order. He tells Arjuna to think it over fully and then do as he chooses. Good guidance gives the choice back to you.",
+   "connections": {
+    "lost": "Listen to the advice and think it through. Then trust yourself to choose, because this one is yours.",
+    "worth": "Krishna trusted Arjuna to decide, even after watching him fall apart. You can be trusted with your life, too.",
+    "guilt": "You already know a good deal about what went wrong. Think about what would really help, and then choose to do it."
+   }
+  }
+ }
+}

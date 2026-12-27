@@ -17,14 +17,14 @@ struct ColorPickerSheetView: View {
     @State private var fallbackItemWidths: [String: CGFloat] = [:]
     let onPick: (Color) -> Void
     let onClose: () -> Void
-    let onSubmitQuery: ((String) -> Void)?
+    let onSubmitQuery: ((String, GuidanceNeed?) -> Void)?
 
     private let engine = ColorEmotionEngine()
 
     init(initialColor: Color = .blue,
          onPick: @escaping (Color) -> Void,
          onClose: @escaping () -> Void,
-         onSubmitQuery: ((String) -> Void)? = nil) {
+         onSubmitQuery: ((String, GuidanceNeed?) -> Void)? = nil) {
         self._selectedColor = State(initialValue: initialColor)
         self.onPick = onPick
         self.onClose = onClose
@@ -140,7 +140,7 @@ struct ColorPickerSheetView: View {
                         if #available(iOS 26.0, *) {
                             Button(action: {
                                 if let key = selectedEmotionKey {
-                                    onSubmitQuery?("I feel \(key.capitalized)")
+                                    onSubmitQuery?("I feel \(key.capitalized)", GuidanceNeedSorter.need(emotion: key))
                                 }
                                 onPick(selectedColor)
                                 onClose()
@@ -152,7 +152,7 @@ struct ColorPickerSheetView: View {
                         } else {
                             Button(action: {
                                 if let key = selectedEmotionKey {
-                                    onSubmitQuery?("I feel \(key.capitalized)")
+                                    onSubmitQuery?("I feel \(key.capitalized)", GuidanceNeedSorter.need(emotion: key))
                                 }
                                 onPick(selectedColor)
                                 onClose()

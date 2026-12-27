@@ -88,7 +88,7 @@ struct WeeklyPickSyncTests {
 
     @Test func bookmarkTimesAreKeyedByLessonUsingTheNewest() {
         let v247 = VersesInfo.getIndexOfVerse(chapter: 2, verse: 47), v248 = VersesInfo.getIndexOfVerse(chapter: 2, verse: 48)
-        let times = SattvaWeeklyHeuristic.lessonTimestamps(bookmarks: [v247: 100, v248: 200, 0: 300],
+        let times = SattvicWeeklyHeuristic.lessonTimestamps(bookmarks: [v247: 100, v248: 200, 0: 300],
                                                            verseMap: ["2:47": 5, "2:48": 5])
         #expect(times == [5: 200])
     }

@@ -2,9 +2,9 @@ import WidgetKit
 import SwiftUI
 
 struct VerseWidgetProvider: TimelineProvider {
-    private let heuristic: SattvaWeeklyHeuristic = {
+    private let heuristic: SattvicWeeklyHeuristic = {
         let url = Bundle.main.url(forResource: "verse_to_lesson", withExtension: "json")
-        return SattvaWeeklyHeuristic(verseToLessonJSON: url)
+        return SattvicWeeklyHeuristic(verseToLessonJSON: url)
     }()
     func placeholder(in context: Context) -> VerseEntry {
         VerseEntry(date: Date(), verse: "Wisdom has a way of finding you when you least expect it")

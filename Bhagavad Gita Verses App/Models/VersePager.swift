@@ -44,12 +44,17 @@ final class VersePager {
         selectedIndex = index
     }
 
-    func goToPrevious() {
-        if selectedIndex > 0 { scrollPosition = selectedIndex - 1 }
+    /// Taps slide the page like a swipe does, so the lesson wheel moves with it.
+    func goToPrevious(animated: Bool = true) {
+        if selectedIndex > 0 { turn(to: selectedIndex - 1, animated: animated) }
     }
 
-    func goToNext() {
-        if selectedIndex + 1 < verseCount { scrollPosition = selectedIndex + 1 }
+    func goToNext(animated: Bool = true) {
+        if selectedIndex + 1 < verseCount { turn(to: selectedIndex + 1, animated: animated) }
+    }
+
+    private func turn(to index: Int, animated: Bool) {
+        withAnimation(animated ? .smooth(duration: 0.45) : nil) { scrollPosition = index }
     }
 
     /// Goes to a verse now, or as soon as the running transition ends. Links and search results

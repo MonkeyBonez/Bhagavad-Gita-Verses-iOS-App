@@ -2,9 +2,9 @@ import WidgetKit
 import SwiftUI
 
 struct QuoteWidgetProvider: TimelineProvider {
-    private let heuristic: SattvaWeeklyHeuristic = {
+    private let heuristic: SattvicWeeklyHeuristic = {
         let url = Bundle.main.url(forResource: "verse_to_lesson", withExtension: "json")
-        return SattvaWeeklyHeuristic(verseToLessonJSON: url)
+        return SattvicWeeklyHeuristic(verseToLessonJSON: url)
     }()
     func placeholder(in context: Context) -> QuoteEntry {
         QuoteEntry(date: Date(), quote: "Wisdom has a way of finding you when you least expect it")
