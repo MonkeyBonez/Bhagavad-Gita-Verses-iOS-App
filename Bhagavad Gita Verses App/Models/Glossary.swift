@@ -9,6 +9,15 @@ struct GlossaryTerm: Decodable, Identifiable, Equatable {
     let english: [String]
     /// A person or god rather than an idea. Marked only when ideas leave room.
     var isName: Bool = false
+
+    /// The term as shown for the word that was tapped. One entry can cover many names (Kesava,
+    /// Madhusudana), so those have no title of their own and use the word: "O son of Kunti" → "Son of Kunti".
+    func shown(for word: String) -> GlossaryTerm {
+        guard title.isEmpty else { return self }
+        let name = word.hasPrefix("O ") ? String(word.dropFirst(2)) : word
+        return GlossaryTerm(id: id, title: name.prefix(1).uppercased() + name.dropFirst(), definition: definition,
+                            sanskrit: sanskrit, english: english, isName: isName)
+    }
 }
 
 /// A place in a text where a term is marked.

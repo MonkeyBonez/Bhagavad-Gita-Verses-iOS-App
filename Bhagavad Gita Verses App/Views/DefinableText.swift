@@ -27,12 +27,12 @@ struct DefinableText: View {
                         .contentShape(Rectangle())
                         .frame(width: word.rect.width + 12, height: max(word.rect.height, 40))
                         .position(x: word.rect.midX, y: word.rect.midY)
-                        .onTapGesture { onDefine(word.term) }
+                        .onTapGesture { onDefine(word.term.shown(for: word.label)) }
                         .accessibilityElement()
                         .accessibilityLabel(word.label)
                         .accessibilityHint("Shows what it means")
                         .accessibilityAddTraits(.isButton)
-                        .accessibilityAction { onDefine(word.term) }
+                        .accessibilityAction { onDefine(word.term.shown(for: word.label)) }
                 }
             }
         }
@@ -76,16 +76,31 @@ struct DefinableText: View {
     }
 }
 
+/// The page's own colors, which change when its verse is bookmarked.
+struct PageColors {
+    let ink: Color
+    let paper: LinearGradient
+    /// Solid stand-in for the paper, for text on an ink-colored background.
+    let paperColor: Color
+
+    init(_ scheme: ColorScheme, isBookmarked: Bool) {
+        let tint = isBookmarked ? AppColors.lavender : AppColors.parchment
+        ink = scheme == .light ? AppColors.lightPeacock : tint
+        paper = scheme == .light ? tint.linearGradient : AppColors.peacockBackground
+        paperColor = scheme == .light ? tint : AppColors.greenPeacock
+    }
+}
+
 /// The one-line definition, shown over the lesson rather than in place of it.
 struct DefinitionCard: View {
     @Environment(\.colorScheme) private var colorScheme
     let term: GlossaryTerm
+    let isBookmarked: Bool
     let onClose: () -> Void
 
-    private var ink: Color { colorScheme == .light ? AppColors.lightPeacock : AppColors.parchment }
-    private var paper: Color { colorScheme == .light ? .white : AppColors.lightPeacock }
-
     var body: some View {
+        let colors = PageColors(colorScheme, isBookmarked: isBookmarked)
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
         Button(action: onClose) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(term.title)
@@ -98,8 +113,9 @@ struct DefinitionCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(18)
-            .foregroundStyle(ink)
-            .background(paper, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .foregroundStyle(colors.ink)
+            .background(colors.paper, in: shape)
+            .overlay(shape.strokeBorder(colors.ink.opacity(0.25), lineWidth: 1))
             .shadow(color: .black.opacity(0.15), radius: 12, y: 4)
         }
         .buttonStyle(.plain)
@@ -111,16 +127,18 @@ struct DefinitionCard: View {
 /// Shown once, the first time a lesson with a tappable word is on screen.
 struct DefinitionHint: View {
     @Environment(\.colorScheme) private var colorScheme
+    let isBookmarked: Bool
     let onClose: () -> Void
 
     var body: some View {
+        let colors = PageColors(colorScheme, isBookmarked: isBookmarked)
         Button(action: onClose) {
             Text("Tap dotted words for their meaning")
                 .font(.custom(Fonts.supportingFontName, size: 16))
                 .padding(.horizontal, 18)
                 .padding(.vertical, 11)
-                .foregroundStyle(colorScheme == .light ? AppColors.parchment : AppColors.greenPeacock)
-                .background(colorScheme == .light ? AppColors.lightPeacock : AppColors.parchment, in: Capsule())
+                .foregroundStyle(colors.paperColor)
+                .background(colors.ink, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityHint("Closes this tip")

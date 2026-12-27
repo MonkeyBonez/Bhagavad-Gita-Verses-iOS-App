@@ -360,12 +360,19 @@ public struct WeeklyPickSync {
         // providers — so widget processes (which never run AppGroupMigration) also drop
         // lesson-index state left over from an older corpus before it filters a new pick.
         LessonCorpusMigration.resetStaleLessonStateIfNeeded()
-        if let existing = loadPick(forWeekOf: date) {
+        // A pick made before an update can point at a lesson that no longer exists, which would
+        // leave the week without a lesson to finish or an explanation.
+        if let existing = loadPick(forWeekOf: date), isCurrent(existing, catalog: LessonTextsIndex()) {
             return existing
         }
         let computed = heuristic.pick(for: date)
         savePick(computed, forWeekOf: date)
         return computed
+    }
+
+    static func isCurrent(_ pick: WeeklyPick, catalog: LessonTextsIndex?) -> Bool {
+        guard let catalog else { return true }
+        return (0..<catalog.count).contains(pick.lessonIndex) && catalog.text(forIndex: pick.lessonIndex) == pick.lessonText
     }
 
     /// Migration: For users updating from versions that anchored picks to the upcoming Sunday,

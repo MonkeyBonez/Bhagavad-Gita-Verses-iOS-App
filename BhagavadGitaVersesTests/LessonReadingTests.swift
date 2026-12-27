@@ -45,6 +45,14 @@ struct GlossaryTests {
         #expect(ids("Those who know the day of Brahma.") == [["brahma"]])
     }
 
+    @Test func namesAreTitledWithTheWordThatWasTapped() throws {
+        let krishna = try #require(glossary.term(id: "krishna")), yoga = try #require(glossary.term(id: "yoga"))
+        #expect(krishna.shown(for: "Kesava").title == "Kesava")
+        #expect(krishna.shown(for: "slayer of Kesi").title == "Slayer of Kesi")
+        #expect(glossary.term(id: "arjuna")?.shown(for: "O son of Kunti").title == "Son of Kunti")
+        #expect(yoga.shown(for: "Yogic").title == "Yoga")
+    }
+
     @Test func everydayEnglishIsNotMarked() {
         #expect(ids("Desire, faith, knowledge and devotion; the senses, the intellect, meditation, a yogi.") == [[]])
     }

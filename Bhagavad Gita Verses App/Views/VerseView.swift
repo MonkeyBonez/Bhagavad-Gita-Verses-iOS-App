@@ -69,7 +69,7 @@ struct VerseView: View {
         }
         .foregroundStyle(foregroundColor)
         .frame(maxHeight: .infinity, alignment: .bottom)
-        .sheet(item: $explanation) { VerseExplanationSheet(explanation: $0) }
+        .sheet(item: $explanation) { VerseExplanationSheet(explanation: $0, isBookmarked: viewModel.bookmarked) }
     }
 
     private var headerActionView: some View {
@@ -527,12 +527,12 @@ extension VerseView {
         VStack {
             Spacer()
             if let definition {
-                DefinitionCard(term: definition) {
+                DefinitionCard(term: definition, isBookmarked: viewModel.bookmarked) {
                     withAnimation(.easeOut(duration: 0.2)) { self.definition = nil }
                 }
             } else if !definitionHintSeen, !isExternalCoverPresented, !pager.isAnimating,
                       !marks(forVerse: pager.selectedIndex).isEmpty {
-                DefinitionHint { withAnimation { definitionHintSeen = true } }
+                DefinitionHint(isBookmarked: viewModel.bookmarked) { withAnimation { definitionHintSeen = true } }
             }
         }
         .padding(.horizontal, 20)

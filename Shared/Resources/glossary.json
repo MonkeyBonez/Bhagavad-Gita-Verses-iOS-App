@@ -547,8 +547,8 @@
  },
  {
   "id": "krishna",
-  "title": "Krishna",
-  "definition": "Another name for Krishna, Arjuna's friend and chariot driver, who is God in human form.",
+  "title": "",
+  "definition": "A name for Krishna, Arjuna's friend and chariot driver, who is God in human form.",
   "sanskrit": [
    "Kesava",
    "Janardana",
@@ -566,8 +566,8 @@
  },
  {
   "id": "arjuna",
-  "title": "Arjuna",
-  "definition": "Another name for Arjuna, the warrior Krishna is speaking to.",
+  "title": "",
+  "definition": "A name for Arjuna, the warrior Krishna is speaking to.",
   "sanskrit": [
    "Partha",
    "Parantapa",
@@ -638,8 +638,8 @@
  },
  {
   "id": "vedic-gods",
-  "title": "Groups of gods",
-  "definition": "Groups of gods from India's oldest scriptures.",
+  "title": "",
+  "definition": "One of the groups of gods in India's oldest scriptures.",
   "sanskrit": [
    "Adityas",
    "Rudras",
@@ -652,7 +652,7 @@
  },
  {
   "id": "spirits",
-  "title": "Spirits",
+  "title": "",
   "definition": "Beings from Indian legend: Yakshas guard treasure, Rakshasas are fierce demons, and Gandharvas are heavenly musicians.",
   "sanskrit": [
    "Yakshas",

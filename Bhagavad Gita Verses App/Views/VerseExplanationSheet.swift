@@ -7,9 +7,9 @@ struct VerseExplanationSheet: View {
     @State private var definition: GlossaryTerm?
 
     let explanation: LessonExplanation
+    let isBookmarked: Bool
 
-    private var ink: Color { colorScheme == .light ? AppColors.lightPeacock : AppColors.parchment }
-    private var paper: LinearGradient { colorScheme == .light ? AppColors.parchment.linearGradient : AppColors.peacockBackground }
+    private var colors: PageColors { PageColors(colorScheme, isBookmarked: isBookmarked) }
 
     var body: some View {
         let texts = [explanation.connection, explanation.body].compactMap { $0 }
@@ -37,16 +37,16 @@ struct VerseExplanationSheet: View {
             .padding(.top, 34)
             .padding(.bottom, 24)
         }
-        .foregroundStyle(ink)
+        .foregroundStyle(colors.ink)
         .safeAreaInset(edge: .bottom) {
             if let definition {
-                DefinitionCard(term: definition) {
+                DefinitionCard(term: definition, isBookmarked: isBookmarked) {
                     withAnimation(.easeOut(duration: 0.2)) { self.definition = nil }
                 }
                 .padding(16)
             }
         }
-        .presentationBackground(paper)
+        .presentationBackground(colors.paper)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
     }

@@ -88,6 +88,16 @@ struct WeeklyPickSyncTests {
         }
     }
 
+    /// Regression: a week picked by the old 396-lesson version (2.1, lesson 61) had no lesson after updating.
+    @Test func picksFromAnOlderLessonSetAreReplaced() throws {
+        let catalog = try #require(LessonTextsIndex())
+        let old = WeeklyPick(lessonIndex: 61, lessonText: "Stand firm in your duty despite emotional turmoil.", chapter: 2, verse: 1)
+        let current = WeeklyPick(lessonIndex: 5, lessonText: try #require(catalog.text(forIndex: 5)), chapter: 2, verse: 2)
+        #expect(!WeeklyPickSync.isCurrent(old, catalog: catalog))
+        #expect(!WeeklyPickSync.isCurrent(WeeklyPick(lessonIndex: 999, lessonText: "x", chapter: 1, verse: 1), catalog: catalog))
+        #expect(WeeklyPickSync.isCurrent(current, catalog: catalog))
+    }
+
     // MARK: - Lesson rotation
 
     @Test func everyLessonIsShownBeforeAnyRepeats() {
