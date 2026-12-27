@@ -64,26 +64,11 @@ struct VerseView: View {
         return HStack() {
             bookmarkButtonView
             Spacer()
-            explainButtonView
-            Spacer()
             shareButtonView
         }
         .foregroundStyle(foregroundColor)
         .frame(maxHeight: .infinity, alignment: .bottom)
         .sheet(item: $explanation) { VerseExplanationSheet(explanation: $0) }
-    }
-
-    /// Hidden on verses that belong to no lesson: explanations are written per lesson.
-    private var explainButtonView: some View {
-        let current = currentExplanation
-        return AnimatedTap(content: {
-            actionIcon(systemName: "quote.bubble")
-                .foregroundStyle(current == nil ? .clear : foregroundColor)
-        }, onTap: {
-            definition = nil
-            explanation = current
-        })
-        .accessibilityHidden(current == nil)
     }
 
     private var headerActionView: some View {
@@ -423,19 +408,6 @@ struct VerseView: View {
         } message: {
             Text(guidanceError ?? "")
         }
-        #if DEBUG
-        .overlay(alignment: .bottom) {
-            if let benchmark = guidance.appleBenchmark {
-                Text(benchmark)
-                    .font(.caption2.monospacedDigit())
-                    .multilineTextAlignment(.center)
-                    .padding(8)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8))
-                    .padding(.bottom, 105)
-                    .allowsHitTesting(false)
-            }
-        }
-        #endif
         .onAppear { showingEmotionWheel = false }
         .onAppear { showingColorPicker = false }
     }
@@ -497,15 +469,6 @@ extension VerseView {
                           why: VerseLessonMap.why(at: session.lessonIndex),
                           reference: reference(VerseLessonMap.units(at: session.lessonIndex)),
                           need: session.need)
-    }
-
-    /// What the explain button opens: the lesson being read, or else the current verse's lesson.
-    private var currentExplanation: LessonExplanation? {
-        if let session, session.verses.contains(pager.selectedIndex) { return explanation(for: session) }
-        let verse = viewModel.quote
-        return VerseLessonMap.index(chapter: verse.chapterNumber, verse: verse.verseNumber).flatMap {
-            explanation(for: LessonSession(lessonIndex: $0, verses: 0...0))
-        }
     }
 
     private func reference(_ units: [UnitRange]) -> String {

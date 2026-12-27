@@ -23,7 +23,6 @@ struct GuidanceMatch: Equatable {
 @Observable
 final class GuidanceSearch {
     private(set) var isSearching = false
-    private(set) var appleBenchmark: String?
     @ObservationIgnored private var helper: LessonSearchHelper?
     @ObservationIgnored private lazy var unitsIndex = LessonUnitsIndex()
 
@@ -45,7 +44,6 @@ final class GuidanceSearch {
         isSearching = true
         defer { isSearching = false }
 
-        appleBenchmark = nil
         return await Self.chooseVerse(apple: {
             #if canImport(FoundationModels)
             if #available(iOS 26.0, *) { return await self.findAppleVerse(for: text) }
@@ -83,22 +81,18 @@ final class GuidanceSearch {
     #if canImport(FoundationModels)
     @available(iOS 26.0, *)
     private func findAppleVerse(for text: String) async -> GuidanceMatch? {
-        guard case .available = SystemLanguageModel.default.availability else {
-            appleBenchmark = "Apple Intelligence unavailable; using MiniLM."
-            return nil
-        }
+        guard case .available = SystemLanguageModel.default.availability else { return nil }
         guard let index = LessonTextsIndex(), index.count > 0 else {
-            appleBenchmark = "Lesson catalog unavailable; using MiniLM."
+            print("GuidanceSearch: lesson catalog unavailable; using MiniLM.")
             return nil
         }
         let candidates = (0..<index.count).compactMap { id in
             index.text(forIndex: id).map { "\(id): \($0)" }
         }
         guard candidates.count == index.count else {
-            appleBenchmark = "Lesson catalog is incomplete; using MiniLM."
+            print("GuidanceSearch: lesson catalog is incomplete; using MiniLM.")
             return nil
         }
-        let start = ContinuousClock.now
         let session = LanguageModelSession(instructions: """
             You are a catalog matching assistant for a curated Bhagavad Gita library.
             Given a user's guidance search, rank supplied lesson IDs by how directly they
@@ -114,22 +108,20 @@ final class GuidanceSearch {
         do {
             let ranking = try await session.respond(to: prompt, generating: AppleGuidanceRanking.self).content
             let ids = [ranking.first, ranking.second, ranking.third]
-            let elapsed = start.duration(to: .now)
             guard Self.validAppleIDs(ids, catalogCount: index.count) else {
-                appleBenchmark = "Apple returned invalid IDs in \(elapsed); using MiniLM."
+                print("GuidanceSearch: Apple returned invalid IDs; using MiniLM.")
                 return nil
             }
             let chosen = ids[LessonNavigationHelper.pickWeightedTopIndex(count: ids.count)]
             guard let units = unitsIndex?.units(forEmbeddingIndex: chosen),
                   let target = LessonNavigationHelper.pickRandomTarget(from: units) else {
-                appleBenchmark = "Apple returned an unmapped lesson in \(elapsed); using MiniLM."
+                print("GuidanceSearch: Apple returned an unmapped lesson; using MiniLM.")
                 return nil
             }
             let verse = LessonNavigationHelper.globalIndex(forChapter: target.chapter, verse: target.verse)
-            appleBenchmark = "Apple • \(index.count) lessons • \(elapsed)\nTop IDs: \(ids.map { String($0) }.joined(separator: ", "))"
             return GuidanceMatch(verse: verse, lessonIndex: chosen)
         } catch {
-            appleBenchmark = "Apple: \(error.localizedDescription) (\(start.duration(to: .now))); using MiniLM."
+            print("GuidanceSearch: Apple failed; using MiniLM. \(error.localizedDescription)")
             return nil
         }
     }
