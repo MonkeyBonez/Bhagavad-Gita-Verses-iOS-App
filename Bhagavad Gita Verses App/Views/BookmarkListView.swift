@@ -95,7 +95,6 @@ struct BookmarkListView: View {
                                     HStack {
                                         CapsuleBadge(
                                             text: bookmark.title,
-                                            isLesson: bookmark.lesson != nil,
                                             textColor: primaryTextColor,
                                             backgroundColor: badgeBackgroundColor
                                         )
@@ -147,22 +146,15 @@ struct BookmarkListView: View {
         // MARK: Badge
         private struct CapsuleBadge: View {
             let text: String
-            let isLesson: Bool
             let textColor: Color
             let backgroundColor: Color
             var body: some View {
-                HStack(spacing: 6) {
-                    if isLesson {
-                        Image("IconNoBackground").resizable().scaledToFit().frame(width: 20, height: 20)
-                            .accessibilityLabel("Lesson")
-                    }
-                    Text(text)
-                        .font(.custom(Fonts.supportingFontName, size: 15))
-                        .fontWeight(.semibold)
-                        .multilineTextAlignment(.leading)
-                        .foregroundStyle(textColor)
-                        .opacity(0.85)
-                }
+                Text(text)
+                    .font(.custom(Fonts.supportingFontName, size: 15))
+                    .fontWeight(.semibold)
+                    .multilineTextAlignment(.leading)
+                    .foregroundStyle(textColor)
+                    .opacity(0.85)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .background(
