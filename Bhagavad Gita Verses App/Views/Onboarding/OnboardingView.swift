@@ -95,7 +95,7 @@ struct OnboardingView: View {
                     .buttonStyle(PrimaryButtonStyle(accent: foreground, foreground: backgroundColor, fullWidth: true))
             } else {
                 Button("Done") {
-                    SharedDefaults.defaults.set(true, forKey: DefaultsKeys.onboardingCompleted)
+                    OnboardingState.markCompleted()
                     dismiss()
                 }
                 .buttonStyle(PrimaryButtonStyle(accent: accent, foreground: backgroundColor, fullWidth: true))

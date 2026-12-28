@@ -37,4 +37,11 @@ public enum DefaultsKeys {
     public static let lessonCorpusVersion = "lesson_corpus_version"
     /// Whether the one-time "tap dotted words" tip has been dismissed or used. Stored as `Bool`.
     public static let definitionHintSeen = "definition_hint_seen"
+    /// `WeekID` of the week onboarding was finished. Absent for people who had the app before this was recorded.
+    public static let onboardingWeek = "onboarding_week"
+    /// `WeekID`s of weeks whose weekly lesson was read to its explanation. Stored as `[Int]`.
+    public static let finishedLessonWeeks = "finished_lesson_weeks"
+    /// When the widget was offered and a rating was asked for, in epoch seconds. Stored as `[Double]`.
+    public static let widgetOffers = "widget_offers"
+    public static let ratingRequests = "rating_requests"
 }

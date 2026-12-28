@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -8,6 +9,7 @@ struct VerseView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.scenePhase) var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.requestReview) private var requestReview
     
     @State var screenWidth = CGFloat(0)
     @State var screenHeight = CGFloat(0)
@@ -22,6 +24,12 @@ struct VerseView: View {
     @State private var showingBookmarkList: Bool = false
     /// The lesson being read. Only the weekly verse and guidance start one, so only they end in an explanation.
     @State private var session: LessonSession?
+    /// Whether that is the weekly lesson, the only one that ends in a nudge.
+    @State private var isWeeklyLesson = false
+    /// When the explanation of the weekly lesson was reached.
+    @State private var finishedReading: Date?
+    @State private var isOfferingWidget = false
+    @State private var showingWidgetHowTo = false
     @State private var safeAreaTop = CGFloat(0)
     @State private var wheel = LessonWheel()
     @State private var definition: GlossaryTerm?
@@ -150,6 +158,10 @@ struct VerseView: View {
                 } label: {
                     Label("Pick Color", systemImage: "paintpalette")
                 }
+            }
+            Section {
+                Button { showingWidgetHowTo = true } label: { Label("Add the Widget", systemImage: "widget.small") }
+                Link(destination: DeeplinkScheme.writeReviewURL) { Label("Rate Sattvic", systemImage: "star") }
             }
         } label: {
             actionIcon(systemName: "sparkles")
@@ -390,12 +402,22 @@ struct VerseView: View {
             .padding(.bottom, 11)
             .ignoresSafeArea()
             definitionOverlay
+            if isOfferingWidget, pager.isOnExplanation {
+                WidgetOffer(lesson: session.flatMap { LessonCatalog.lesson(at: $0.lessonIndex) },
+                            onShow: { showingWidgetHowTo = true },
+                            onClose: { withAnimation(.smooth(duration: 0.4)) { isOfferingWidget = false } })
+                    .padding(.bottom, 70) // clear of the toolbar
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
+        .task(id: finishedReading) { await nudgeAfterReading() }
+        .sheet(isPresented: $showingWidgetHowTo, onDismiss: { isOfferingWidget = false }) { WidgetHowTo(place: .home) }
         .allowsHitTesting(!pager.isAnimating)
         .onChange(of: scenePhase) { oldPhase, newPhase in
             viewModel.scenePhaseChange(from: oldPhase, to: newPhase)
             // Do not dismiss presentations while guidance covers are shown
-            if isExternalCoverPresented || showGuidanceSheet || showingEmotionWheel || showingColorPicker || showingBookmarkList { return }
+            if isExternalCoverPresented || showGuidanceSheet || showingEmotionWheel || showingColorPicker || showingBookmarkList || showingWidgetHowTo { return }
             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
                let window = windowScene.windows.first {
                 window.rootViewController?.dismiss(animated: false)
@@ -466,11 +488,15 @@ extension VerseView {
         // Verses can belong to more than one lesson, so the pick says which this is.
         let passage = LessonCatalog.passages(at: pick.lessonIndex).first { $0.chapter == pick.chapter && $0.start == pick.verse }
         begin(passage.map { LessonSession(lessonIndex: pick.lessonIndex, passage: $0) })
+        isWeeklyLesson = session != nil
     }
 
     /// Puts a lesson in the pager, with its explanation after its last verse, or takes the last one out.
     private func begin(_ lesson: LessonSession?) {
         wheel.reset()
+        isWeeklyLesson = false
+        finishedReading = nil
+        isOfferingWidget = false
         session = lesson.flatMap { explanation(for: $0) == nil ? nil : $0 }
         pager.explanationFollows = session?.verses.upperBound
     }
@@ -482,6 +508,10 @@ extension VerseView {
         if pager.isOnExplanation {
             wheel.show()
             if reduceMotion { wheel.finishOpening() } else { wheel.startOpening() }
+            if isWeeklyLesson, finishedReading == nil {
+                finishedReading = Date()
+                NudgeStore.recordFinishedLesson()
+            }
         } else if session.verses.contains(pager.selectedIndex) {
             wheel.closeUnlessOpened()
             wheel.showBriefly()
@@ -490,6 +520,21 @@ extension VerseView {
             wheel.hide()
         }
     }
+
+    /// Once someone has had time to read the explanation, and only if they are still on it.
+    private func nudgeAfterReading() async {
+        guard finishedReading != nil, (try? await Task.sleep(for: .seconds(Self.readingTime))) != nil,
+              let nudge = Nudge.next(NudgeStore.history(), hasWidget: await NudgeStore.hasWidget(), now: Date()),
+              isWeeklyLesson, pager.isOnExplanation, scenePhase == .active, definition == nil, !isExternalCoverPresented,
+              !showGuidanceSheet, !showingEmotionWheel, !showingColorPicker, !showingBookmarkList else { return }
+        NudgeStore.record(nudge)
+        switch nudge {
+        case .widget: withAnimation(.smooth(duration: 0.6)) { isOfferingWidget = true }
+        case .rating: requestReview() // iOS decides whether anything appears
+        }
+    }
+
+    private static let readingTime = 12.0
 
     private var wheelDiameter: CGFloat { LessonWheel.diameter(screenHeight: screenHeight) }
 

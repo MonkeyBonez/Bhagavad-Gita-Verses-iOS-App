@@ -9,6 +9,7 @@ enum OnboardingState {
 
     static func markCompleted() {
         SharedDefaults.defaults.set(true, forKey: completedKey)
+        SharedDefaults.defaults.set(WeekID.id(for: Date()), forKey: DefaultsKeys.onboardingWeek)
     }
 }
 
