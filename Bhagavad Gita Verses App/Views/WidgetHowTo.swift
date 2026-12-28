@@ -53,6 +53,8 @@ struct WidgetHowTo: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State var place = WidgetPlace.lock
+    /// Off where the reader has already chosen, so that there is only ever one switch.
+    var hasPicker = true
     @State private var frame = 0
     @State private var finishedAt = Date.distantPast
     /// Changes whenever the reader moves, so that the wait for the next frame starts over.
@@ -90,12 +92,12 @@ struct WidgetHowTo: View {
     var body: some View {
         let paper = Paper(scheme)
         VStack(spacing: 14) {
-            Text("Add the widget")
+            Text(hasPicker ? "Add the widget" : "Add to your \(place.rawValue)")
                 .font(.custom(Fonts.verseFontName, size: 28))
                 .fontWeight(.semibold)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.top, 28)
-            PlacePicker(place: $place).padding(.horizontal, 40)
+            if hasPicker { PlacePicker(place: $place).padding(.horizontal, 40) }
             Text(caption)
                 .font(.system(size: 19, weight: .semibold))
                 .multilineTextAlignment(.center)

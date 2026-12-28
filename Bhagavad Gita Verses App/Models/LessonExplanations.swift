@@ -16,6 +16,8 @@ struct LessonExplanations: Decodable {
         let explanation: String
         /// Need → a sentence or two tying this lesson to it. Only the needs the lesson serves well.
         let connections: [String: String]
+        /// Notes no longer shown. They only help the search find the lesson.
+        let hidden: [String: String]
     }
 
     struct Lesson: Decodable {
@@ -35,7 +37,6 @@ struct LessonExplanations: Decodable {
 
     static let shared = loadBundled()
 
-    let openers: [String: String]
     let lessons: [String: Lesson]
 
     func entry(lesson: String, passage: UnitRange) -> Entry? {
@@ -47,7 +48,7 @@ struct LessonExplanations: Decodable {
               let data = try? Data(contentsOf: url),
               let decoded = try? JSONDecoder().decode(LessonExplanations.self, from: data) else {
             assertionFailure("lesson_explanations.json is missing or unreadable")
-            return LessonExplanations(openers: [:], lessons: [:])
+            return LessonExplanations(lessons: [:])
         }
         return decoded
     }
@@ -58,8 +59,8 @@ struct LessonExplanation: Identifiable, Equatable {
     let id = UUID()
     let reference: String
     let lesson: String
-    /// Guidance flow only: how the lesson meets what the reader came with. A lesson with no line
-    /// for that need gets an opener that is true of any lesson.
+    /// Guidance flow only: how the lesson meets what the reader came with. Nil where the
+    /// explanation says enough on its own.
     let connection: String?
     let body: String
 
@@ -68,6 +69,6 @@ struct LessonExplanation: Identifiable, Equatable {
         self.reference = passage.reference
         self.lesson = lesson
         self.body = entry.explanation
-        self.connection = need.flatMap { entry.connections[$0.rawValue] ?? source.openers[$0.rawValue] }
+        self.connection = need.flatMap { entry.connections[$0.rawValue] }
     }
 }

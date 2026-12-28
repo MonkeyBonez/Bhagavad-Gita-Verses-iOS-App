@@ -200,18 +200,18 @@ struct WheelPhaseTests {
 struct LessonExplanationTests {
     private let main = UnitRange(chapter: 2, start: 47, end: 47), other = UnitRange(chapter: 4, start: 19, end: 21)
     private let source = LessonExplanations(
-        openers: ["grief": "Opener."],
-        lessons: ["Act.": .init(main: .init(explanation: "Why it follows.", connections: ["worry": "For worry."]),
-                                also: ["4:19-21": .init(explanation: "The other passage.", connections: [:])])])
+        lessons: ["Act.": .init(main: .init(explanation: "Why it follows.", connections: ["worry": "For worry."], hidden: ["grief": "Only searched."]),
+                                also: ["4:19-21": .init(explanation: "The other passage.", connections: [:], hidden: [:])])])
 
     @Test func weeklyLessonShowsOnlyTheStaticExplanation() throws {
         let e = try #require(LessonExplanation(lesson: "Act.", passage: main, need: nil, source: source))
         #expect(e.connection == nil && e.body == "Why it follows." && e.reference == "2.47")
     }
 
-    @Test func guidanceLeadsWithTheConnectionForTheNeed() {
+    @Test func guidanceAddsTheNoteForTheNeedAndNeverAHiddenOne() {
         #expect(LessonExplanation(lesson: "Act.", passage: main, need: .worry, source: source)?.connection == "For worry.")
-        #expect(LessonExplanation(lesson: "Act.", passage: main, need: .grief, source: source)?.connection == "Opener.")
+        #expect(LessonExplanation(lesson: "Act.", passage: main, need: .grief, source: source)?.connection == nil)
+        #expect(LessonExplanation(lesson: "Act.", passage: main, need: .good, source: source)?.connection == nil)
     }
 
     @Test func everyPassageHasItsOwnExplanation() throws {
@@ -220,11 +220,10 @@ struct LessonExplanationTests {
         #expect(LessonExplanation(lesson: "Reworded.", passage: main, need: nil, source: source) == nil)
     }
 
-    /// Every need has an opener, and every passage in the app has its own text.
+    /// Every passage in the app has its own text, and at least one note to be found by.
     @Test func shippedAssetCoversEveryPassageAndNeed() throws {
         let shipped = LessonExplanations.shared
         let needs = Set(GuidanceNeed.allCases.map(\.rawValue))
-        #expect(Set(shipped.openers.keys) == needs)
         #expect(shipped.lessons.count == LessonCatalog.count)
         var bodies = Set<String>(), passages = 0
         for i in 0..<LessonCatalog.count {
@@ -234,7 +233,8 @@ struct LessonExplanationTests {
                 let entry = try #require(shipped.entry(lesson: lesson, passage: passage))
                 bodies.insert(entry.explanation)
                 passages += 1
-                #expect(!entry.connections.isEmpty && needs.isSuperset(of: entry.connections.keys), "\(lesson)")
+                let shown = Set(entry.connections.keys), hidden = Set(entry.hidden.keys)
+                #expect(!shown.union(hidden).isEmpty && needs.isSuperset(of: shown.union(hidden)) && shown.isDisjoint(with: hidden), "\(lesson)")
                 #expect(passage.end <= VersesInfo.versesPerChapter[passage.chapter - 1], "\(passage.key)")
             }
         }

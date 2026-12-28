@@ -66,7 +66,7 @@ final class GuidanceSearch {
     private static let retrieveTopK = 10
     private static let shortlist = 12
 
-    /// A note written for one need, for one passage of a lesson.
+    /// A note written for one need, for one passage of a lesson. Some are only searched, never shown.
     struct Note: Equatable {
         let match: GuidanceMatch
         let text: String
@@ -160,7 +160,8 @@ final class GuidanceSearch {
 
     private static func note(lesson: Int, passage: UnitRange, need: GuidanceNeed?) -> String? {
         guard let need, let text = LessonCatalog.lesson(at: lesson) else { return nil }
-        return LessonExplanations.shared.entry(lesson: text, passage: passage)?.connections[need.rawValue]
+        let entry = LessonExplanations.shared.entry(lesson: text, passage: passage)
+        return entry?.connections[need.rawValue] ?? entry?.hidden[need.rawValue]
     }
 
     static func firstPerLesson(_ notes: [Note]) -> [Note] {

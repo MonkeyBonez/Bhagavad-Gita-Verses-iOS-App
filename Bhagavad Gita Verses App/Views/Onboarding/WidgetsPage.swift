@@ -6,10 +6,11 @@ struct WidgetsPage: View {
     let onDone: () -> Void
     @State private var place = WidgetPlace.lock
     @State private var showsHow = false
-    @State private var hasSeenHow = false
+    /// The places whose steps have been watched.
+    @State private var seen: Set<WidgetPlace> = []
 
     var body: some View {
-        let paper = Paper(scheme)
+        let paper = Paper(scheme), hasSeenHow = seen.contains(place)
         VStack(spacing: 0) {
             VStack(spacing: 16) {
                 Text("Wisdom at a glance")
@@ -37,7 +38,7 @@ struct WidgetsPage: View {
             VStack(spacing: 4) {
                 Button(hasSeenHow ? "Done" : "Show me how") { if hasSeenHow { onDone() } else { showsHow = true } }
                     .buttonStyle(PrimaryButtonStyle(accent: paper.ink, foreground: paper.page, fullWidth: true))
-                Button(hasSeenHow ? "Show me again" : "Maybe later") { if hasSeenHow { showsHow = true } else { onDone() } }
+                Button(hasSeenHow ? "Show me again" : seen.isEmpty ? "Maybe later" : "Done") { if hasSeenHow { showsHow = true } else { onDone() } }
                     .font(.system(size: 17, weight: .medium))
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
@@ -47,7 +48,7 @@ struct WidgetsPage: View {
             .padding(.top, 12)
         }
         .foregroundStyle(paper.ink)
-        .sheet(isPresented: $showsHow, onDismiss: { hasSeenHow = true }) { WidgetHowTo(place: place) }
+        .sheet(isPresented: $showsHow, onDismiss: { seen.insert(place) }) { WidgetHowTo(place: place, hasPicker: false) }
     }
 }
 

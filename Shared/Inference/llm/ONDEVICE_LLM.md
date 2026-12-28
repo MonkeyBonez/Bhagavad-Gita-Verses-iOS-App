@@ -19,4 +19,4 @@ models for ranking, not generation.
 
 `LessonExplanations.swift` serves prewritten text from `lesson_explanations.json`, by lesson and passage,
 and `ExplanationPage.swift` shows it. In the guidance flow it opens with the note for the reader's need,
-or a general opener when the lesson has none.
+or nothing when the lesson has none.

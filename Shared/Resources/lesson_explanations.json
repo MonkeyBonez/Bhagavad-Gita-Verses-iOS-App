@@ -1,37 +1,25 @@
 {
- "openers": {
-  "worry": "You came here with something weighing on your mind. Arjuna did too, and the Gita is the conversation that followed.",
-  "grief": "You came here carrying something painful. The Gita begins with someone in that same place, and Krishna stays with him through all of it.",
-  "low": "You came here feeling low. So did Arjuna, who sat down and couldn't go on, and that is where Krishna began to speak to him.",
-  "anger": "You came here with something that hurt or angered you. The Gita takes feelings like that seriously, and it returns to them again and again.",
-  "conflict": "You came here with something hard between you and someone else. The Gita is spoken between two armies, to a man who knew people on both sides.",
-  "guilt": "You came here with something you regret. Arjuna was troubled by right and wrong too, and Krishna never treats him as a bad person for it.",
-  "worth": "You came here being hard on yourself. Krishna spends the whole Gita speaking to someone who doubts himself, and he never stops believing in him.",
-  "tired": "You came here worn out. Arjuna had put down his bow and had nothing left when Krishna began to speak to him.",
-  "lost": "You came here looking for direction. The Gita starts the same way, with someone who can't tell which way is right.",
-  "alone": "You came here feeling alone. People have come to these words in that same feeling for a very long time.",
-  "restless": "You came here feeling pulled around by a habit or a busy mind. Arjuna told Krishna that his own mind was as hard to hold as the wind.",
-  "good": "You came here with something good in your life. The Gita has a great deal to say about joy, and about what makes it last."
- },
  "lessons": {
   "Find the courage to rise above weakness of heart.": {
    "verses": "2:2-3",
    "explanation": "Arjuna has dropped his bow and sat down in tears on the battlefield, unable to fight. These are Krishna's first words to him, and they are blunt: this weakness doesn't suit you, so stand up. He speaks this way because he knows that Arjuna is stronger than his despair.",
    "connections": {
-    "worry": "Arjuna's fear has stopped him completely when he hears these words. Krishna doesn't tell him that there is nothing to fear, only that he is stronger than the fear.",
-    "worth": "Krishna's words are blunt, but there is respect in them. He calls this weakness unworthy of Arjuna because he thinks so highly of him.",
+    "worry": "Fear can make you feel like a weak person. Arjuna was a great warrior, and he was shaking too. Being afraid didn't change who he was.",
+    "worth": "Hard words can sound like proof that someone thinks little of you. These come from a friend who has seen Arjuna at his best and hasn't forgotten it.",
     "tired": "Arjuna has given up before the battle has even begun. Krishna still speaks to him as someone who can stand again."
-   }
+   },
+   "hidden": {}
   },
   "When you feel lost, ask for guidance.": {
    "verses": "2:6-8",
    "explanation": "Arjuna sees people he loves on both sides of the war and can't tell whether it is right to fight or to walk away. He tells Krishna that he is confused and asks to be taught. Everything Krishna teaches in the Gita is his answer to that request.",
    "connections": {
-    "lost": "This is the moment when Arjuna says that he doesn't know what is right. The whole teaching begins there, with someone who can't see the way.",
+    "lost": "Being lost can feel like the end of the road. For Arjuna it was the beginning, because it was the moment he was ready to listen.",
     "tired": "Arjuna has been carrying this question alone, and it has worn him out. The relief in this verse is that he finally says so to someone.",
     "worth": "Arjuna was one of the greatest warriors of his time, and here he admits that he is confused. Not knowing what to do didn't make him any less.",
     "worry": "Arjuna has gone over every outcome, and none of them brings him peace. He stops trying to work it out alone and asks."
-   }
+   },
+   "hidden": {}
   },
   "Meet change as a natural part of life.": {
    "verses": "2:13",
@@ -39,8 +27,10 @@
    "connections": {
     "lost": "A big change can make you feel unlike yourself. This verse says that something in a person stays the same through every stage of life.",
     "worry": "Change is easier to fear before it comes. Krishna points out that everyone has already lived through some of the biggest changes there are.",
-    "grief": "Arjuna is grieving when he hears this. Krishna tells him that the person inside goes on, even when everything we can see of them changes.",
     "good": "Every stage of life in this verse gives way to the next. That is part of what makes a good one precious while it is here."
+   },
+   "hidden": {
+    "grief": "Arjuna is grieving when he hears this. Krishna tells him that the person inside goes on, even when everything we can see of them changes."
    }
   },
   "Hold pleasure and pain lightly; both come and go.": {
@@ -51,15 +41,18 @@
     "grief": "Krishna isn't calling pain unreal here. He asks Arjuna to be brave because he knows that it hurts, and he also knows that it changes.",
     "good": "This verse speaks of pleasure as well as pain. Knowing that a good moment will pass doesn't spoil it, and it can make it easier to enjoy without holding on.",
     "low": "A low feeling can seem like the whole truth about life. In this verse it is closer to weather, which is real while it lasts and doesn't last forever."
-   }
+   },
+   "hidden": {}
   },
   "Accept what can't be changed; fighting it only adds pain.": {
    "verses": "2:26-28",
    "explanation": "Arjuna is grieving over deaths that haven't happened yet. Krishna says that whatever is born will die, and that grief can't change what is certain. The loss is still real, but fighting the fact of it adds a second pain to the first.",
    "connections": {
     "grief": "Krishna says this to someone who can't bear to lose the people he loves. He is offering something steady to stand on, not telling him that they don't matter.",
-    "worry": "Some worries are about things that no one can prevent. Krishna speaks here of the greatest of them, and he says that dreading it changes nothing.",
     "anger": "Some anger comes from things that shouldn't have happened and can't be undone. This verse is about that kind of fact, the kind that no amount of fighting can move."
+   },
+   "hidden": {
+    "worry": "Some worries are about things that no one can prevent. Krishna speaks here of the greatest of them, and he says that dreading it changes nothing."
    }
   },
   "Stand up for what is right, even when it is hard.": {
@@ -69,46 +62,51 @@
     "anger": "Anger often shows up when something is wrong. Krishna doesn't ask Arjuna to look away from the wrong here. He asks him to stand up to it as a duty, and not out of rage.",
     "conflict": "Arjuna would rather lose everything than face the people on the other side. Krishna understands that, and still says that peace can't be bought by giving up what is right.",
     "worry": "Arjuna is afraid of what doing the right thing will cost him. Krishna doesn't say that it will be easy, only that turning away would cost him more."
-   }
+   },
+   "hidden": {}
   },
   "Trust that no sincere effort toward good is ever lost.": {
    "verses": "2:40",
    "explanation": "Krishna is introducing Arjuna to the path of action, and he begins with a promise. On this path, no effort is wasted and nothing done sincerely can do harm. Even a little of it helps.",
    "connections": {
-    "worth": "It is easy to feel that a small effort doesn't count for much. Krishna says the opposite here: even a little is enough to protect a person from great fear.",
+    "worth": "You may look at what you've managed and think that it's too little to matter. This promise is made about exactly that kind of effort.",
     "tired": "When you are worn out, it can seem as if everything you gave has gone nowhere. This verse is a promise that it hasn't.",
     "restless": "Starting and stopping can feel like failure. Krishna says that nothing gained on this path is lost, so what you did before still counts.",
     "guilt": "Regret can make past efforts look worthless. In this verse, no sincere step toward good is canceled by what came after it.",
     "good": "What you are glad about may have grown out of small efforts that no one noticed. Krishna says that none of those are ever lost."
-   }
+   },
+   "hidden": {}
   },
   "Gather your mind around one clear purpose.": {
    "verses": "2:41",
    "explanation": "Krishna compares two kinds of mind. One has a single aim, and the other branches endlessly from thought to thought without settling. A clear purpose is what gathers the mind together.",
    "connections": {
     "lost": "Feeling lost often means having too many directions, not too few. Krishna describes a mind like that here, with branches that never end.",
-    "restless": "Krishna has a picture for a mind that keeps jumping: a tree with endless branches. What quiets it here is one purpose, and not more effort.",
+    "restless": "A busy mind can feel broken. In this verse nothing is wrong with it. It has too many places to go, and one is enough.",
     "tired": "Many small decisions can be more tiring than one large task. This verse is about how much lighter a mind is when it has one aim.",
     "good": "When things are going well, it can be easier to see what matters to you. Krishna treats that clarity as something worth building a life around."
-   }
+   },
+   "hidden": {}
   },
   "Act without attachment to the outcome.": {
    "verses": "2:47",
    "explanation": "Arjuna is so troubled by what this war may bring that he can't act at all. Krishna separates two things that Arjuna has tied together: the work, which is his to do, and the result, which isn't his to control. He adds that this is no reason to do nothing.",
    "connections": {
-    "worry": "Much of worry is about how things will turn out. Krishna says that part was never Arjuna's to control. Only the work was.",
+    "worry": "You can do everything right and still not know how it will go. That isn't a failure on your part. It was never a part you were given.",
     "anger": "It is painful to do your part and not get what you deserved. Krishna separates the two here, so that what you gave stays yours, whatever came back.",
     "worth": "It is easy to judge yourself by how things turned out. In this verse, the result was never the part that belonged to you.",
     "lost": "A choice is hardest when you feel that you must know how it will end. Krishna doesn't ask Arjuna to know that. He only asks him to do his part.",
     "conflict": "What you say is yours, and how the other person takes it isn't. This verse draws a line in the same place, between the action and its result."
    },
+   "hidden": {},
    "also": {
     "4:19-21": {
      "explanation": "Krishna is describing what a wise person's actions look like from the inside. They are fully active, but they want nothing for themselves from what they do, so they are content however it turns out.",
      "connections": {
       "worry": "Krishna describes a person who depends on nothing turning out a certain way. There is little left for worry to hold on to.",
       "good": "The person in these verses is called \"ever content\", even while they are busy. Their happiness is in the doing, so it doesn't end when the work does."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -119,7 +117,8 @@
     "worry": "Worry treats success and failure as if everything depended on which one comes. Krishna calls it yoga when the mind can stay level with either.",
     "anger": "Anger can come quickly when something fails that should have worked. The evenness in this verse leaves room for the failure without being thrown by it.",
     "good": "Success can unsettle a mind as much as failure does. Krishna names both here, and the steadiness he describes lets you enjoy one without fearing the other."
-   }
+   },
+   "hidden": {}
   },
   "Be balanced and devoted in your work.": {
    "verses": "2:50",
@@ -128,15 +127,18 @@
     "good": "There is a quiet pleasure in doing something well for its own sake. Krishna has a name for that kind of skill here, and he calls it yoga.",
     "tired": "Work is heavier when you are also carrying the worry about how it will go. The skill in this verse is working without that second weight.",
     "restless": "The opposite of a scattered mind, in this verse, is a balanced one. Krishna finds it inside the work, and not by leaving it."
-   }
+   },
+   "hidden": {}
   },
   "Find your contentment within, not in what you desire.": {
    "verses": "2:55-57",
    "explanation": "Arjuna has asked how to recognize a truly wise person. Krishna's answer begins inside: they are satisfied in themselves, so they don't need their desires to be met in order to be at peace. Good and bad fortune still come, but neither one decides how they are.",
    "connections": {
     "restless": "Wanting one thing after another can feel endless. The person in these verses isn't fighting their desires. They have found something that satisfies them more.",
-    "alone": "The person described here is \"satisfied in the Self\". It doesn't mean that they need no one, only that being alone doesn't leave them empty.",
     "worth": "The wise person in these verses isn't measured by what they have, or by what happens to them. What makes them steady was inside them all along."
+   },
+   "hidden": {
+    "alone": "The person described here is \"satisfied in the Self\". It doesn't mean that they need no one, only that being alone doesn't leave them empty."
    },
    "also": {
     "3:17-18": {
@@ -145,7 +147,8 @@
       "alone": "This verse describes someone whose contentment doesn't depend on another person being there. Krishna presents it as a kind of freedom, not as a kind of loneliness.",
       "worth": "The person in this verse has nothing left to prove. Krishna says that they gain nothing by acting and lose nothing by not acting, because they are already whole.",
       "restless": "Restlessness says that something is still missing. Krishna is describing what it is like when nothing is."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -153,17 +156,19 @@
    "verses": "2:58-61",
    "explanation": "Krishna compares a wise person to a tortoise drawing in its limbs. The senses are strong enough to carry away even a wise mind, so steadiness comes from being able to draw them back. The tortoise isn't rejecting the world; it knows when to turn inward.",
    "connections": {
-    "restless": "Krishna admits here that the senses can carry off even a wise person who is trying hard. Being pulled doesn't mean that something is wrong with you.",
+    "restless": "Being pulled off course can feel like a personal weakness. Krishna says that it happens to wise people who are trying hard, so it says very little about you.",
     "tired": "The tortoise draws in its limbs to protect itself. In this verse, turning inward is a sign of wisdom, not of weakness."
-   }
+   },
+   "hidden": {}
   },
   "Turn toward what matters most to let cravings fade.": {
    "verses": "2:59",
    "explanation": "Krishna points out that keeping away from something doesn't end the longing for it. The longing fades only when a person sees something higher. This is why the lesson is about what to turn toward, and not only what to avoid.",
    "connections": {
-    "restless": "You may know the feeling of staying away from something and still wanting it. Krishna describes exactly that here, and he says that it isn't the end of the story.",
+    "restless": "If you have stayed away from something and still want it, it can seem that nothing has worked. The wanting is just the last part to go.",
     "low": "When little feels worth wanting, old cravings can fill the space. Krishna says that what loosens them is something better to look toward."
-   }
+   },
+   "hidden": {}
   },
   "Catch a craving early, while it is still only a thought.": {
    "verses": "2:62-63",
@@ -172,7 +177,8 @@
     "restless": "By the time an urge is strong, it can seem to have come from nowhere. Krishna shows that it had a beginning, and that the beginning was small.",
     "anger": "In these verses, anger comes late in the chain. It began earlier, with something that mattered to you.",
     "guilt": "Looking back, it can be hard to understand how things went so far. Krishna describes it as one small step leading to the next, which is how it happens to most people."
-   }
+   },
+   "hidden": {}
   },
   "Move through life without clinging or aversion, and find peace.": {
    "verses": "2:64-66",
@@ -180,8 +186,10 @@
    "connections": {
     "worry": "A worried mind is always pushing something away. Krishna describes a person who has stopped doing that, and he says that peace is what comes next.",
     "restless": "These verses don't describe a life without pleasant things. They describe being among them without being pulled.",
-    "good": "Krishna says that there is no happiness without peace. The good you feel now may have some of that quiet in it.",
-    "guilt": "An unsettled mind goes back over the same things again and again. In these verses, peace is what lets a person see clearly again.",
+    "good": "A good feeling is often a quiet one. When you aren't chasing anything or avoiding anything, there is room to notice it.",
+    "guilt": "An unsettled mind goes back over the same things again and again. In these verses, peace is what lets a person see clearly again."
+   },
+   "hidden": {
     "grief": "Krishna says that in this peace, pain comes to an end. He describes it as something that a person reaches slowly, as the mind becomes steady."
    }
   },
@@ -192,7 +200,8 @@
     "restless": "The ocean in this verse doesn't stop the rivers from coming in. Wanting things isn't the problem here, only being moved by every one of them.",
     "anger": "Anger often begins with \"mine\": my turn, my place, what I am owed. Krishna describes how much peace there is in needing that word less.",
     "good": "The ocean in this verse is already full, so nothing has to be added to it. Contentment can feel like that."
-   }
+   },
+   "hidden": {}
   },
   "Find freedom through action, not by avoiding it.": {
    "verses": "3:4-5",
@@ -202,15 +211,17 @@
     "low": "Feeling low can make everything seem too much to begin. Krishna says that no one is ever completely still, so even now, something in you is moving.",
     "worry": "Arjuna hopes that doing nothing will keep him safe from doing wrong. Krishna's answer is that standing still has its own cost.",
     "restless": "Krishna says that everyone is moved to act by their own nature. Restlessness is part of being human in this verse, and it can be given a direction."
-   }
+   },
+   "hidden": {}
   },
   "Let restraint begin in the mind.": {
    "verses": "3:6-7",
    "explanation": "Krishna describes someone who holds back on the outside while their mind stays fixed on what they want. He calls this false, because nothing has really changed. Restraint that starts in the mind is the real kind, and it leaves a person free to act.",
    "connections": {
-    "restless": "Holding back on the outside while your mind stays on what you want is exhausting. Krishna knows that struggle, and he says that it has to be settled further in.",
+    "restless": "Being torn like this is exhausting, even when no one else can see it. Krishna saw it clearly enough to name it.",
     "anger": "Someone can stay silent and still be replaying the argument inside. Krishna is speaking of that gap here, between what we hold back and what we hold on to."
-   }
+   },
+   "hidden": {}
   },
   "Offer your work in service of something larger than yourself.": {
    "verses": "3:8-9",
@@ -218,7 +229,8 @@
    "connections": {
     "tired": "Work can feel endless when it seems to be for nothing. Krishna says that what frees a person isn't less work, but knowing whom it is for.",
     "lost": "Krishna doesn't ask Arjuna to find a grand purpose here. He points to the duty that is already his, and says that whom it serves is what gives it meaning."
-   }
+   },
+   "hidden": {}
   },
   "Give back in return for all you receive.": {
    "verses": "3:10-13",
@@ -227,7 +239,8 @@
     "good": "Krishna describes everything we enjoy as something that was given. Feeling grateful is already the start of the circle in these verses.",
     "alone": "These verses describe a world in which everything is kept alive by something else. No one in it lives entirely apart, even when it feels that way.",
     "grief": "What a person gave you doesn't end with them. In the circle that Krishna describes, what was received goes on being passed along."
-   }
+   },
+   "hidden": {}
   },
   "Do what needs doing, without attachment.": {
    "verses": "3:19",
@@ -238,13 +251,15 @@
     "low": "Nothing in this verse depends on feeling inspired. Krishna speaks of doing what needs to be done, and says that this path leads all the way to the highest.",
     "grief": "Ordinary tasks don't stop when someone is grieving. Krishna treats those plain duties with respect here, as part of the path and not a distraction from it."
    },
+   "hidden": {},
    "also": {
     "18:9": {
      "explanation": "Near the end of the Gita, Krishna explains what it really means to let go. It doesn't mean giving up the work. It means doing it simply because it ought to be done, and giving up the attachment and the wish for a reward.",
      "connections": {
       "tired": "Doing something only because it needs doing can feel thankless. Krishna calls it the purest way to work.",
       "restless": "A mind that wants a reward for everything is never at rest. In this verse, the work itself is enough."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -254,7 +269,8 @@
    "connections": {
     "conflict": "In a hard moment with someone, words often don't get through. Krishna is talking about the other way people are reached here, which is by what they see us do.",
     "guilt": "Knowing that others were watching can make regret heavier. The same verse has another side: what they see you do next will reach them too."
-   }
+   },
+   "hidden": {}
   },
   "Guide others gently, meeting them where they are.": {
    "verses": "3:25-26",
@@ -262,7 +278,8 @@
    "connections": {
     "conflict": "It is frustrating when someone can't see what seems clear to you. Krishna speaks to the person who does see, and he asks them not to unsettle the one who doesn't.",
     "alone": "Understanding something that others around you don't can be lonely. The wise person in these verses stays among people anyway, and works beside them."
-   }
+   },
+   "hidden": {}
   },
   "Act without the pride of being the sole doer.": {
    "verses": "3:27-28",
@@ -273,13 +290,15 @@
     "good": "Many things came together to make something good happen. Seeing that, as Krishna does here, leaves room for gratitude next to pride.",
     "conflict": "In an argument, each person feels that they alone are acting and the other is to blame. Krishna describes forces that are moving both of them."
    },
+   "hidden": {},
    "also": {
     "5:7-9": {
      "explanation": "Krishna describes how a wise person experiences ordinary life. While seeing, hearing, eating, or walking, they think, \"I do nothing at all.\" The body and senses are doing their work, and the person doesn't turn it into a story about themselves.",
      "connections": {
       "worth": "The person in these verses goes through the day without judging themselves at every step. Seeing is only seeing, and walking is only walking.",
       "worry": "A worried mind makes a story out of everything. Krishna describes someone for whom breathing is only breathing, and nothing more has to be added."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -287,9 +306,10 @@
    "verses": "3:30",
    "explanation": "Krishna tells Arjuna to hand his actions over to him and to fight without hope, selfishness, or \"mental fever\". The fever is the worry about how things will turn out. The task in front of Arjuna stays the same, but he can meet it with a calm mind.",
    "connections": {
-    "worry": "Krishna has a name for the state you may be in. He calls it \"mental fever\", and he speaks of it as something that can pass while the work goes on.",
+    "worry": "Worry can feel like part of doing a thing well. Krishna treats it more like an illness, something that came over you and can leave again.",
     "tired": "Some of what wears a person out isn't the work but the anxiety around it. Krishna asks Arjuna to put down only the second one here."
-   }
+   },
+   "hidden": {}
   },
   "Follow your true nature, not the pull of your senses.": {
    "verses": "3:33-34",
@@ -297,16 +317,18 @@
    "connections": {
     "lost": "When you don't know which way to go, it can be hard to tell a real calling from a passing want. That is the difference Krishna is describing here.",
     "restless": "Krishna says that liking and disliking live in the senses, in everyone. A strong pull toward something isn't the same as who you are."
-   }
+   },
+   "hidden": {}
   },
   "Walk your own path, even if you do it imperfectly.": {
    "verses": "3:35",
    "explanation": "Arjuna is a warrior who has said that he would rather give it all up and live on charity. Krishna tells him that his own duty, done imperfectly, is better than someone else's done well. A path that belongs to someone else is never quite safe, however good it looks.",
    "connections": {
-    "lost": "Someone else's path can look clearer than your own. Krishna tells Arjuna that his own is still the better one for him, even when he walks it badly.",
+    "lost": "When you aren't sure of your way, other people can all seem sure of theirs. Doing it badly for now doesn't mean that you chose wrong.",
     "worth": "Next to someone who does things well, your own way can look poor. In this verse, that comparison doesn't count, because the other path was never yours.",
     "anger": "Envy looks at someone else's life and sees only how well it goes. Krishna says that their path, however good, wouldn't be the right one for you."
-   }
+   },
+   "hidden": {}
   },
   "Feeding a craving never satisfies it.": {
    "verses": "3:37-41",
@@ -314,14 +336,17 @@
    "connections": {
     "anger": "Krishna puts desire and anger side by side here, almost as one thing. Anger is often what a strong wish turns into when it is blocked.",
     "restless": "If you have given in to something and wanted more, you have seen what Krishna is describing. He says that this is how craving works, in everyone.",
-    "guilt": "Arjuna is asking why people do wrong when they don't want to. It is one of the most human questions in the Gita, and Krishna takes it seriously."
-   }
+    "guilt": "You may have asked yourself why you did it when you knew better. Arjuna asks the same thing here, and Krishna answers him without any blame."
+   },
+   "hidden": {}
   },
   "Let your deepest self steady your mind and senses.": {
    "verses": "3:42-43",
    "explanation": "Krishna has just named desire as the enemy, and now he says where the strength to face it comes from. He describes layers in a person: the senses, then the mind, then the understanding, and deepest of all the Self. Each layer can be steadied by the one beneath it.",
    "connections": {
-    "restless": "When a craving is strong, it can seem to be the strongest thing in you. Krishna says that it isn't, and that something deeper has always been there.",
+    "restless": "When a craving is strong, it can seem to be the strongest thing in you. Krishna says that it isn't, and that something deeper has always been there."
+   },
+   "hidden": {
     "worry": "Worry fills the mind, but Krishna says that the mind isn't the deepest part of a person. There is something beneath it that the worry doesn't reach."
    }
   },
@@ -329,17 +354,19 @@
    "verses": "4:10",
    "explanation": "Krishna says that many people have reached him by becoming free of attachment, fear, and anger. The three are connected. People fear losing what they are attached to, and they get angry when it is taken away.",
    "connections": {
-    "anger": "Krishna says that many people have become free of anger, and he names attachment and fear along with it. There is often one of those underneath.",
+    "anger": "Anger is often the loudest feeling, but not always the first one. Under it there may be something you love, or something you are afraid to lose.",
     "worry": "Krishna speaks of fear here as something that many people before you have felt and come through."
-   }
+   },
+   "hidden": {}
   },
   "Respect everyone, whatever path they walk.": {
    "verses": "4:11",
    "explanation": "Krishna says that however people come to him, he meets them there, because every path is his. If Krishna welcomes people on every path, there is little reason for us to look down on anyone's.",
    "connections": {
-    "conflict": "It is hard when someone you care about sees things very differently. Krishna says that he meets each person on the path they are on, and not only on one.",
-    "alone": "You may feel that your way of living or believing sets you apart. Krishna says here that he comes to people however they come to him."
-   }
+    "conflict": "It is hard when someone you care about sees things very differently. They can be on another path and still not be against you.",
+    "alone": "Living or believing differently from the people around you can be lonely. In this verse, no one has to become like everyone else in order to be met."
+   },
+   "hidden": {}
   },
   "Keep doing your work, as those before you did.": {
    "verses": "4:14-15",
@@ -347,16 +374,18 @@
    "connections": {
     "tired": "Krishna reminds Arjuna that many people have done this kind of work before him. There is some company in that, even when the work is heavy.",
     "lost": "Arjuna doesn't have to invent a way forward here. Krishna points to people who once stood where he is standing, and to what they did."
-   }
+   },
+   "hidden": {}
   },
   "Find stillness in the midst of action.": {
    "verses": "4:16-18",
    "explanation": "Krishna says that even the wise are confused about what action really is. A wise person can see inaction in action, which means that they can be busy on the outside and still within. Stillness, in this sense, doesn't depend on having nothing to do.",
    "connections": {
     "tired": "Rest can seem impossible when there is so much to do. The stillness that Krishna describes here is one that can exist inside a busy day.",
-    "restless": "Krishna describes a person who is moving on the outside and quiet within. He says that even the wise find this hard to understand.",
+    "restless": "It may seem that you can't be calm until everything is finished. This verse is good news for a busy life, because the calm doesn't have to wait.",
     "worry": "A worried mind can keep working even when the body is still. Krishna describes the reverse here: a body at work and a mind at rest."
-   }
+   },
+   "hidden": {}
   },
   "Know that choosing not to act is a choice too.": {
    "verses": "4:18",
@@ -364,7 +393,8 @@
    "connections": {
     "lost": "Waiting can feel like the safe choice when you aren't sure. This verse says that it is still a choice, which also means that you haven't lost your say.",
     "tired": "This verse finds action inside stillness. Seen that way, resting is also something that you do, and not only something you failed to do."
-   }
+   },
+   "hidden": {}
   },
   "Find contentment in your own life, free from comparison.": {
    "verses": "4:22",
@@ -374,7 +404,8 @@
     "worth": "You see your own life from the inside, and everyone else's from a distance. The person in this verse has stopped comparing the two.",
     "restless": "Wanting what others have can keep a person searching for a long time. Krishna describes someone who is content with what has already come to them.",
     "good": "This verse is about being glad for what is yours, without needing it to be more than someone else's."
-   }
+   },
+   "hidden": {}
   },
   "Let all your efforts ripen into understanding.": {
    "verses": "4:33",
@@ -382,14 +413,17 @@
    "connections": {
     "guilt": "Krishna says that all action ends in understanding. Even something you regret can lead there, and what you learn from it is worth something.",
     "anger": "It is bitter when an effort comes to nothing. Krishna says that something is still left from it, which is what you came to understand."
-   }
+   },
+   "hidden": {}
   },
   "Approach life with humility, ready to learn.": {
    "verses": "4:34",
    "explanation": "Krishna has just praised wisdom above every other offering, and here he says how to find it: go to those who have seen the truth, serve them, and ask. In his time, a student would bow down before a teacher. The bow stands for humility, which is what makes it possible to learn.",
    "connections": {
     "lost": "Krishna doesn't expect Arjuna to find the answers inside himself, alone. He says that there are people who have seen the truth and are willing to teach it.",
-    "worth": "Having to ask can feel like falling short. In this verse, it is what every wise person once did.",
+    "worth": "Having to ask can feel like falling short. In this verse, it is what every wise person once did."
+   },
+   "hidden": {
     "good": "A good time in life can make a person more open. Krishna describes that openness here, and says that it is how wisdom comes in."
    }
   },
@@ -397,9 +431,11 @@
    "verses": "4:35",
    "explanation": "Krishna is telling Arjuna what wisdom will do for him. He will no longer be confused in this way, because he will see all beings in himself, and in God. The people around him will stop looking so separate from him.",
    "connections": {
-    "alone": "Loneliness says that you are separate from everyone. Krishna says that this is a kind of confusion, and that a person can come to see it differently.",
     "anger": "Anger makes another person look like the opposite of you. Krishna describes a way of seeing in which they are not so far away.",
-    "conflict": "In a conflict, there seem to be two sides with nothing in common. Krishna tells Arjuna this while two armies are facing each other.",
+    "conflict": "In a conflict, there seem to be two sides with nothing in common. Krishna tells Arjuna this while two armies are facing each other."
+   },
+   "hidden": {
+    "alone": "Loneliness says that you are separate from everyone. Krishna says that this is a kind of confusion, and that a person can come to see it differently.",
     "grief": "Arjuna is afraid of being cut off from the people he loves. Krishna tells him that he will come to see them all in himself, and in God."
    }
   },
@@ -407,9 +443,10 @@
    "verses": "4:36-38",
    "explanation": "Arjuna is afraid of doing something unforgivable. Krishna tells him that even the worst wrongdoer can cross over it all on the raft of understanding. Wisdom, he says, burns away the past as a fire burns wood, and it comes to a person in time.",
    "connections": {
-    "guilt": "Krishna is speaking about the worst wrongdoer there could be. Even that person, he says, can cross over what they have done.",
+    "guilt": "Guilt can say that what you did is the one thing that can't be put right. Krishna starts with the worst case there is, so yours is already included.",
     "restless": "Going back to an old habit can make you feel that nothing will ever change. Krishna says that understanding comes \"in due time\", and he gives no deadline."
-   }
+   },
+   "hidden": {}
   },
   "Seek peace through wisdom, and wisdom through devotion and self-mastery.": {
    "verses": "4:39",
@@ -417,7 +454,8 @@
    "connections": {
     "lost": "When you are looking for an answer, it is hard not to have it yet. Krishna describes wisdom as something that comes at the end of a path, and not at the start.",
     "restless": "Krishna links peace to self-mastery here, and he puts faith and devotion beside it. Willpower isn't asked to do it alone."
-   }
+   },
+   "hidden": {}
   },
   "Clear your doubts with understanding, then rise and act.": {
    "verses": "4:40-42",
@@ -425,23 +463,26 @@
    "connections": {
     "lost": "Doubt can keep a person standing in one place for a long time. Krishna says that the doubt is in Arjuna's heart, and that he already holds the sword that cuts it.",
     "worth": "Self-doubt can sound like the truth about you. Krishna says here that doubt grows out of not seeing clearly."
-   }
+   },
+   "hidden": {}
   },
   "Let go inwardly, and keep doing your part in the world.": {
    "verses": "5:1-6",
    "explanation": "Arjuna is confused because Krishna has praised both giving up action and doing it. He asks which one is better. Krishna says that both lead to the same place, but that acting is the better way. What needs to be given up is hatred and craving, and that can happen in the middle of an ordinary life.",
    "connections": {
     "tired": "Arjuna has wondered whether peace means leaving everything behind. Krishna says that it doesn't, and that a person can let go of the burden and keep the life.",
-    "lost": "Arjuna sees two good paths and wants to be told which one is right. Krishna says that they lead to the same place.",
+    "lost": "Choosing between two good things can feel as if one wrong step will ruin it. Here, neither choice is a mistake.",
     "grief": "Letting go can sound like losing someone all over again. In these verses, what a person lets go of is hatred and craving, and never love."
    },
+   "hidden": {},
    "also": {
     "6:1-4": {
      "explanation": "In Arjuna's time, people who gave up worldly life also gave up its work and its rituals. Krishna says that this alone doesn't make someone holy. The one who has truly let go is the person who still does their duty but doesn't depend on what comes of it.",
      "connections": {
       "tired": "When everything is too much, walking away can look like the only way to rest. Krishna describes a rest that doesn't depend on leaving.",
       "worry": "The person in these verses still does everything that is expected of them. What they have given up is depending on how it turns out."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -451,15 +492,18 @@
    "connections": {
     "anger": "Anger at being overlooked is often about a reward that never came. The leaf in this verse stays in the water, but the water doesn't soak in.",
     "tired": "Working for a result can drain a person long before it arrives. Krishna says that the peace is in doing the work without that chase."
-   }
+   },
+   "hidden": {}
   },
   "See the same worth in every being.": {
    "verses": "5:18",
    "explanation": "In Arjuna's time, a learned priest had the highest standing, and an outcaste had the lowest. Krishna names both, along with a cow, an elephant, and a dog, and says that the wise see them all as equal. Rank belongs to the surface, and worth lies deeper.",
    "connections": {
-    "worth": "Krishna names those whom people of his time ranked highest and lowest, and says that a wise person sees no difference in their worth. That includes yours.",
+    "worth": "It is easy to feel that you rank below other people. In this verse there is no ranking, so there is no bottom of it for you to be at.",
     "alone": "Being treated as less than others is one of the loneliest feelings. Krishna says that those who see clearly don't see people that way.",
-    "conflict": "In an argument, it is easy to begin looking down on the other person. This verse is about seeing someone's worth, whoever they are.",
+    "conflict": "In an argument, it is easy to begin looking down on the other person. This verse is about seeing someone's worth, whoever they are."
+   },
+   "hidden": {
     "good": "When life feels good, it can be easier to look kindly on everyone. Krishna says that this way of seeing is the true one."
    }
   },
@@ -468,7 +512,9 @@
    "explanation": "Krishna is describing someone whose peace rests in something that doesn't change. Pleasant and unpleasant things still happen to them. They just aren't carried away by the one or knocked down by the other.",
    "connections": {
     "worry": "Worry waits for the next unpleasant thing. Krishna describes someone who has a place to stand when it comes.",
-    "good": "Enjoying something pleasant isn't the problem in this verse. The person here simply doesn't need it to last in order to be all right.",
+    "good": "Enjoying something pleasant isn't the problem in this verse. The person here simply doesn't need it to last in order to be all right."
+   },
+   "hidden": {
     "low": "A low mood can feel like the ground itself. Krishna speaks of something steadier beneath the ups and downs, and he says that a person can rest there.",
     "grief": "Nothing in this verse says that unpleasant things won't come. It says that there is something in a person that they can't take away."
    }
@@ -479,24 +525,28 @@
    "connections": {
     "restless": "The next pleasure often promises more than it gives. Krishna says why: whatever has a beginning also has an end, and then the wanting returns.",
     "good": "Some happiness depends on what is happening around you, and some doesn't. Krishna is pointing to the second kind here."
-   }
+   },
+   "hidden": {}
   },
   "Hold steady when desire or anger rises.": {
    "verses": "5:23",
    "explanation": "Krishna doesn't say that a wise person never feels desire or anger. He says that the impulse comes, and that they can withstand it. He calls such a person happy, because the feeling passes through without taking over.",
    "connections": {
-    "anger": "Krishna speaks here of the impulse that anger brings. He doesn't say that a good person never feels it, and he calls the one who can stay steady through it happy.",
+    "anger": "Feeling angry can make you think that you have already failed. By this verse you haven't, because feeling it and acting on it are two different things.",
     "restless": "This verse is about the moment when an urge is strong and hasn't yet been acted on. Krishna sees real strength in that moment.",
     "conflict": "In a conflict, there is often one moment when things could go either way. This verse is about being able to stay steady in it."
-   }
+   },
+   "hidden": {}
   },
   "Keep the welfare of all beings at heart.": {
    "verses": "5:25",
    "explanation": "Krishna is describing people who have found complete freedom. They have mastered themselves, and they care about the good of all beings. He puts the two together: inner freedom shows up as care for others.",
    "connections": {
-    "alone": "Krishna says that the freest people are the ones who care about everyone. In this verse, freedom doesn't lead away from others.",
+    "alone": "Being alone can make it seem that no one is thinking of you. The people in this verse wish everyone well, and that includes people they have never met.",
+    "tired": "Caring for others can wear a person out. In this verse, the care comes from people who are at peace within, and not from people who are running on empty."
+   },
+   "hidden": {
     "good": "Happiness can make a person want good things for other people too. Krishna describes the wise in just that way.",
-    "tired": "Caring for others can wear a person out. In this verse, the care comes from people who are at peace within, and not from people who are running on empty.",
     "low": "Feeling low can shrink the world down to yourself. Krishna describes people whose hearts have room for everyone, and he says that this is part of their freedom."
    }
   },
@@ -507,17 +557,21 @@
     "worth": "The harshest voice you hear may be your own. Krishna says that this same self can also be a friend.",
     "tired": "When you are worn out, it is easy to push yourself like an enemy would. This verse says that you can also be on your own side.",
     "restless": "A habit can make it feel as if you are fighting yourself. Krishna describes that fight here, and he says that the two sides can become friends.",
-    "alone": "There is one person who is with you all the time. This verse is about whether that company is friendly.",
     "low": "Feeling low can turn a person against themselves. Krishna says that the self can lift a person up as well as pull them down.",
     "guilt": "Regret can make you your own enemy. Krishna doesn't say that a person deserves that. He says that they are also the one who can lift themselves up.",
     "grief": "In grief, no one else can carry all of it for you. This verse says that you can be a friend to yourself inside it."
+   },
+   "hidden": {
+    "alone": "There is one person who is with you all the time. This verse is about whether that company is friendly."
    }
   },
   "Stay grounded, no matter what life throws at you.": {
    "verses": "6:7-8",
    "explanation": "Krishna describes someone who stays balanced through heat and cold, pleasure and pain, honor and dishonor. Even gold and a lump of earth look the same to them. They are steady because what satisfies them is within, where these changes don't reach.",
    "connections": {
-    "worry": "Worry is often about losing something: comfort, respect, or money. Krishna names all of these, and describes a person who is steady with them or without them.",
+    "worry": "Worry is often about losing something: comfort, respect, or money. Krishna names all of these, and describes a person who is steady with them or without them."
+   },
+   "hidden": {
     "grief": "Krishna names pain here right alongside pleasure. Being grounded doesn't mean that pain never comes, only that there is something under it."
    }
   },
@@ -528,7 +582,8 @@
     "anger": "Krishna puts \"enemies\" and \"the hateful\" on this list on purpose. He knows how hard it is to keep an even heart toward them, which is why he praises it.",
     "alone": "This list has a place for everyone: friends, strangers, and people who don't fit anywhere. No one is left out of the way the wise see people.",
     "conflict": "The person who is on your mind is somewhere on this list. Krishna doesn't ask that you agree with them, only that they not be met with hatred."
-   }
+   },
+   "hidden": {}
   },
   "Make quiet time to gather and steady the mind.": {
    "verses": "6:10-15",
@@ -538,7 +593,8 @@
     "worry": "A worried mind is almost never in the place where the body is. Everything Krishna describes here is a way of bringing the two together.",
     "tired": "Krishna gives quiet time its own place, its own seat, and its own purpose. In these verses, stopping is something worth making room for.",
     "grief": "Grief can leave very little quiet, even when everything around you is silent. Krishna describes making a place where the mind can slowly settle."
-   }
+   },
+   "hidden": {}
   },
   "Practice moderation in all things.": {
    "verses": "6:16-17",
@@ -548,14 +604,17 @@
     "restless": "Swinging from too much to too little is an old pattern, and Krishna names both sides of it. What he praises is the middle.",
     "worth": "Feeling not good enough can push a person to extremes. Krishna says that going to extremes doesn't bring anyone closer.",
     "low": "Sleep, food, and movement can all slip when you feel low. Krishna speaks of these plain things here, and says that balance in them eases pain."
-   }
+   },
+   "hidden": {}
   },
   "Find the quiet in you that the world can't shake.": {
    "verses": "6:18-22",
    "explanation": "Krishna compares a settled mind to a lamp in a place with no wind, where the flame doesn't flicker. He is describing what meditation leads to: a quiet joy that a person finds within. Once they have found it, he says, even heavy sorrow doesn't shake them.",
    "connections": {
+    "good": "The joy that Krishna describes here doesn't depend on anything going right. You may be feeling a little of it now."
+   },
+   "hidden": {
     "grief": "Krishna doesn't say that a person who finds this quiet will have no sorrow. He speaks of \"heavy sorrow\", and of something in them that it can't move.",
-    "good": "The joy that Krishna describes here doesn't depend on anything going right. You may be feeling a little of it now.",
     "alone": "This is a verse about someone sitting alone, and Krishna describes it as joy. The quiet in it is full, not empty.",
     "low": "This quiet may feel far away right now. Krishna says that it is already in a person, like a flame that the wind has kept from standing still."
    }
@@ -566,7 +625,9 @@
    "connections": {
     "restless": "If your mind keeps running off, it is doing what Krishna says that minds do. He plans for it here, and he isn't disappointed by it.",
     "worry": "Worry pulls the mind back to the same place over and over. Krishna's answer is just as patient: each time it wanders, it can be brought back.",
-    "grief": "Krishna says to practice \"with an undespairing mind\", and he says \"little by little\". He knows that steadiness doesn't return all at once.",
+    "grief": "Krishna says to practice \"with an undespairing mind\", and he says \"little by little\". He knows that steadiness doesn't return all at once."
+   },
+   "hidden": {
     "good": "A quiet mind is easier to notice when things are well. The practice in these verses is a way of knowing the road back to it."
    }
   },
@@ -574,16 +635,20 @@
    "verses": "6:29-32",
    "explanation": "This is what Krishna says a person sees when their mind has become still. They see the same Self in everyone, so other people's joy and pain feel like their own. He calls this the highest kind of yogi.",
    "connections": {
-    "alone": "Krishna says that the same Self is in you and in everyone else. In that way of seeing, no one is really a stranger.",
-    "conflict": "These verses speak of feeling another person's pain and joy as if they were your own. That includes the person on the other side of an argument.",
+    "conflict": "In an argument, it is hard to believe that the other person is hurting too. They may be, and in much the same way that you are.",
     "good": "Joy can make other people feel closer. Krishna says that this closeness is real, and that it is what a clear mind sees."
+   },
+   "hidden": {
+    "alone": "Krishna says that the same Self is in you and in everyone else. In that way of seeing, no one is really a stranger."
    }
   },
   "See the divine in everything, and you are never far from it.": {
    "verses": "6:30",
    "explanation": "Krishna is God speaking in human form, and \"Me\" in this verse means God. He says that a person who sees him everywhere, and sees everything in him, is never separated from him. The divine isn't somewhere else in this verse. It is already here, in whatever a person is looking at.",
    "connections": {
-    "alone": "Loneliness can feel like being cut off from everything. Krishna says that someone who sees him everywhere is never apart from him.",
+    "alone": "Some loneliness stays even when people are around. This verse speaks to that kind, and it says that there is no place where you are truly by yourself."
+   },
+   "hidden": {
     "grief": "In grief, the world can seem emptied out. This verse says that what is divine hasn't left it, and hasn't left you.",
     "low": "When you feel low, everything can look flat. Krishna says that there is something divine in all of it, even when it can't be felt.",
     "good": "Some moments make the world feel full. Krishna says that what you glimpse in them is there all the time."
@@ -593,25 +658,29 @@
    "verses": "6:35-36",
    "explanation": "Arjuna has just complained that the mind is as hard to control as the wind. Krishna agrees with him. But he says that it can be done with two things together: steady practice, and letting go of what pulls the mind away.",
    "connections": {
-    "restless": "Arjuna has the same complaint about his own mind. Krishna agrees that it is hard, and he doesn't blame him for it.",
+    "restless": "If you have tried to quiet your mind and couldn't, you may think that you are bad at it. One of the greatest warriors alive said the same about his.",
     "worry": "You can't make a worried mind stop just by telling it to, and Krishna doesn't pretend otherwise. He says that it learns slowly, with practice."
-   }
+   },
+   "hidden": {}
   },
   "Pick up where you left off; what you've done still counts.": {
    "verses": "6:40-45",
    "explanation": "Arjuna asks what happens to someone who tries sincerely and then falls away. He is afraid that they lose everything. Krishna says that no one who does good comes to a bad end. Even in another life, he says, they begin with what they had already learned.",
    "connections": {
-    "restless": "Arjuna asks about someone who tries and then slips. Krishna doesn't call that person a failure. He says that they pick up where they stopped.",
+    "restless": "Slipping can make it seem as if you are back at the very beginning. You aren't. You know things now that you didn't know the first time.",
     "worth": "Stopping can feel like proof that you were never good enough. Krishna sees it another way here: what a person built is still theirs.",
     "tired": "Perhaps you had to put something down because you had nothing left. Krishna says that the good in it hasn't gone anywhere.",
-    "guilt": "Arjuna is afraid that falling away ruins everything. Krishna's answer is gentle, and he calls him \"my son\" as he gives it."
-   }
+    "guilt": "When you have let something go, it is easy to think that you have ruined it. Krishna calls Arjuna \"my son\" as he answers that fear, the way someone speaks when they aren't angry at all."
+   },
+   "hidden": {}
   },
   "Let your strength be free of craving and attachment.": {
    "verses": "7:11",
    "explanation": "Krishna is telling Arjuna where he can be found in the world. In strong people, he says, he is their strength when it is free of craving and attachment. The same strength can grasp for things or be free of that, and Krishna is found in the second kind.",
    "connections": {
-    "conflict": "It is possible to be strong with someone without wanting to win. Krishna says that he is found in that kind of strength.",
+    "conflict": "It is possible to be strong with someone without wanting to win. Krishna says that he is found in that kind of strength."
+   },
+   "hidden": {
     "good": "Feeling strong is a good thing in this verse. Krishna calls strength his own when it isn't used to grasp for more."
    }
   },
@@ -621,27 +690,31 @@
    "connections": {
     "lost": "It is hard to see a choice clearly when part of you wants one answer and fears the other. Krishna says that everyone is born into that confusion.",
     "conflict": "Liking and disliking change what we see in people. Krishna says that this happens to everyone, which means that it is happening on both sides."
-   }
+   },
+   "hidden": {}
   },
   "You become what you set your mind on, so set it on what you want to be.": {
    "verses": "8:6-8",
    "explanation": "Krishna is talking about the moment of death. He says that a person goes toward whatever is in their mind at the end, and that this will be whatever they thought about most in life. So he asks Arjuna to keep his mind on him at all times, even in battle.",
    "connections": {
     "restless": "Whatever pulls at your mind is also shaping it, a little at a time. Krishna says that this works in the other direction too.",
-    "lost": "Krishna doesn't give Arjuna a map here. He gives him something to keep his mind on, and says that he will move toward it.",
-    "grief": "These verses speak about the end of a life, and Krishna speaks of it without fear. He says that a person goes toward what they held closest.",
     "worth": "The things you tell yourself about who you are have weight. Krishna says that a person grows toward whatever they keep in mind."
+   },
+   "hidden": {
+    "lost": "Krishna doesn't give Arjuna a map here. He gives him something to keep his mind on, and says that he will move toward it.",
+    "grief": "These verses speak about the end of a life, and Krishna speaks of it without fear. He says that a person goes toward what they held closest."
    }
   },
   "Offer the world what you have with love, however small it seems.": {
    "verses": "9:26",
    "explanation": "In Arjuna's time, worship could mean large and costly rituals. Krishna says that he accepts a leaf, a flower, a fruit, or a little water when it is offered with love. What matters is the love behind the gift, not its size.",
    "connections": {
-    "worth": "What you have to give may seem too small to matter. Krishna names a leaf and a little water, and says that he accepts them.",
+    "worth": "You may feel that what you have isn't good enough to give. Anyone can find a leaf. It was chosen as an example so that no one would be left out.",
     "tired": "Some days there isn't much left to give. This verse is about gifts of exactly that size.",
     "alone": "Loneliness can make it seem as if nothing you offer would be wanted. Krishna says that anything given with love is received.",
     "grief": "Small acts of love can seem like nothing next to a loss. In this verse, a single flower is enough."
-   }
+   },
+   "hidden": {}
   },
   "Do everything as an offering to something greater.": {
    "verses": "9:27-28",
@@ -651,13 +724,15 @@
     "lost": "A sense of purpose doesn't have to come from finding the one right thing. Krishna finds it in whatever a person is already doing.",
     "good": "Gladness often wants somewhere to go. Krishna describes a life in which everything, the good parts too, can be given as thanks."
    },
+   "hidden": {},
    "also": {
     "4:23-24": {
      "explanation": "Krishna is describing a fire ritual, in which butter is poured into the flames as an offering. To a wise person, he says, the butter, the fire, and the one offering it are all God. Work done in this spirit becomes an offering too.",
      "connections": {
       "tired": "When work is only a list of tasks, it wears a person down. Krishna describes someone who sees something sacred in every part of it.",
       "good": "In this verse, the gift, the giver, and the fire are all one. Moments of real joy can feel a little like that."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -665,32 +740,38 @@
    "verses": "9:30-31",
    "explanation": "Krishna says that even someone who has done terrible things should be counted as good once they have truly turned toward him. He gives the reason: they have made the right resolve. The change begins with the decision, and the rest follows soon after.",
    "connections": {
-    "guilt": "Krishna is talking about someone who has done terrible things, and he calls them righteous. What changed is the direction they decided to face.",
-    "restless": "You may have made this promise to yourself before. Krishna puts the weight on the resolve itself, and says that the change comes soon after."
-   }
+    "guilt": "After you have done something wrong, it can feel like the only true thing about you. In this verse, what you decide next is just as true.",
+    "restless": "You may have made this promise to yourself before, and broken it. Nothing here says that it only counts the first time.",
+    "worth": "Shame can make something you did feel like who you are. Krishna is speaking of people who have done terrible things, and he still calls them good."
+   },
+   "hidden": {}
   },
   "Keep company with those who help you grow.": {
    "verses": "10:8-9",
    "explanation": "Krishna is describing the people who love him. They talk about him together and teach one another, and this makes them happy. Their growth happens in each other's company.",
    "connections": {
-    "alone": "The people in these verses find their joy in each other's company. Wanting that isn't a weakness here. It is part of the path.",
+    "alone": "Loneliness can make wanting other people feel like a weakness. Even the wisest people in this verse want company, and it makes them happy.",
     "lost": "The people Krishna describes don't work everything out alone. They help one another understand.",
     "good": "Good things grow when they are shared. The people in these verses are happy partly because they have someone to talk with about what they love."
-   }
+   },
+   "hidden": {}
   },
   "Keep loving steadily, and you will come to see clearly.": {
    "verses": "10:10-11",
    "explanation": "Krishna is speaking of people who worship him steadily and with love. He says that he lights a lamp of understanding inside them, and the darkness goes. The love comes first here, and the clarity comes after it.",
    "connections": {
     "lost": "Krishna doesn't ask people to see clearly before they love. He says that the light comes to them along the way.",
-    "grief": "Grief is love that has lost its place to go. Krishna says that love like this is met with compassion, and with a light in the dark.",
-    "low": "Krishna speaks here of a darkness inside a person, and of a lamp being lit in it. He says that he does this out of compassion."
+    "low": "When you feel low, being told to cheer up can feel like one more thing you can't do. Nobody is asked to do that here. Krishna brings the light himself, because he cares."
+   },
+   "hidden": {
+    "grief": "Grief is love that has lost its place to go. Krishna says that love like this is met with compassion, and with a light in the dark."
    }
   },
   "Recognize the sacred in everything great.": {
    "verses": "10:41",
    "explanation": "Arjuna has asked how he can recognize Krishna in the world. Krishna gives him a long list of examples, such as the sun among lights and the ocean among waters, and then sums it up. Anything glorious or powerful shows a small part of his splendor.",
-   "connections": {
+   "connections": {},
+   "hidden": {
     "anger": "Envy sees that someone else has something wonderful. This verse sees it too, and says that it belongs to something larger than either of you.",
     "good": "Krishna says that anything glorious holds a small part of his splendor. What you are glad about can be part of that too."
    }
@@ -703,6 +784,7 @@
     "tired": "Carrying the whole outcome is more than one person can do. Krishna takes that part away from Arjuna and leaves him only his own part.",
     "guilt": "It is possible to take on more blame than belongs to you. Krishna tells Arjuna that he is only one part of what is happening."
    },
+   "hidden": {},
    "also": {
     "18:13-15": {
      "explanation": "Krishna is explaining that no action has only one cause. He names five: the body, the person acting, the senses, the many forces at work in them, and the divine. A person's own effort is one part of what happens, and never all of it.",
@@ -710,7 +792,8 @@
       "worry": "You can prepare for something and still not control it. Krishna explains why here: your effort is one cause out of five.",
       "guilt": "Krishna doesn't take responsibility away in these verses, because the person acting is on his list. But they are only one item on it.",
       "good": "Something good rarely has only one cause. Krishna's list is also a list of what there is to be thankful for."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -718,17 +801,20 @@
    "verses": "11:41-44",
    "explanation": "Krishna has just shown Arjuna his divine form, and Arjuna realizes who his friend has been all along. He remembers joking with him and speaking carelessly, and he asks for forgiveness, as a friend would ask a friend. He says what he did, and he asks.",
    "connections": {
-    "guilt": "Arjuna feels what you may be feeling: he looks back at things he said and wishes that he had been more careful. He says so out loud.",
+    "guilt": "It can be hard to look back at something careless you said to someone you love. Arjuna had done it too, and his friend was still his friend afterward.",
     "conflict": "Even between close friends, careless words build up. Arjuna doesn't explain them away here. He asks to be forgiven as a friend."
-   }
+   },
+   "hidden": {}
   },
   "Hold no ill will toward any living being.": {
    "verses": "11:55",
    "explanation": "Arjuna has just seen Krishna's divine form and been overwhelmed by it. Krishna ends by saying who can reach him: someone who acts for him, lets go of attachment, and has no hatred for any creature. He makes no exceptions, even though they are speaking on a battlefield.",
    "connections": {
     "anger": "Krishna says this to a warrior who is about to face people who have wronged him. Even there, he speaks of having no hatred.",
-    "alone": "Loneliness can harden into resentment over time. Krishna says that the person who comes to him is the one whose heart has stayed open.",
     "conflict": "Having no hatred isn't the same as giving in. Arjuna still has to stand against people here, and Krishna asks him to do it without ill will."
+   },
+   "hidden": {
+    "alone": "Loneliness can harden into resentment over time. Krishna says that the person who comes to him is the one whose heart has stayed open."
    }
   },
   "Keep your mind set on what truly matters.": {
@@ -736,7 +822,9 @@
    "explanation": "Arjuna has asked which kind of worship is best. Krishna answers that he quickly lifts up those who keep their minds set on him. For him, the matter is simple: wherever the mind rests, that is where the person lives.",
    "connections": {
     "worry": "A mind has to rest somewhere, and worry offers it one place. Krishna offers Arjuna another.",
-    "lost": "When there are too many questions, Krishna makes it simple. He asks only what the mind is set on.",
+    "lost": "When there are too many questions, Krishna makes it simple. He asks only what the mind is set on."
+   },
+   "hidden": {
     "grief": "Krishna speaks here of lifting people out of an ocean. Grief can feel like that much water, and he says that he comes soon."
    }
   },
@@ -748,16 +836,18 @@
     "worth": "Falling short of an ideal can feel like being shut out. Krishna answers it here by opening another door, and then another.",
     "restless": "It is discouraging when a practice won't stick. Krishna expects that to happen, and he has already thought of what comes next.",
     "low": "When you feel low, even good advice can ask too much. In these verses, Krishna keeps lowering the step until it can be reached."
-   }
+   },
+   "hidden": {}
   },
   "To find peace, do your duty without the burden of needing its reward.": {
    "verses": "12:11-12",
    "explanation": "Krishna has been offering Arjuna one easier step after another. The last one is to keep working, but to give up the need for a reward. He says that peace follows this immediately, because the needing is what disturbs it.",
    "connections": {
-    "anger": "Doing your part and getting nothing back can leave a person bitter. Krishna says that peace comes when the need for the reward is put down.",
+    "anger": "It is bitter to do your part and get nothing back. Waiting for what you are owed can hurt for longer than the unfairness itself did.",
     "worry": "Krishna says that peace follows \"immediately\" when a person stops depending on the result. He is describing how much of worry lives there.",
     "tired": "This verse doesn't ask anyone to do more. The only thing Krishna asks a person to give up is a weight."
-   }
+   },
+   "hidden": {}
   },
   "Meet every being with kindness.": {
    "verses": "12:13",
@@ -765,8 +855,10 @@
    "connections": {
     "anger": "Krishna includes forgiveness here, which means that he knows there will be something to forgive. Kindness in this verse isn't for people who have never been hurt.",
     "worth": "Krishna says \"compassionate to all\", and you are part of that all. The kindness in this verse has room for you as well.",
+    "guilt": "The person in this verse is forgiving. That can be a hard thing to receive as well as to give, and most of all from yourself."
+   },
+   "hidden": {
     "alone": "The person Krishna loves in this verse is friendly to everyone. Someone like that may be nearer than it seems, and may be you.",
-    "guilt": "The person in this verse is forgiving. That can be a hard thing to receive as well as to give, and most of all from yourself.",
     "good": "Gladness makes kindness come more easily. Krishna says that a person who lives that way is dear to him."
    }
   },
@@ -774,9 +866,10 @@
    "verses": "12:14",
    "explanation": "Krishna is describing the people who are dear to him, and here he calls them \"ever content\". The word \"ever\" matters. Their contentment doesn't wait for things to go well, because it comes from devotion and a settled mind.",
    "connections": {
-    "good": "Krishna calls this person \"ever content\", and he says that they are dear to him. Contentment like yours is something that he loves to see.",
+    "good": "It is easy to spend a good moment wondering when it will end. The happiness described here isn't watching the clock.",
     "restless": "The search for something better can go on without end. Krishna describes someone who is content first, whatever comes after."
-   }
+   },
+   "hidden": {}
   },
   "Be at peace with the world, and let the world not disturb your peace.": {
    "verses": "12:15",
@@ -786,7 +879,8 @@
     "worry": "Krishna names fear and anxiety in this verse, and he says that a person can be free of them. He doesn't say that the world has to become calm first.",
     "tired": "Other people's moods and demands can take a lot out of a person. Krishna speaks here of a peace that they can't use up.",
     "conflict": "This verse looks at both sides of a conflict: not being shaken by others, and not shaking them. Krishna loves the person who can do both."
-   }
+   },
+   "hidden": {}
   },
   "Let your peace not depend on where you are or what you have.": {
    "verses": "12:18-19",
@@ -794,7 +888,8 @@
    "connections": {
     "alone": "Krishna speaks of someone with no home, and he says that they are dear to him. Belonging, in this verse, doesn't depend on having a place.",
     "worth": "The person in these verses hears praise and blame, and neither one tells them who they are. Krishna loves them without either."
-   }
+   },
+   "hidden": {}
   },
   "Let your wisdom show in how you live, not just what you know.": {
    "verses": "13:8-12",
@@ -804,15 +899,18 @@
     "anger": "Krishna puts forgiveness and not causing harm on his list of what it means to be wise. He doesn't say that they come easily.",
     "guilt": "There is often a gap between what we know and how we act. Krishna is speaking about closing that gap here, and he describes it as a whole way of living.",
     "conflict": "Being right is one kind of knowing. Krishna's list has a different kind on it: humility, patience, and honesty."
-   }
+   },
+   "hidden": {}
   },
   "Recognize the same light in every living being.": {
    "verses": "13:28-29",
    "explanation": "Krishna says that the same God lives in every being, and that seeing this is what it means to see truly. A person who sees it doesn't harm others, because they recognize the same presence in others and in themselves.",
    "connections": {
-    "alone": "Krishna says that the same presence is in you and in every person you pass. In that sense, you are never among strangers.",
-    "worth": "Seeing the divine in others can be easier than seeing it in yourself. Krishna says that it is the same in both.",
     "anger": "It is hard to see anything good in someone who has hurt you. Krishna isn't excusing them here. He is saying that there is more in them than what they did."
+   },
+   "hidden": {
+    "alone": "Krishna says that the same presence is in you and in every person you pass. In that sense, you are never among strangers.",
+    "worth": "Seeing the divine in others can be easier than seeing it in yourself. Krishna says that it is the same in both."
    },
    "also": {
     "18:20-22": {
@@ -820,7 +918,8 @@
      "connections": {
       "conflict": "In a conflict, the differences are all that anyone can see. Krishna calls that a partial way of seeing, and he says that something is shared underneath.",
       "alone": "Loneliness sees only what separates people. Krishna says that the clearest sight sees what they have in common."
-     }
+     },
+     "hidden": {}
     }
    }
   },
@@ -829,7 +928,9 @@
    "explanation": "Krishna says that three forces run through every person: dullness, restlessness, and clarity. Dullness holds people through laziness, and restlessness through constant activity. The surprise is the third. Even clarity can hold a person, when they become attached to feeling happy.",
    "connections": {
     "low": "Krishna describes heaviness as something that takes hold of a person. He doesn't call it who they are.",
-    "restless": "Krishna says that restlessness is a force of nature, and that it holds a person through constant doing. It isn't a fault that only you have.",
+    "restless": "Krishna says that restlessness is a force of nature, and that it holds a person through constant doing. It isn't a fault that only you have."
+   },
+   "hidden": {
     "good": "Krishna gives a gentle warning here, even about happiness. It is good, and a person can still become afraid of losing it."
    }
   },
@@ -837,11 +938,12 @@
    "verses": "14:10-13",
    "explanation": "Krishna has just named three forces that run through every person: clarity, restlessness, and dullness. Here he says that they take turns, and he describes the signs of each. No state is permanent, and each one can be recognized when it comes.",
    "connections": {
-    "low": "Krishna describes a heavy, dark state here, and he describes it as one of three that take turns. It has come, and it isn't the only one there is.",
+    "low": "When you feel low, it can be hard to remember ever feeling another way. That is part of what this state does, and it is not a sign that it will stay.",
     "worry": "Restlessness and longing are on Krishna's list too. He speaks of them the way someone might speak of wind, as something that rises and then falls.",
     "lost": "When you can't think clearly, it can seem as if the clarity is gone for good. Krishna says that these states change places, in everyone.",
     "grief": "Grief can change from one hour to the next. Krishna says that this shifting is how a person's inner life works, and not a sign that something is wrong."
-   }
+   },
+   "hidden": {}
   },
   "Stay above the moods that move you.": {
    "verses": "14:19-20",
@@ -849,17 +951,19 @@
    "connections": {
     "anger": "A strong mood can feel like you. Krishna says that there is something in a person that sees the mood, and that isn't the mood itself.",
     "low": "Feeling low can seem like a fact about who you are. In these verses it is a force passing through, and you are the one who notices it."
-   }
+   },
+   "hidden": {}
   },
   "Meet what comes without resisting, and what goes without longing.": {
    "verses": "14:22-25",
    "explanation": "Arjuna has asked how to recognize someone who has gone beyond their moods. Krishna says that such a person doesn't hate a state of mind when it comes, or long for it when it goes. They watch it as if they were sitting to one side.",
    "connections": {
-    "grief": "Krishna doesn't say that a wise person feels nothing. He says that when something comes, they don't hate it, and that includes sorrow.",
+    "grief": "Grief can come back without any warning, even on a good day. In this verse, that isn't a step backward. It is a feeling that came, and it will also go.",
     "good": "This verse speaks of not longing for things once they are gone. A good time can be loved fully and still be allowed to change.",
     "worry": "Fighting an anxious state can make it stronger. Krishna describes someone who lets it be there without hating it.",
     "low": "Being low is hard, and being upset with yourself for it makes it harder. Krishna describes a person who doesn't add that second part."
-   }
+   },
+   "hidden": {}
   },
   "Live free of pride and attachment.": {
    "verses": "15:3-5",
@@ -867,8 +971,10 @@
    "connections": {
     "anger": "Hurt pride can hold on for a long time. Krishna compares that kind of hold to roots, and he says that it can be cut.",
     "restless": "Some habits feel as if they have roots. Krishna uses the same picture here, and he says that even deep ones can be cut through.",
-    "guilt": "It can be hard to see where something you regret even began. Krishna says that these roots have no beginning anyone can find, and that a person can still get free of them.",
     "conflict": "Pride can keep an argument alive long after its cause is forgotten. Krishna puts pride first when he describes what free people have left behind."
+   },
+   "hidden": {
+    "guilt": "It can be hard to see where something you regret even began. Krishna says that these roots have no beginning anyone can find, and that a person can still get free of them."
    }
   },
   "Meet life with a fearless and honest heart.": {
@@ -876,7 +982,9 @@
    "explanation": "Krishna is listing the qualities of a person who is growing toward the divine. The list is long, and it opens with fearlessness and a pure heart. Honesty is on it too. These belong together, since someone with nothing to hide has less to fear.",
    "connections": {
     "worry": "Krishna begins this whole list with fearlessness. He is speaking to Arjuna, who was shaking with fear not long before.",
-    "worth": "Being honest about yourself can feel like showing everything that is wrong. Krishna counts that honesty as one of the highest qualities there is.",
+    "worth": "Being honest about yourself can feel like showing everything that is wrong. Krishna counts that honesty as one of the highest qualities there is."
+   },
+   "hidden": {
     "good": "Some days it is easier to be open and unafraid. Krishna says that these qualities show what a person is growing into."
    }
   },
@@ -885,7 +993,9 @@
    "explanation": "Krishna is listing the qualities of a person who is growing toward the divine. Many of them are about how that person treats others: they do no harm, they are honest, and they are gentle and compassionate toward all beings.",
    "connections": {
     "conflict": "Krishna lists truth and gentleness together. In a hard conversation, those two can seem like opposites, and he sees no conflict between them.",
-    "anger": "\"Absence of anger\" is on this list, next to compassion and gentleness. Krishna isn't describing someone who has never been given a reason.",
+    "anger": "\"Absence of anger\" is on this list, next to compassion and gentleness. Krishna isn't describing someone who has never been given a reason."
+   },
+   "hidden": {
     "good": "Feeling good can make a person softer with others. Krishna counts that gentleness among the best things in them."
    }
   },
@@ -893,19 +1003,21 @@
    "verses": "16:3",
    "explanation": "Krishna is finishing his list of the qualities of a person who is growing toward the divine. Forgiveness is there next to energy, courage, and freedom from hatred. In this company, it reads as a strength.",
    "connections": {
-    "anger": "Krishna names forgiveness next to strength and courage. In this verse, it isn't something that weak people do.",
+    "anger": "Forgiving someone can feel like letting them win. Krishna counts it among the things that take courage, so it isn't the same as giving in.",
     "guilt": "Forgiveness is on Krishna's list of divine qualities. It is as real when it is given to you as it is when you give it.",
     "conflict": "Krishna puts forgiveness beside courage here. It can take courage to be the one who stops keeping score."
-   }
+   },
+   "hidden": {}
   },
   "Trust the good that is already in you.": {
    "verses": "16:5",
    "explanation": "Krishna has just compared divine qualities with cruel and arrogant ones. Then he stops to reassure Arjuna, telling him not to grieve, because he was born with the divine ones. The goodness was already there, before Arjuna had done anything to prove it.",
    "connections": {
-    "worth": "Arjuna must have wondered which kind of person he was, because Krishna answers before he can ask. He tells him that the good was in him from birth.",
+    "worth": "You may feel that you have to earn the right to think well of yourself. Arjuna is told that he is good on a day when he has done nothing but doubt.",
     "guilt": "Someone without goodness in them wouldn't be troubled by what they had done. Krishna says \"grieve not\" to a person who is worried about exactly that.",
     "low": "Feeling low can make the good in you hard to see. Arjuna was in despair too, and Krishna told him that he was born with it."
-   }
+   },
+   "hidden": {}
   },
   "Find contentment in what you already have.": {
    "verses": "16:11-13",
@@ -914,7 +1026,8 @@
     "restless": "The voice in this verse is always on the next thing. Krishna lets us hear it so that we can recognize it when it speaks in us.",
     "worry": "Krishna says that these people have cares that end only with death. Always needing more is one of the ways that worry keeps itself going.",
     "good": "The person in this verse has a great deal and enjoys none of it. Being glad of what is here is something that they never find."
-   }
+   },
+   "hidden": {}
   },
   "Stay humble, even when you succeed.": {
    "verses": "16:14-15",
@@ -922,14 +1035,17 @@
    "connections": {
     "good": "Success feels good, and it should. Krishna is showing what can happen when it turns into a story about being better than everyone else.",
     "conflict": "\"Who is my equal?\" is a lonely question. Krishna shows how that way of thinking leaves no room for anyone else."
-   }
+   },
+   "hidden": {}
   },
   "Give from the heart, not for show.": {
    "verses": "16:17",
    "explanation": "Krishna is describing people full of pride in their wealth. They make offerings, but only so that others will see them do it. He says that these are offerings in name only, because the heart isn't in them.",
    "connections": {
-    "alone": "Doing things to be noticed can leave a person feeling even less seen. Krishna is speaking of giving that doesn't need anyone to watch.",
     "good": "When you are happy, giving comes more easily, and it doesn't need an audience. That is the kind of giving that is missing in this verse."
+   },
+   "hidden": {
+    "alone": "Doing things to be noticed can leave a person feeling even less seen. Krishna is speaking of giving that doesn't need anyone to watch."
    }
   },
   "Let go of lust, anger, and greed.": {
@@ -938,7 +1054,8 @@
    "connections": {
     "restless": "Krishna calls craving a gate, and that means that it is a place a person can still turn around. He speaks here of people who have.",
     "anger": "Krishna calls anger \"destructive of the self\". He is thinking of the person who feels it, and of what it costs them."
-   }
+   },
+   "hidden": {}
   },
   "Let wisdom, not impulse, guide your actions.": {
    "verses": "16:23-24",
@@ -947,24 +1064,28 @@
     "restless": "An impulse always sounds certain. Krishna says that it doesn't lead to the happiness it promises, and many people have found that out the hard way.",
     "lost": "Krishna doesn't leave Arjuna alone with the question of what to do. He points him to wisdom that others have already tested.",
     "anger": "Anger can make an action feel right while it is happening. Krishna is speaking here of having something steadier to go by."
-   }
+   },
+   "hidden": {}
   },
   "Choose well what you believe in, because it shapes you.": {
    "verses": "17:3",
    "explanation": "Arjuna has asked about people who have faith but don't follow the scriptures. Krishna answers that everyone has faith in something, and that people are made of it: \"as a person's faith is, so are they.\" What someone believes in becomes who they are.",
    "connections": {
-    "worth": "What you believe about yourself matters in this verse. Krishna says that a person is made of what they have faith in.",
+    "worth": "If you have believed for a long time that you aren't good enough, it can feel like a plain fact. This verse calls it a belief, and beliefs can change.",
     "lost": "Krishna says that everyone already has faith in something. When the way isn't clear, what you trust is a place to begin looking."
-   }
+   },
+   "hidden": {}
   },
   "Be disciplined, but kind to yourself.": {
    "verses": "17:5-6",
    "explanation": "Some people in Arjuna's time starved or hurt their bodies to show how holy they were. Krishna condemns this. He says that he lives in the body too, so torturing it hurts him. Real discipline doesn't need cruelty.",
    "connections": {
-    "worth": "Being hard on yourself can seem like the way to become better. Krishna says that he lives in you, and that hurting yourself hurts him.",
     "tired": "Pushing past every limit can look like strength. Krishna calls it senseless here, and he takes the side of the tired body.",
     "restless": "Trying to break a habit can turn into punishing yourself. Krishna separates the two in these verses, and he only praises one of them.",
     "guilt": "Guilt can make punishment feel deserved. Krishna says plainly that hurting yourself isn't holy, and that he is in the one being hurt."
+   },
+   "hidden": {
+    "worth": "Being hard on yourself can seem like the way to become better. Krishna says that he lives in you, and that hurting yourself hurts him."
    }
   },
   "Notice how things leave you feeling, and let that guide you.": {
@@ -975,7 +1096,8 @@
     "low": "Some things leave a person duller than before, and others bring back a little cheer. Krishna takes that difference seriously.",
     "restless": "Something can be hard to resist and still leave you feeling worse. Krishna describes that here, in the foods that people like and then suffer for.",
     "good": "Krishna names health, joy, and cheerfulness as signs that something is good for a person. What you feel now may be telling you something."
-   }
+   },
+   "hidden": {}
   },
   "Live honestly, and do no harm.": {
    "verses": "17:14",
@@ -984,7 +1106,8 @@
     "guilt": "Krishna puts honesty and not causing harm together here. Being troubled by something you did can come from caring about both.",
     "conflict": "It is possible to be honest in a way that wounds. Krishna asks for honesty and harmlessness in the same breath.",
     "lost": "When the big questions have no answer yet, Krishna's list is short and close at hand: be honest, and do no harm."
-   }
+   },
+   "hidden": {}
   },
   "Say what is true, kind, and helpful.": {
    "verses": "17:15",
@@ -994,7 +1117,8 @@
     "anger": "Angry words can be true and still do harm. Krishna asks for more than truth here, which is why he calls it a discipline.",
     "worth": "The way you speak to yourself is speech too. Krishna says that good words are true, and also kind.",
     "guilt": "Words can't be taken back, and that can be hard to live with. Krishna speaks of speech as a discipline, which means that it is something people have to learn."
-   }
+   },
+   "hidden": {}
   },
   "Keep a calm mind and a kind heart.": {
    "verses": "17:16",
@@ -1002,7 +1126,9 @@
    "connections": {
     "worry": "Krishna calls calm a discipline, and not a gift that some people have. It is something that a worried mind can learn.",
     "anger": "Krishna puts calm and kindness side by side. In anger, both can seem to leave at once, and they often come back together too.",
-    "restless": "Krishna says \"discipline\" here, but what he describes is gentle: calm, kindness, and quiet. A restless mind isn't being scolded.",
+    "restless": "Krishna says \"discipline\" here, but what he describes is gentle: calm, kindness, and quiet. A restless mind isn't being scolded."
+   },
+   "hidden": {
     "good": "Calm and good-heartedness may be close to what you feel now. Krishna says that these can be practiced, and not only hoped for."
    }
   },
@@ -1010,10 +1136,11 @@
    "verses": "17:17-18",
    "explanation": "Krishna has described discipline of the body, speech, and mind. Now he says that the reason behind it matters. Done with faith and no thought of reward, it is pure. Done to win praise, it doesn't last, because it depends on other people watching.",
    "connections": {
-    "restless": "Doing something for praise ties it to other people's reactions, which never hold still. Krishna says that this is why it doesn't last.",
+    "restless": "It is hard to settle when you are always checking how you are doing in other people's eyes. Something done for its own sake doesn't need to be checked.",
     "tired": "Keeping up an effort so that others will approve is very tiring. Krishna describes another way of doing it, with no one to impress.",
     "worth": "It hurts when no one notices how hard you are trying. In these verses, the effort that no one sees is the purest kind."
-   }
+   },
+   "hidden": {}
   },
   "Give without expecting anything in return.": {
    "verses": "17:20-22",
@@ -1022,14 +1149,17 @@
     "good": "Krishna's purest gift is one that asks for nothing back. Happiness can make that kind of giving feel natural.",
     "conflict": "Sometimes hurt comes from having given and not been given to in return. Krishna is honest here about how expecting something back changes a gift.",
     "tired": "Giving can wear a person out when it is always done out of obligation. Krishna even mentions gifts given grudgingly, so he knows the feeling."
-   }
+   },
+   "hidden": {}
   },
   "Put your heart into whatever good you do.": {
    "verses": "17:28",
    "explanation": "Krishna has been explaining that worship, giving, and discipline can each be done well or badly. He ends with this: without faith, none of them has any value. The heart behind a good act is part of what makes it good.",
    "connections": {
     "tired": "Going through the motions can be more tiring than the work itself. Krishna says that what matters is whether the heart is in it, and not how much gets done.",
-    "low": "When you feel low, it can seem as if nothing you do has any meaning. In this verse, meaning comes from sincerity, and even a small act can have that.",
+    "low": "When you feel low, it can seem as if nothing you do has any meaning. In this verse, meaning comes from sincerity, and even a small act can have that."
+   },
+   "hidden": {
     "good": "You may be feeling what this verse is about, which is doing something with your whole heart. Krishna says that this is what gives an act its worth."
    }
   },
@@ -1039,8 +1169,9 @@
    "connections": {
     "tired": "When good work goes unthanked, it is natural to want to stop. Krishna says that the work is worth keeping, and that the wish for thanks is the heavy part.",
     "anger": "Doing good and being ignored for it can sting. Krishna says that the good was already doing something for the person who did it.",
-    "good": "Krishna says that good acts make the person who does them better. The gladness you feel may be part of that."
-   }
+    "good": "There is a reason that doing good often feels good. It changes you a little too, and not only the person you did it for."
+   },
+   "hidden": {}
   },
   "Stay with your duties, even when they are hard.": {
    "verses": "18:7-8",
@@ -1049,7 +1180,8 @@
     "tired": "Being worn out by a duty is real, and Krishna isn't speaking against rest. He is speaking of leaving something for good because it hurts.",
     "restless": "The wish to escape is strongest when something is hard. Krishna says that leaving for that reason doesn't bring the peace a person hopes for.",
     "lost": "Not knowing whether to stay or go is hard. Krishna offers one way of telling here: whether a person is letting go, or only avoiding the pain."
-   }
+   },
+   "hidden": {}
   },
   "Do the work you dislike as willingly as the work you enjoy.": {
    "verses": "18:10",
@@ -1057,7 +1189,8 @@
    "connections": {
     "restless": "Most of us run toward what we like and away from what we don't. Krishna describes someone who has stopped running in both directions.",
     "tired": "Dreading a task can take more energy than doing it. The person in this verse no longer pays that extra cost."
-   }
+   },
+   "hidden": {}
   },
   "Weigh the consequences before you act.": {
    "verses": "18:25",
@@ -1068,7 +1201,8 @@
     "restless": "An impulse only shows the first moment. Krishna is pointing at everything that comes after it.",
     "guilt": "You may be looking back at something that was done too quickly. Krishna describes it here as acting out of confusion, which isn't the same as being a bad person.",
     "conflict": "In an argument, words come before thought. Krishna names what gets forgotten then, including the harm that they can do."
-   }
+   },
+   "hidden": {}
   },
   "Work with steady enthusiasm, whether you succeed or fail.": {
    "verses": "18:26-28",
@@ -1077,7 +1211,8 @@
     "worry": "Fear of failing can take the joy out of work. Krishna describes someone who has enthusiasm and isn't worried about which way it goes.",
     "anger": "Being thrown by every win and loss is on Krishna's list of what makes work painful. The best worker he describes has stopped riding up and down with it.",
     "good": "Krishna praises enthusiasm here, and he puts it in the best kind of worker. Enjoying what you do is part of doing it well."
-   }
+   },
+   "hidden": {}
   },
   "Seek the clarity to know what should and shouldn't be done.": {
    "verses": "18:30-32",
@@ -1085,7 +1220,8 @@
    "connections": {
     "lost": "Not knowing what should be done is what brought Arjuna to Krishna. Here Krishna treats that clarity as something that a person can grow into.",
     "worry": "Krishna says that a clear mind knows \"fear and fearlessness\". It can tell what really needs care from what only looks frightening."
-   }
+   },
+   "hidden": {}
   },
   "Live above sloth and attachment.": {
    "verses": "18:33-35",
@@ -1093,7 +1229,8 @@
    "connections": {
     "tired": "Krishna speaks of being held by sleep, fear, and despair, and he knows how strong that hold can be. He describes a steadiness that is stronger.",
     "restless": "It takes a kind of firmness to keep going back to a craving too. Krishna is describing what that same strength can do when it holds on to something better."
-   }
+   },
+   "hidden": {}
   },
   "Choose the joy that is hard at first and sweet in the end.": {
    "verses": "18:36-39",
@@ -1101,14 +1238,17 @@
    "connections": {
     "restless": "What you are drawn to may be sweet at the start. Krishna doesn't deny that here. He only says how that kind of sweetness tends to end.",
     "lost": "When you can't tell which choice is right, the harder one can look like the wrong one. Krishna says that some good things are bitter only at the beginning."
-   }
+   },
+   "hidden": {}
   },
   "Let your everyday work be a form of devotion.": {
    "verses": "18:45-46",
    "explanation": "Krishna is talking about ordinary work, the kind that each person has to do. He says that doing it can be a form of worship. No one has to leave their daily life in order to live a sacred one.",
    "connections": {
     "lost": "Looking for a purpose can make ordinary work seem like the wrong place to be. Krishna says that a person can reach the highest from right there.",
-    "tired": "Everyday work can feel as if it is worth very little. Krishna calls it a form of worship, and he doesn't say which kind of work it has to be.",
+    "tired": "Everyday work can feel as if it is worth very little. Krishna calls it a form of worship, and he doesn't say which kind of work it has to be."
+   },
+   "hidden": {
     "good": "There can be real joy in ordinary work. Krishna says that something sacred is happening in it."
    }
   },
@@ -1116,9 +1256,10 @@
    "verses": "18:47-48",
    "explanation": "Arjuna has thought about leaving his duty for a life that looks purer. Krishna says that his own work, done imperfectly, is better than someone else's done well. Every path has its faults, he adds, just as every fire has some smoke.",
    "connections": {
-    "worth": "You can probably see every flaw in the way you do things. Krishna says that every fire has smoke, and that a flawed path can still be the right one.",
-    "lost": "A different life can look cleaner and simpler from outside. Krishna tells Arjuna that no path is free of faults, so the faults in his own don't make it wrong."
-   }
+    "worth": "You can probably see every flaw in the way you do things. Smoke doesn't mean that the fire has gone wrong. It is part of having a fire.",
+    "lost": "A different life can look simpler from the outside, because its smoke is harder to see from there. The trouble in yours doesn't mean that you are in the wrong place."
+   },
+   "hidden": {}
   },
   "Hold things lightly, without needing to own or control them.": {
    "verses": "18:49-53",
@@ -1126,17 +1267,20 @@
    "connections": {
     "worry": "Much of worry is about keeping hold of things. Krishna describes how quiet a person becomes when they no longer need to.",
     "grief": "Holding someone lightly doesn't mean loving them less. What Krishna speaks of letting go here is the feeling of owning, and not the love.",
-    "anger": "Anger and the feeling of \"mine\" are on the same list in these verses. Krishna says that peace is what is left when both have been put down.",
+    "anger": "Anger can feel like the only thing protecting what is yours. In these verses, a person feels safer once they no longer have to stand guard.",
     "conflict": "Many arguments are about control. Krishna puts force and ego among the things that a peaceful person has let go of."
-   }
+   },
+   "hidden": {}
   },
   "Meet every being with the same open heart.": {
    "verses": "18:54",
    "explanation": "Krishna is describing a person who has reached the deepest peace. They don't grieve or crave, so they have nothing to protect or gain from anyone. This is what allows them to be the same toward every being.",
    "connections": {
-    "alone": "The person in this verse is open to everyone and isn't waiting to be chosen by anyone. Krishna describes that as peace.",
     "anger": "When you have been hurt, an open heart can seem unsafe. Krishna says that the person who has one here is at peace within, and that is what protects them.",
     "conflict": "Krishna doesn't say that this person agrees with everyone. He says that their heart is the same toward everyone, which is something different."
+   },
+   "hidden": {
+    "alone": "The person in this verse is open to everyone and isn't waiting to be chosen by anyone. Krishna describes that as peace."
    }
   },
   "Work with your own nature instead of against it.": {
@@ -1147,24 +1291,29 @@
     "worth": "Some of what you see as a flaw may be your nature. Krishna doesn't ask Arjuna to become a different person here.",
     "restless": "Fighting yourself rarely works for long, and Krishna says so plainly. In these verses, a strong nature is something to work with.",
     "good": "Sometimes things feel right because you are being yourself. Krishna is describing how strong that nature is."
-   }
+   },
+   "hidden": {}
   },
   "Reflect deeply, then choose for yourself.": {
    "verses": "18:63",
    "explanation": "Krishna has finished teaching. Arjuna has asked him what to do, but he doesn't give an order. He tells Arjuna to think it over fully and then to do as he wishes. The choice was always going to be Arjuna's.",
    "connections": {
-    "lost": "After all this teaching, Krishna doesn't decide for Arjuna. He trusts him to think it through, even though Arjuna began by not trusting himself.",
+    "lost": "You may wish that someone would just tell you what to do. Krishna could have, and he trusted Arjuna with it, even though Arjuna had been so unsure.",
     "worth": "Krishna is the teacher here, and he still leaves the decision to Arjuna. It is a sign of how much he respects him.",
     "guilt": "Krishna asks Arjuna to reflect fully before he acts. Looking honestly at something, as you may be doing now, is part of what he asks for."
-   }
+   },
+   "hidden": {}
   },
   "When you have done all you can, let go and trust.": {
    "verses": "18:66",
    "explanation": "This is close to the last thing Krishna says. Arjuna began in tears, afraid that he would do wrong whatever he chose. Krishna tells him to take refuge in him, promises to free him from every wrong, and says not to grieve. After all the teaching about what to do, it ends in trust.",
    "connections": {
-    "worry": "These are nearly Krishna's last words, and they are to someone who was afraid of getting everything wrong. He says, \"do not grieve.\"",
     "tired": "Arjuna has listened, asked, and struggled. At the end, Krishna doesn't give him more to do. He gives him somewhere to rest.",
     "grief": "The Gita begins with Arjuna in grief, and near its end Krishna says \"do not grieve\". He says it as someone who is staying with him.",
+    "low": "When you feel powerless, being asked to do one more thing can be too much. Arjuna isn't given another task here. He is told that he can rest."
+   },
+   "hidden": {
+    "worry": "These are nearly Krishna's last words, and they are to someone who was afraid of getting everything wrong. He says, \"do not grieve.\"",
     "guilt": "Arjuna's greatest fear was doing something that could never be forgiven. Krishna promises here to free him from all of it."
    }
   },
@@ -1174,24 +1323,27 @@
    "connections": {
     "conflict": "It is painful when someone won't hear what you are trying to say. Krishna says that this can be about whether they are ready, and not about how well you said it.",
     "tired": "Trying to reach someone who doesn't want to listen takes a great deal out of a person. Even Krishna says that not everyone has to be told."
-   }
+   },
+   "hidden": {}
   },
   "Once your doubts are settled, act with conviction.": {
    "verses": "18:72-73",
    "explanation": "Arjuna began the Gita confused and unable to act. Now, after all his questions, Krishna asks whether his confusion is gone. Arjuna says that it is, and that he is ready to act. His conviction comes at the end of the questions, not in place of them.",
    "connections": {
-    "lost": "Arjuna was as lost as anyone could be when this began. This is the same person, saying that he can see clearly again.",
-    "worry": "Arjuna began by shaking with fear. Here he says that his doubts are gone, though the battle in front of him hasn't changed.",
+    "lost": "It can seem as if you will always feel this lost. Arjuna did too, and he is the same person who speaks so clearly here.",
+    "worry": "What Arjuna was afraid of is still in front of him, and nothing about it has become easier. He is the one who has changed.",
     "good": "There is relief in these words. Arjuna has come through his confusion, and he knows it."
-   }
+   },
+   "hidden": {}
   },
   "Return often to what fills you with wonder.": {
    "verses": "18:76-77",
    "explanation": "The story of the Gita is told by Sanjaya, who has been describing the battlefield to a blind king. The conversation is over, and he says that each time he remembers it, he is filled with wonder and joy again. The memory is enough to bring it back.",
    "connections": {
-    "good": "Sanjaya is glad all over again each time he remembers. Joy, in these verses, is something that can be returned to.",
+    "good": "A happy moment doesn't have to be over when it ends. Remembering it can make you glad all over again, as it does for Sanjaya.",
     "low": "Sanjaya isn't seeing anything new when he says this. He is remembering, and Krishna's words still bring some light back to him."
-   }
+   },
+   "hidden": {}
   }
  }
 }
