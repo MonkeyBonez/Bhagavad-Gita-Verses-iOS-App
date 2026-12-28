@@ -16,6 +16,8 @@ struct DeeplinkCoordinator {
         switch path {
         case .lockScreenWidget, .homeScreenWidget, .verseOfDayIntent, .weeklyNotification:
             return .quoteOfTheDay
+        case .guidance:
+            return .guidance
         case .verse:
             if let queryItems = components.queryItems {
                 let ch = queryItems.first(where: { $0.name == "chapter" })?.value

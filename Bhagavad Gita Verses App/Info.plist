@@ -15,6 +15,21 @@
 			</array>
 		</dict>
 	</array>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Gita</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Bhagavad Gita</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Sattva</string>
+		</dict>
+	</array>
 	<key>UIAppFonts</key>
 	<array>
 		<string>SourceSans3-VariableFont_wght.ttf</string>

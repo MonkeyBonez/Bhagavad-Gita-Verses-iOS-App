@@ -462,11 +462,13 @@ struct VerseView: View {
             startLesson()
             pager.navigate(to: viewModel.currentGlobalIndex)
         }
+        .onChange(of: viewModel.wantsGuidance, initial: true) { _, _ in openGuidanceIfAsked() }
         .onChange(of: isExternalCoverPresented) { oldValue, newValue in
             // When an external cover (onboarding) is dismissed, run intro animation once
             if oldValue == true && newValue == false {
                 startLesson()
                 pager.navigate(to: viewModel.currentGlobalIndex)
+                openGuidanceIfAsked()
             }
         }
         .onAppear {
@@ -503,6 +505,14 @@ struct VerseView: View {
 
 // MARK: - Reading a lesson
 extension VerseView {
+    /// From a shortcut. Anything already open stays: the person is in the middle of it.
+    private func openGuidanceIfAsked() {
+        guard viewModel.wantsGuidance, !isExternalCoverPresented else { return }
+        viewModel.wantsGuidance = false
+        guard !showGuidanceSheet, !showingColorPicker, !showingBookmarkList, !showingWidgetHowTo else { return }
+        showingEmotionWheel = true
+    }
+
     /// Begins the weekly verse's lesson, if that is what the app is opening on.
     private func startLesson() {
         definition = nil

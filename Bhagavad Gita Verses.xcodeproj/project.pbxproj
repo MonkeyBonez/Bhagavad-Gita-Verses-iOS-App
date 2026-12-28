@@ -137,6 +137,7 @@
 		A42883EE11053522EBDC7ECC /* OnboardingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 674FA3FF17A4E00667F95F07 /* OnboardingState.swift */; };
 		A8AD246FA9919034456C1015 /* LessonCorpusMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95DEADB29459D260D996A33E /* LessonCorpusMigrationTests.swift */; };
 		AD62D87509FC65354C3752F2 /* GuidanceNeedSorter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DDE14175A55B79F77B64F17 /* GuidanceNeedSorter.swift */; };
+		AE8D224D9901E9E27AEA31B9 /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6B7DF2D6F6C1C3F7BE093C /* AppShortcuts.swift */; };
 		B3117FC2E9CAFF6B2A1EA2E4 /* WeeklyPickSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B6674DDF8805048C02DDD0 /* WeeklyPickSyncTests.swift */; };
 		B77E60B2ABE8211CCDED0678 /* WeeklyProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAC09D949D70EC7AE55E97A1 /* WeeklyProgressTests.swift */; };
 		BD1B2E6FBEA5E19E6B73E2EF /* WeeklyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E66A9469AFB235E2C593843 /* WeeklyProgress.swift */; };
@@ -328,6 +329,7 @@
 		A8B6674DDF8805048C02DDD0 /* WeeklyPickSyncTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WeeklyPickSyncTests.swift; sourceTree = "<group>"; };
 		AD9B2B3ED2E6E2676EB63B99 /* WeeklyNotificationPlanTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WeeklyNotificationPlanTests.swift; sourceTree = "<group>"; };
 		B8FC0A7D181412638423C42D /* LessonSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonSession.swift; path = "Bhagavad Gita Verses App/Models/LessonSession.swift"; sourceTree = SOURCE_ROOT; };
+		CA6B7DF2D6F6C1C3F7BE093C /* AppShortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		CAC09D949D70EC7AE55E97A1 /* WeeklyProgressTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WeeklyProgressTests.swift; path = BhagavadGitaVersesTests/WeeklyProgressTests.swift; sourceTree = SOURCE_ROOT; };
 		DB58CAB6B0F96D7475D133BA /* AppGroupMigrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppGroupMigrationTests.swift; sourceTree = "<group>"; };
 		DEFA170000000000000000F1 /* DefaultsKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultsKeys.swift; sourceTree = "<group>"; };
@@ -633,6 +635,7 @@
 				0DDE14175A55B79F77B64F17 /* GuidanceNeedSorter.swift */,
 				49BE1C4AE96E269992B942AF /* Nudge.swift */,
 				4B6D7F3F6A060A0607991956 /* SpotlightEntry.swift */,
+				CA6B7DF2D6F6C1C3F7BE093C /* AppShortcuts.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1075,6 +1078,7 @@
 				A42883EE11053522EBDC7ECC /* OnboardingState.swift in Sources */,
 				83E70BFE397A08BB267F3953 /* UpdatePage.swift in Sources */,
 				E6148F8E5438BB4772D7AFDC /* SpotlightEntry.swift in Sources */,
+				AE8D224D9901E9E27AEA31B9 /* AppShortcuts.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1261,6 +1265,7 @@
 		33440B332D263D74007321E2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Classic";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Bhagavad Gita Verses.entitlements";
@@ -1297,6 +1302,7 @@
 		33440B342D263D74007321E2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Classic";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Bhagavad Gita Verses.entitlements";

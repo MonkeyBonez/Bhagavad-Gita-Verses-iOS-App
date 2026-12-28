@@ -58,6 +58,8 @@ struct BhagavadGitaApp: App {
             return
         case .quoteOfTheDay:
             quoteModel.setToVerseOfDay()
+        case .guidance:
+            quoteModel.askForGuidance()
         case .openVerse(let chapter, let verse):
             quoteModel.setToChapterVerse(chapter: chapter, verse: verse)
         }
@@ -82,17 +84,21 @@ private struct RootContent: View {
     @State var quoteModel: QuoteModel
     private let launchPage: OnboardingState.LaunchPage?
     @State private var showLaunchPage: Bool
+    /// Stays true until the page has slid all the way off, so the verse doesn't animate behind it.
+    @State private var isCovered: Bool
 
     init(quoteModel: QuoteModel) {
         _quoteModel = State(initialValue: quoteModel)
         let page = OnboardingState.launchPage()
         launchPage = page
         _showLaunchPage = State(initialValue: page != nil)
+        _isCovered = State(initialValue: page != nil)
     }
 
     var body: some View {
-        VerseView(dailyQuoteModel: quoteModel, isExternalCoverPresented: $showLaunchPage)
+        VerseView(dailyQuoteModel: quoteModel, isExternalCoverPresented: $isCovered)
             .fullScreenCover(isPresented: $showLaunchPage, onDismiss: {
+                isCovered = false
                 // Reconcile after onboarding (no-op if notifications weren't enabled)
                 WeeklyNotificationScheduler.reconcileOnAppOpen()
             }) {

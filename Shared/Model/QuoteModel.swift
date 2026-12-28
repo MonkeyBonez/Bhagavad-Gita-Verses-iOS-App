@@ -9,6 +9,8 @@ import SwiftUI
     var viewBookmarkAddIndicator: Bool = false
     // Increment this token to signal views to run an intro animation
     var animateFromEndToken: Int = 0
+    /// Set when a shortcut asks for guidance, until the emotion wheel opens.
+    var wantsGuidance = false
     /// Set while the verse on screen was opened as the weekly one, so that it is read as a lesson.
     private(set) var weeklyPick: WeeklyPick?
     private(set) var savedLessons = SavedLesson.load()
@@ -68,6 +70,8 @@ import SwiftUI
         setToWeeklyPick()
         animateFromEndToken &+= 1
     }
+
+    func askForGuidance() { wantsGuidance = true }
 
     func setToChapterVerse(chapter: Int, verse: Int) {
         weeklyPick = nil

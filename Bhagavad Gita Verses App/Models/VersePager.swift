@@ -148,11 +148,13 @@ final class VersePager {
             withTransaction(txn) { self.scrollPosition = start }
             // Phase 2: animate back to it
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                withAnimation(.spring(duration: duration, bounce: 0.15)) {
-                    self.scrollPosition = target
-                }
+                // Fade first. Started after the page change, the fade was dropped once a page had been
+                // covering the verses, and they popped in at the end.
                 withAnimation(.easeInOut(duration: duration + Self.extraOpacityDuration)) {
                     self.opacity = 1
+                }
+                withAnimation(.spring(duration: duration, bounce: 0.15)) {
+                    self.scrollPosition = target
                 }
                 DispatchQueue.main.asyncAfter(deadline: .now() + duration + Self.extraOpacityDuration) {
                     self.settle(on: target)

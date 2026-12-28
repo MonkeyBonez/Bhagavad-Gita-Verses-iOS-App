@@ -14,11 +14,13 @@ enum DeeplinkPaths: String, CaseIterable {
     case verseOfDayIntent = "verseOfDayIntent"
     case homeScreenWidget = "homeScreenWidget"
     case weeklyNotification = "weeklyNotification"
+    case guidance = "guidance"
     case verse = "verse" // e.g., bhagavadgitaverses://bhagavadgitaverses/verse?chapter=2&verse=47
 }
 
 enum DeeplinkActions {
     case none
     case quoteOfTheDay
+    case guidance
     case openVerse(chapter: Int, verse: Int)
 }

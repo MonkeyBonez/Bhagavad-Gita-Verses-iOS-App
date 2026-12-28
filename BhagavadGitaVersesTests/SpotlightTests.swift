@@ -17,4 +17,10 @@ struct SpotlightTests {
         }
         #expect(SpotlightEntry.url(for: NSUserActivity(activityType: "other")) == nil)
     }
+
+    @Test func theGuidanceShortcutAsksForGuidance() {
+        guard case .guidance = DeeplinkCoordinator().handleDeeplink(DeeplinkScheme.createDeeplink(path: .guidance)) else {
+            Issue.record("routed elsewhere"); return
+        }
+    }
 }
