@@ -6,8 +6,6 @@ struct OnboardingView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var selection = 0
-    @State private var showWidgetSheet = false
-    @State private var showLockSheet = false
     @State private var isRequestingNotifications = false
     @State private var spinToken: Int = 0
 
@@ -21,11 +19,6 @@ struct OnboardingView: View {
 
     var foreground: Color {
         colorScheme == .light ? AppColors.lightPeacock : AppColors.parchment
-    }
-
-    
-    var accent: Color {
-        colorScheme == .light ? AppColors.vividPurple : AppColors.lavender
     }
 
     var body: some View {
@@ -46,23 +39,20 @@ struct OnboardingView: View {
                     case 2:
                         NotificationPage(onEnable: requestNotifications)
                     default:
-                        WidgetsPage(showWidgetSheet: $showWidgetSheet, showLockSheet: $showLockSheet)
+                        WidgetsPage(onDone: finish)
                     }
                 }
                 .frame(maxWidth: .infinity)
 
-                Spacer()
-
-                // Mandala sits just above the footer on every page but the widgets one
+                // The widgets page fills the space and has buttons of its own
                 if selection <= 2 {
+                    Spacer()
                     OnboardingMandalaView(spinToken: spinToken)
                         .frame(width: 50, height: 50)
                         .padding(.bottom, 120)
+                    buttonView
+                        .padding(20)
                 }
-
-                // Footer button
-                buttonView
-                    .padding(20)
 
                 // Page indicators
                 HStack(spacing: 8) {
@@ -76,8 +66,6 @@ struct OnboardingView: View {
             }
         }
         .foregroundStyle(foreground)
-        .sheet(isPresented: $showWidgetSheet) { HomeScreenWidgetOnboarding() }
-        .sheet(isPresented: $showLockSheet) { LockScreenWidgetOnboarding() }
     }
     
     var buttonView: some View {
@@ -88,21 +76,20 @@ struct OnboardingView: View {
                     withAnimation { selection += 1 }
                 }
                     .buttonStyle(PrimaryButtonStyle(accent: foreground, foreground: backgroundColor, fullWidth: true))
-            } else if selection == 2 {
+            } else {
                 Button("Enable notifications") {
                     withAnimation { requestNotifications() }
                 }
                     .buttonStyle(PrimaryButtonStyle(accent: foreground, foreground: backgroundColor, fullWidth: true))
-            } else {
-                Button("Done") {
-                    OnboardingState.markCompleted()
-                    dismiss()
-                }
-                .buttonStyle(PrimaryButtonStyle(accent: accent, foreground: backgroundColor, fullWidth: true))
             }
         }
         .frame(maxWidth: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private func finish() {
+        OnboardingState.markCompleted()
+        dismiss()
     }
 
     private func requestNotifications() {

@@ -5,8 +5,7 @@ import Testing
 struct FeelingPaletteTests {
     private static let feelings = Set(FeelingPalette.colors.flatMap(\.feelings))
 
-    @Test func fillsTheGridWithFourFeelingsEach() {
-        #expect(FeelingPalette.colors.count.isMultiple(of: FeelingPalette.columns))
+    @Test func everyColorHasFourFeelings() {
         #expect(Set(FeelingPalette.colors.map(\.name)).count == FeelingPalette.colors.count)
         for color in FeelingPalette.colors {
             #expect(Set(color.feelings).count == 4 && color.feelings.count == 4, "\(color.name)")
@@ -38,13 +37,48 @@ struct FeelingPaletteTests {
         }
     }
 
-    /// Any color borrows the feelings of the one it looks most like.
-    @Test func anyColorFindsTheOneItLooksLike() {
-        let expected: [(SIMD3<Double>, String)] = [
-            ([1, 0, 0], "Red"), ([0.5, 0.02, 0.08], "Dark red"), ([0.42, 0.28, 0.18], "Brown"), ([1, 0.9, 0.3], "Yellow"),
-            ([0.05, 0.08, 0.3], "Dark blue"), ([0.7, 0.85, 1], "Light blue"), ([0, 0, 0], "Black"), ([1, 1, 1], "White"),
-            ([0.5, 0.5, 0.5], "Gray"), ([1, 0.75, 0.82], "Pink"), ([0.55, 0.25, 0.85], "Purple"),
-        ]
-        for (rgb, name) in expected { #expect(FeelingPalette.closest(to: rgb).name == name, "\(rgb)") }
+    private static let field = stride(from: 0.0, through: 1, by: 0.02).flatMap { y in
+        stride(from: 0.0, through: 1, by: 0.02).map { FeelingField.color($0, y) }
+    }
+
+    /// Blending must not wash out what the studies say about the sixteen themselves.
+    @Test func theSixteenKeepTheirOwnFeelings() {
+        for color in FeelingPalette.colors {
+            #expect(Set(FeelingPalette.feelings(for: color.rgb)) == Set(color.feelings), "\(color.name)")
+        }
+    }
+
+    @Test func everyPlaceInTheFieldOffersAnEasyAndAHardFeeling() {
+        var reached = Set<String>()
+        for rgb in Self.field {
+            let feelings = FeelingPalette.feelings(for: rgb)
+            let good = feelings.filter { GuidanceNeedSorter.need(emotion: $0) == .good }.count
+            #expect(Set(feelings).count == 4 && (1...3).contains(good), "\(rgb): \(feelings)")
+            reached.formUnion(feelings)
+        }
+        #expect(reached == Self.feelings, "never offered: \(Self.feelings.subtracting(reached))")
+    }
+
+    /// Sliding changes the list a little at a time, and what stays doesn't move.
+    @Test func feelingsKeepTheirPlaceWhileSliding() {
+        for y in stride(from: 0.05, through: 0.95, by: 0.1) {
+            var current: [String] = []
+            for x in stride(from: 0.0, through: 1, by: 0.005) {
+                let next = FeelingPalette.feelings(for: FeelingField.color(x, y), current: current)
+                if !current.isEmpty {
+                    #expect(Set(next).subtracting(current).count <= 2, "\(x), \(y): \(current) to \(next)")
+                    for (place, feeling) in current.enumerated() where next.contains(feeling) { #expect(next[place] == feeling) }
+                }
+                current = next
+            }
+        }
+    }
+
+    @Test func whiteIsAlongTheTopBlackAlongTheBottomAndGrayOnTheRight() {
+        for x in stride(from: 0.0, through: 1, by: 0.1) {
+            #expect(FeelingField.color(x, 0).min() > 0.97 && FeelingField.color(x, 1).max() < 0.05)
+        }
+        let gray = FeelingField.color(1, 0.5)
+        #expect(gray.max() - gray.min() < 0.001 && (0.4...0.6).contains(gray.x))
     }
 }

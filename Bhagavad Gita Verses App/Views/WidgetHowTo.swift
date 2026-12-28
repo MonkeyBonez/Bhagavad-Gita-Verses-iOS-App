@@ -176,6 +176,8 @@ struct PhonePicture: View {
     @Environment(\.colorScheme) private var scheme
     let place: WidgetPlace
     let step: Int
+    /// Only the finished widget, seen from close by, so the Lock Screen one sits under the clock.
+    var isShowcase = false
 
     static func finished(_ place: WidgetPlace) -> Int { place == .home ? 7 : 5 }
 
@@ -336,7 +338,7 @@ struct PhonePicture: View {
             Text("Act without attachment\nto the outcome.")
                 .font(.custom(Fonts.verseFontName, size: w * 0.062))
                 .multilineTextAlignment(.center)
-                .position(x: w / 2, y: h * Self.addWidgetsY)
+                .position(x: w / 2, y: h * (isShowcase ? 0.305 : Self.addWidgetsY))
                 .opacity(hasWidget ? 1 : 0)
             ForEach([0.18, 0.82], id: \.self) { x in
                 Circle().stroke(ink.opacity(0.5), lineWidth: 1.5).frame(width: w * 0.15).position(x: w * x, y: h * 0.9)

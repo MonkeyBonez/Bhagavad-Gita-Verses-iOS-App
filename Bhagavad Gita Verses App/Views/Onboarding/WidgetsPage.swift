@@ -1,133 +1,56 @@
 import SwiftUI
-import UIKit
 
+/// The last page of onboarding: what the widget is for, a button that shows how, and a way past it.
 struct WidgetsPage: View {
-    @Binding var showWidgetSheet: Bool
-    @Binding var showLockSheet: Bool
-    @State private var lockScale: CGFloat = 1.0
-    @State private var homeScale: CGFloat = 1.0
-    @State private var lockAnimTask: Task<Void, Never>?
-    @State private var homeAnimTask: Task<Void, Never>?
-    @State private var tabSelection: Int = 0
-    @State private var didRunPeek: Bool = false
-    @State private var peekTask: Task<Void, Never>?
-    @State private var interactionsEnabled: Bool = false
+    @Environment(\.colorScheme) private var scheme
+    let onDone: () -> Void
+    @State private var place = WidgetPlace.lock
+    @State private var showsHow = false
+    @State private var hasSeenHow = false
 
-    private func startLockAnimation() {
-        lockAnimTask?.cancel()
-        lockAnimTask = Task { @MainActor in
-            while !Task.isCancelled {
-                withAnimation(.easeOut(duration: 4.0)) { lockScale = 1.04 }
-                try? await Task.sleep(nanoseconds: 4_000_000_000)
-                try? await Task.sleep(nanoseconds: 3_000_000_000)
-                withAnimation(.easeOut(duration: 8.0)) { lockScale = 1.0 }
-                try? await Task.sleep(nanoseconds: 4_000_000_000)
-            }
-        }
-    }
-
-    private func startHomeAnimation() {
-        homeAnimTask?.cancel()
-        homeAnimTask = Task { @MainActor in
-            while !Task.isCancelled {
-                withAnimation(.easeOut(duration: 4.0)) { homeScale = 1.04 }
-                try? await Task.sleep(nanoseconds: 4_000_000_000)
-                try? await Task.sleep(nanoseconds: 3_000_000_000)
-                withAnimation(.easeOut(duration: 8.0)) { homeScale = 1.0 }
-                try? await Task.sleep(nanoseconds: 4_000_000_000)
-            }
-        }
-    }
-
-    private func runPeekIfNeeded() {
-        guard !didRunPeek else { return }
-        didRunPeek = true
-        peekTask?.cancel()
-        peekTask = Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 1_500_000_000)
-            withAnimation(.easeInOut(duration: 0.6)) { tabSelection = 1 }
-            try? await Task.sleep(nanoseconds: 1_500_000_000)
-            withAnimation(.easeInOut(duration: 0.6)) { tabSelection = 0 }
-            interactionsEnabled = true
-            startHomeAnimation()
-            startLockAnimation()
-        }
-    }
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
+        let paper = Paper(scheme)
+        VStack(spacing: 0) {
+            VStack(spacing: 16) {
                 Text("Wisdom at a glance")
                     .font(.custom(Fonts.verseFontName, size: 32))
                     .fontWeight(.semibold)
-                    .multilineTextAlignment(.center)
-                Text("Keep the week’s lesson visible on your lock or home screen — gentle reminders to stay aligned throughout your day. Tap screen to learn how.")
+                Text("Keep the week’s verse or lesson where you’ll see it, as a quiet reminder through the day.")
                     .font(.custom(Fonts.supportingFontName, size: 18))
-                    .opacity(0.80)
-                    .multilineTextAlignment(.center)
+                    .opacity(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 30)
-                    .padding(.bottom, 2)
-                GeometryReader { geo in
-                    let phoneWidth = geo.size.width // allow wider when space permits
-                    TabView(selection: $tabSelection) {
-                        Button {
-                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                            showLockSheet = true
-                        } label: {
-                            PhoneScreenWithDateTimeAndWidgetTextView()
-                                .frame(width: phoneWidth, alignment: .top)
-                                .contentShape(Rectangle())
-                                .scaleEffect(lockScale)
-//                                .offset(y: lockScale > 1.0 ? -6 : 0)
-                        }
-                        .tag(0)
-                        Button {
-                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                            showWidgetSheet = true
-                        } label: {
-                            PhoneHomeScreenSketchView()
-                                .frame(width: phoneWidth, alignment: .top)
-//                                .frame(maxHeight: 600)
-                                .contentShape(Rectangle())
-                                .scaleEffect(homeScale)
-//                                .offset(y: homeScale > 1.0 ? -6 : 0)
-                        }
-                        .tag(1)
-                    }
-                    .tabViewStyle(.page(indexDisplayMode: .always))
-                    .frame(maxWidth: .infinity)
-                    .allowsHitTesting(interactionsEnabled)
-                    .onAppear {
-                        runPeekIfNeeded()
-                    }
-                    .onChange(of: tabSelection) { _, _ in
-                        UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 1.0)
-                    }
-//                    .frame(height: 480) // clamp for intentional bottom cut-off
-//                    .clipped()
-                }
-                .frame(height: 700)
+                PlacePicker(place: $place).padding(.horizontal, 40)
             }
-//            .padding(.horizontal, 24)
+            .multilineTextAlignment(.center)
+            // The top of a phone, cut off by the buttons.
+            Color.clear
+                .overlay(alignment: .top) {
+                    PhonePicture(place: place, step: PhonePicture.finished(place), isShowcase: true)
+                        .frame(width: 290, height: 290 * 19.5 / 9)
+                        .padding(.top, 20)
+                        .id(place)
+                        .transition(.opacity)
+                }
+                .clipped()
+                .accessibilityHidden(true)
+            VStack(spacing: 4) {
+                Button(hasSeenHow ? "Done" : "Show me how") { if hasSeenHow { onDone() } else { showsHow = true } }
+                    .buttonStyle(PrimaryButtonStyle(accent: paper.ink, foreground: paper.page, fullWidth: true))
+                Button(hasSeenHow ? "Show me again" : "Maybe later") { if hasSeenHow { showsHow = true } else { onDone() } }
+                    .font(.system(size: 17, weight: .medium))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+                    .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
         }
-        .scrollDisabled(true)
-        .onDisappear {
-            peekTask?.cancel()
-            peekTask = nil
-            lockAnimTask?.cancel()
-            lockAnimTask = nil
-            homeAnimTask?.cancel()
-            homeAnimTask = nil
-            lockScale = 1.0
-            homeScale = 1.0
-        }
+        .foregroundStyle(paper.ink)
+        .sheet(isPresented: $showsHow, onDismiss: { hasSeenHow = true }) { WidgetHowTo(place: place) }
     }
 }
 
 #Preview {
-    ZStack {
-        AppColors.parchmentSolidAsGradient.ignoresSafeArea()
-        WidgetsPage(showWidgetSheet: .constant(false), showLockSheet: .constant(false))
-    }
+    WidgetsPage {}
 }
-
-
