@@ -37,4 +37,14 @@ struct FeelingPaletteTests {
             #expect(lessons.count >= 2 && lessons.allSatisfy(noted.contains), "\(feeling): \(lessons.filter { !noted.contains($0) })")
         }
     }
+
+    /// Any color borrows the feelings of the one it looks most like.
+    @Test func anyColorFindsTheOneItLooksLike() {
+        let expected: [(SIMD3<Double>, String)] = [
+            ([1, 0, 0], "Red"), ([0.5, 0.02, 0.08], "Dark red"), ([0.42, 0.28, 0.18], "Brown"), ([1, 0.9, 0.3], "Yellow"),
+            ([0.05, 0.08, 0.3], "Dark blue"), ([0.7, 0.85, 1], "Light blue"), ([0, 0, 0], "Black"), ([1, 1, 1], "White"),
+            ([0.5, 0.5, 0.5], "Gray"), ([1, 0.75, 0.82], "Pink"), ([0.55, 0.25, 0.85], "Purple"),
+        ]
+        for (rgb, name) in expected { #expect(FeelingPalette.closest(to: rgb).name == name, "\(rgb)") }
+    }
 }
