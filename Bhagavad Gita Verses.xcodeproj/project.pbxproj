@@ -122,6 +122,7 @@
 		5C10E7C3594A197B231C427D /* glossary.json in Resources */ = {isa = PBXBuildFile; fileRef = A8586E8439A88623D0C0FBD4 /* glossary.json */; };
 		5C1EC62CA4B697B75740CA99 /* lesson_explanations.json in Resources */ = {isa = PBXBuildFile; fileRef = 6E2664732994C29755E3C100 /* lesson_explanations.json */; };
 		5F00BE5F0830DC87AF0C69B6 /* VersePager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E779D3EB867FD153CE5CABC0 /* VersePager.swift */; };
+		5F33FF27F695196E908B9B2A /* SpotlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 044B8884EA26447D8B000E21 /* SpotlightTests.swift */; };
 		5F44576A1754073830D24F2E /* LessonCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023AF1648B17E84EC0E7E86D /* LessonCatalogTests.swift */; };
 		64BAA299EEA26DB2A76FC748 /* WidgetHowTo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95208FCE799DDCA46AF7A552 /* WidgetHowTo.swift */; };
 		6F8167286C7201D74C094F32 /* LaunchPageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 226241A10025E2A4589A7112 /* LaunchPageTests.swift */; };
@@ -145,6 +146,7 @@
 		DEFA170000000000000000F2 /* DefaultsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFA170000000000000000F1 /* DefaultsKeys.swift */; };
 		DEFA170000000000000000F3 /* DefaultsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFA170000000000000000F1 /* DefaultsKeys.swift */; };
 		E4491EBA435061A871966A86 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0653FD631E20A85D8905F3E7 /* PrivacyInfo.xcprivacy */; };
+		E6148F8E5438BB4772D7AFDC /* SpotlightEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6D7F3F6A060A0607991956 /* SpotlightEntry.swift */; };
 		EC79E2A7822641880097E50F /* WeeklyRotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5C42090F9FFC5022422CEE /* WeeklyRotation.swift */; };
 		F3BA8273B09EE1C8E354D065 /* feeling_lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = 70FEA379E4A2A827211684DA /* feeling_lessons.json */; };
 		FBF2F4D72FAD888FB57DC593 /* WeeklyProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEEC5CF4933D95A8F5D30CE /* WeeklyProgressView.swift */; };
@@ -212,6 +214,7 @@
 
 /* Begin PBXFileReference section */
 		023AF1648B17E84EC0E7E86D /* LessonCatalogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonCatalogTests.swift; path = BhagavadGitaVersesTests/LessonCatalogTests.swift; sourceTree = SOURCE_ROOT; };
+		044B8884EA26447D8B000E21 /* SpotlightTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SpotlightTests.swift; path = BhagavadGitaVersesTests/SpotlightTests.swift; sourceTree = SOURCE_ROOT; };
 		0653FD631E20A85D8905F3E7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0C7E0845B26A5B9787029CD0 /* ExplanationPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExplanationPage.swift; path = "Bhagavad Gita Verses App/Views/ExplanationPage.swift"; sourceTree = SOURCE_ROOT; };
 		0D0AB41C1BDA5816A72B8E8E /* color_feelings.json */ = {isa = PBXFileReference; includeInIndex = 1; path = color_feelings.json; sourceTree = "<group>"; };
@@ -305,6 +308,7 @@
 		36E7D9E72E68310500EE6990 /* WeeklyNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyNotificationScheduler.swift; sourceTree = "<group>"; };
 		3B4BA3618B622AB9E45011C1 /* NavigationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NavigationTests.swift; sourceTree = "<group>"; };
 		49BE1C4AE96E269992B942AF /* Nudge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Nudge.swift; sourceTree = "<group>"; };
+		4B6D7F3F6A060A0607991956 /* SpotlightEntry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpotlightEntry.swift; sourceTree = "<group>"; };
 		4CD376FEFAF2F20325C9F8D0 /* LessonReadingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonReadingTests.swift; path = BhagavadGitaVersesTests/LessonReadingTests.swift; sourceTree = SOURCE_ROOT; };
 		5D56C174A5A34E1E1C1DEAFE /* BhagavadGitaVersesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BhagavadGitaVersesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		674FA3FF17A4E00667F95F07 /* OnboardingState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingState.swift; sourceTree = "<group>"; };
@@ -449,6 +453,7 @@
 				95DEADB29459D260D996A33E /* LessonCorpusMigrationTests.swift */,
 				4CD376FEFAF2F20325C9F8D0 /* LessonReadingTests.swift */,
 				226241A10025E2A4589A7112 /* LaunchPageTests.swift */,
+				044B8884EA26447D8B000E21 /* SpotlightTests.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -627,6 +632,7 @@
 				B8FC0A7D181412638423C42D /* LessonSession.swift */,
 				0DDE14175A55B79F77B64F17 /* GuidanceNeedSorter.swift */,
 				49BE1C4AE96E269992B942AF /* Nudge.swift */,
+				4B6D7F3F6A060A0607991956 /* SpotlightEntry.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -998,6 +1004,7 @@
 				3BBB1AB7DA42560F222B98A6 /* WeeklyRotationTests.swift in Sources */,
 				A1AF67FA6D8CEFCE1A06A06A /* NudgeTests.swift in Sources */,
 				6F8167286C7201D74C094F32 /* LaunchPageTests.swift in Sources */,
+				5F33FF27F695196E908B9B2A /* SpotlightTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1067,6 +1074,7 @@
 				64BAA299EEA26DB2A76FC748 /* WidgetHowTo.swift in Sources */,
 				A42883EE11053522EBDC7ECC /* OnboardingState.swift in Sources */,
 				83E70BFE397A08BB267F3953 /* UpdatePage.swift in Sources */,
+				E6148F8E5438BB4772D7AFDC /* SpotlightEntry.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

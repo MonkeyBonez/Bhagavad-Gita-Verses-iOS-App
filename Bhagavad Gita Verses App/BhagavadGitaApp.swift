@@ -1,3 +1,4 @@
+import CoreSpotlight
 import SwiftUI
 import WidgetKit
 import UserNotifications
@@ -29,6 +30,10 @@ struct BhagavadGitaApp: App {
         WindowGroup {
             RootContent(quoteModel: quoteModel)
                 .onOpenURL { Self.open($0, in: quoteModel) }
+                .onContinueUserActivity(CSSearchableItemActionType) { activity in
+                    if let url = SpotlightEntry.url(for: activity) { Self.open(url, in: quoteModel) }
+                }
+                .task(priority: .utility) { await SpotlightEntry.add() }
                 .onAppear { handleForegroundTick() }
                 .onChange(of: scenePhase) { _, newPhase in
                     // Cover warm foregrounds: .onAppear fires once per view lifetime, so a
@@ -46,7 +51,7 @@ struct BhagavadGitaApp: App {
         refreshWidgetsIfNewWeek()
     }
 
-    /// The single entry point for widgets, the control/App Intent, links and notification taps.
+    /// The single entry point for widgets, the control/App Intent, links, notification taps and Spotlight.
     private static func open(_ url: URL, in quoteModel: QuoteModel) {
         switch DeeplinkCoordinator().handleDeeplink(url) {
         case .none:
