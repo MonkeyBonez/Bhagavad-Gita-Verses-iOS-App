@@ -516,6 +516,11 @@ extension VerseView {
         // Goes by where the pages are: the scroll view can report the new page after it stops.
         let pages = pager.pages, page = Int(wheel.position.rounded())
         if pages.indices.contains(page) { pager.didScroll(to: pages[page]) }
+        if !pager.isOnExplanation, pager.selectedIndex < session.verses.lowerBound {
+            wheel.leaveStart()
+        } else {
+            wheel.arrive()
+        }
         if pager.isOnExplanation {
             wheel.show()
             if reduceMotion { wheel.finishOpening() } else { wheel.startOpening() }

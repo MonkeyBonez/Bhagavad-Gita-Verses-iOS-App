@@ -135,6 +135,19 @@ struct LessonSessionTests {
         #expect(wheel.landings == 1)
     }
 
+    @MainActor @Test func theFirstStepFillsAgainAfterLeavingTheStart() throws {
+        let wheel = LessonWheel()
+        wheel.arrive()
+        let first = try #require(wheel.arrivedAt)
+        wheel.arrive()
+        #expect(wheel.arrivedAt == first)
+        wheel.leaveStart()
+        #expect(wheel.arrived(at: Date(), reduceMotion: false) == 0)
+        wheel.arrive()
+        let again = try #require(wheel.arrivedAt)
+        #expect(wheel.arrived(at: again, reduceMotion: false) == 0 && wheel.arrived(at: again + 1, reduceMotion: false) == 1)
+    }
+
     @Test func wheelIsSmallUpToTheIPhone16AndMediumAbove() {
         #expect([667, 812, 844, 852].allSatisfy { LessonWheel.diameter(screenHeight: $0) == 96 })
         #expect([874, 896, 932].allSatisfy { LessonWheel.diameter(screenHeight: $0) == 130 })

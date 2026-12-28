@@ -88,6 +88,9 @@ final class LessonWheel {
         if arrivedAt == nil { arrivedAt = Date() }
     }
 
+    /// Back before the lesson's first verse, so its first step fills again on the next arrival.
+    func leaveStart() { arrivedAt = nil }
+
     func arrived(at date: Date, reduceMotion: Bool) -> Double {
         guard let arrivedAt else { return 0 }
         return reduceMotion ? 1 : ease(date.timeIntervalSince(arrivedAt) / 0.7)
