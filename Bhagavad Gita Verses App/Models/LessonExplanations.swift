@@ -64,6 +64,11 @@ struct LessonExplanation: Identifiable, Equatable {
     let connection: String?
     let body: String
 
+    /// Leaves out `connection`, which is about what the reader said they were feeling.
+    var shareText: String {
+        "\(lesson)\n\(VersesInfo.author) \(reference)\n\n\(body)\n\nSee more at: \(DeeplinkScheme.trackedAppStoreURL)"
+    }
+
     init?(lesson: String?, passage: UnitRange, need: GuidanceNeed?, source: LessonExplanations = .shared) {
         guard let lesson, let entry = source.entry(lesson: lesson, passage: passage) else { return nil }
         self.reference = passage.reference

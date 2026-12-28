@@ -51,6 +51,7 @@ public final class LessonTextsIndex {
         guard texts.indices.contains(i) else { return nil }
         return texts[i]
     }
+    public func index(of text: String) -> Int? { texts.firstIndex(of: text) }
     public var count: Int { texts.count }
 }
 

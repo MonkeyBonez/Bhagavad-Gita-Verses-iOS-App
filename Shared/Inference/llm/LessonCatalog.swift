@@ -10,6 +10,8 @@ enum LessonCatalog {
 
     static func lesson(at index: Int) -> String? { texts?.text(forIndex: index) }
 
+    static func index(of lesson: String) -> Int? { texts?.index(of: lesson) }
+
     /// Where a lesson is taught. The first passage is the one that reads best on its own, which the
     /// weekly verse opens on.
     static func passages(at index: Int) -> [UnitRange] { units?.units(forEmbeddingIndex: index) ?? [] }

@@ -9,7 +9,7 @@ import Foundation
 /// weekly lessons shown so far) would otherwise suppress arbitrary *new* lessons
 /// for months.
 ///
-/// Deliberately narrow: bookmarks are verse-keyed and survive a corpus change untouched (the
+/// Deliberately narrow: bookmarks are keyed by verse or lesson text and survive a corpus change untouched (the
 /// weekly picker re-maps them through the current `verse_to_lesson.json` at pick time), and
 /// the persisted weekly picks cache their own text and self-prune within two weeks, so the
 /// current week's pick is left alone rather than yanked mid-week.

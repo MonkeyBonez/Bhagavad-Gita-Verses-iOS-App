@@ -78,3 +78,26 @@ struct BookmarkedVersesModel {
         }
     }
 }
+
+/// A lesson saved from its explanation. Kept by its text rather than its index, which changes with the lessons.
+struct SavedLesson: Codable, Equatable {
+    let lesson: String
+    let chapter: Int, start: Int, end: Int
+    var ts: TimeInterval = Date().timeIntervalSince1970
+
+    init(lesson: String, passage: UnitRange) {
+        (self.lesson, chapter, start, end) = (lesson, passage.chapter, passage.start, passage.end)
+    }
+
+    var passage: UnitRange { UnitRange(chapter: chapter, start: start, end: end) }
+    /// Global index of the passage's first verse.
+    var firstVerse: Int { VersesInfo.getIndexOfVerse(chapter: chapter, verse: start) }
+
+    static func load(from defaults: UserDefaults = SharedDefaults.defaults) -> [SavedLesson] {
+        defaults.data(forKey: DefaultsKeys.savedLessons).flatMap { try? JSONDecoder().decode([SavedLesson].self, from: $0) } ?? []
+    }
+
+    static func save(_ lessons: [SavedLesson], to defaults: UserDefaults = SharedDefaults.defaults) {
+        if let data = try? JSONEncoder().encode(lessons) { defaults.set(data, forKey: DefaultsKeys.savedLessons) }
+    }
+}

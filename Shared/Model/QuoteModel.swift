@@ -11,6 +11,7 @@ import SwiftUI
     var animateFromEndToken: Int = 0
     /// Set while the verse on screen was opened as the weekly one, so that it is read as a lesson.
     private(set) var weeklyPick: WeeklyPick?
+    private(set) var savedLessons = SavedLesson.load()
 
     var quote: Verse {
         versesReader.currentVerse
@@ -89,7 +90,13 @@ extension QuoteModel {
     }
 
     var hasBookmarks: Bool {
-        versesReader.hasBookmarks
+        versesReader.hasBookmarks || !savedLessons.isEmpty
+    }
+
+    var bookmarkCount: Int { bookmarkedGlobalIndices.count + savedLessons.count }
+
+    func isSaved(_ lesson: String, passage: UnitRange) -> Bool {
+        savedLessons.contains { $0.lesson == lesson && $0.passage == passage }
     }
 
     func scenePhaseChange(from oldPhase: ScenePhase, to newPhase: ScenePhase) {
@@ -119,6 +126,16 @@ extension QuoteModel {
         }
         // Saved right away: going to the background never happens if the app is killed or crashes.
         versesReader.bookmarkedVersesModel.persistData()
+    }
+
+    func lessonBookmarkTapped(_ lesson: String, passage: UnitRange) {
+        if isSaved(lesson, passage: passage) {
+            savedLessons.removeAll { $0.lesson == lesson && $0.passage == passage }
+        } else {
+            savedLessons.append(SavedLesson(lesson: lesson, passage: passage))
+            viewBookmarkAddIndicator.toggle()
+        }
+        SavedLesson.save(savedLessons)
     }
 
 }

@@ -82,19 +82,28 @@ enum WeeklyLessonPicker {
         return WeeklyPick(lessonIndex: next.index, lessonText: text, chapter: passage.chapter, verse: passage.start)
     }
 
-    /// The bookmarks that lead to a lesson. A verse in no lesson offers the closest one first.
+    /// The bookmarks that lead to a lesson. A verse in no lesson offers the closest one first, and a
+    /// saved lesson counts as a bookmark on its first verse.
     static func bookmarks(in lessons: WeeklyLessons, defaults: UserDefaults) -> [WeeklyBookmark] {
         let lessonOfVerse = Bundle.main.url(forResource: "verse_to_lesson", withExtension: "json")
             .flatMap { try? Data(contentsOf: $0) }
             .flatMap { try? JSONDecoder().decode([String: Int].self, from: $0) } ?? [:]
-        return savedVerses(in: defaults).compactMap { verse, date in
+        let texts = LessonTextsIndex()
+        var offers: [Int: WeeklyBookmark] = [:]
+        for (verse, date) in savedVerses(in: defaults) {
             let (chapter, number) = VersesInfo.getVerseFromIndex(idx: verse)
             let key = "\(chapter):\(number)"
             let own = lessonOfVerse[key], nearest = lessons.nearest[key]
-            guard let lesson = own ?? nearest, lessons.related.indices.contains(lesson) else { return nil }
-            return WeeklyBookmark(verse: verse, date: date,
-                                  lessons: (own == nil ? [lesson] : []) + lessons.related[lesson])
+            guard let lesson = own ?? nearest, lessons.related.indices.contains(lesson) else { continue }
+            offers[verse] = WeeklyBookmark(verse: verse, date: date,
+                                           lessons: (own == nil ? [lesson] : []) + lessons.related[lesson])
         }
+        for saved in SavedLesson.load(from: defaults) {
+            guard let lesson = texts?.index(of: saved.lesson), lessons.related.indices.contains(lesson) else { continue }
+            let verse = saved.firstVerse, date = max(saved.ts, offers[verse]?.date ?? 0)
+            offers[verse] = WeeklyBookmark(verse: verse, date: date, lessons: lessons.related[lesson])
+        }
+        return Array(offers.values)
     }
 
     /// Bookmark times by global verse index.

@@ -1,12 +1,23 @@
 import SwiftUI
 
+/// One card in the list: a verse, or a lesson saved from its explanation.
+struct Bookmark: Identifiable {
+    /// Global index of the verse, or of the lesson's first one.
+    let verse: Int
+    var lesson: LessonSession?
+    /// The verse number, or the lesson itself.
+    let title: String
+    let text: String
+
+    var id: String { lesson.map { "\($0.lessonIndex)/\($0.passage.key)" } ?? "\(verse)" }
+}
+
 struct BookmarkListView: View {
     @Environment(\.colorScheme) private var colorScheme
     // Matches VerseView's theme in light mode (lavender when true, parchment when false). Dark uses peacock.
     let isBookmarkedTheme: Bool
-    let indices: [Int]
-    let verseProvider: (Int) -> Verse
-    let onSelect: (Int) -> Void
+    let bookmarks: [Bookmark]
+    let onSelect: (Bookmark) -> Void
     let onClose: () -> Void
     @State private var collapseP: CGFloat = 0.0
     @State private var headerHeight: CGFloat = 84
@@ -75,23 +86,23 @@ struct BookmarkListView: View {
                                 .preference(key: FirstCardMinYKey.self, value: geo.frame(in: .named("bookmarksScroll")).minY)
                         }
                         .frame(height: 1)
-                        ForEach(indices, id: \.self) { idx in
-                            let verse = verseProvider(idx)
+                        ForEach(bookmarks) { bookmark in
                             Button {
-                                onSelect(idx)
+                                onSelect(bookmark)
                             } label: {
                                 VStack(alignment: .leading, spacing: 12) {
                                     // Badge
                                     HStack {
                                         CapsuleBadge(
-                                            text: "\(verse.chapterNumber).\(verse.verseNumber)",
+                                            text: bookmark.title,
+                                            isLesson: bookmark.lesson != nil,
                                             textColor: primaryTextColor,
                                             backgroundColor: badgeBackgroundColor
                                         )
                                         Spacer(minLength: 0)
                                     }
                                     // Verse text
-                                    Text(verse.text)
+                                    Text(bookmark.text)
                                         .font(.custom(Fonts.verseFontName, size: 20))
                                         .foregroundStyle(primaryTextColor)
                                         .multilineTextAlignment(.leading)
@@ -136,18 +147,26 @@ struct BookmarkListView: View {
         // MARK: Badge
         private struct CapsuleBadge: View {
             let text: String
+            let isLesson: Bool
             let textColor: Color
             let backgroundColor: Color
             var body: some View {
-                Text(text)
-                    .font(.custom(Fonts.supportingFontName,size: 15))
-                    .fontWeight(.semibold)
-                    .foregroundStyle(textColor)
-                    .opacity(0.85)
+                HStack(spacing: 6) {
+                    if isLesson {
+                        Image("IconNoBackground").resizable().scaledToFit().frame(width: 20, height: 20)
+                            .accessibilityLabel("Lesson")
+                    }
+                    Text(text)
+                        .font(.custom(Fonts.supportingFontName, size: 15))
+                        .fontWeight(.semibold)
+                        .multilineTextAlignment(.leading)
+                        .foregroundStyle(textColor)
+                        .opacity(0.85)
+                }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .background(
-                        Capsule()
+                        RoundedRectangle(cornerRadius: 16, style: .continuous) // a capsule until a long lesson wraps
                             .fill(backgroundColor)
                     )
             }
@@ -168,16 +187,13 @@ struct BookmarkListView: View {
     }
 
 #Preview("Bookmark List — Sample") {
-    let sampleVerses: [Int: Verse] = [
-        0: Verse(text: "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action.", chapterNumber: 2, verseNumber: 47, bookmarked: true),
-        1: Verse(text: "Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reactions. Do not fear.", chapterNumber: 18, verseNumber: 66, bookmarked: true),
-        2: Verse(text: "Whenever and wherever there is a decline in religious practice, O descendant of Bharata, and a predominant rise of irreligion—at that time I descend Myself.", chapterNumber: 4, verseNumber: 7, bookmarked: true),
-        3: Verse(text: "After many births and deaths, he who is actually in knowledge surrenders unto Me, knowing Me to be the cause of all causes and all that is.", chapterNumber: 7, verseNumber: 19, bookmarked: true)
-    ]
-    return BookmarkListView(
+    BookmarkListView(
         isBookmarkedTheme: true,
-        indices: [0, 1, 2, 3],
-        verseProvider: { sampleVerses[$0] ?? Verse(text: "", chapterNumber: 1, verseNumber: 1) },
+        bookmarks: [
+            Bookmark(verse: 0, lesson: LessonSession(lessonIndex: 0, passage: UnitRange(chapter: 2, start: 47, end: 47)),
+                     title: "Act without attachment to the outcome.", text: "Arjuna is so troubled by what this war may bring that he can't act at all."),
+            Bookmark(verse: 1, title: "2.47", text: "Your right is only to work, but not to its results.")
+        ],
         onSelect: { _ in },
         onClose: {}
     )

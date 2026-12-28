@@ -9,6 +9,8 @@ public enum DefaultsKeys {
     public static let savedVerses = "SavedVerses"
     /// Current bookmark storage: JSON `[{index, ts}]`.
     public static let savedVersesV2 = "SavedVersesV2"
+    /// Saved lesson explanations: JSON of `[SavedLesson]`.
+    public static let savedLessons = "saved_lessons"
     /// Weekly "already shown" history: JSON `[{index, ts}]`.
     public static let weeklyShownHistory = "weekly_shown_history"
     /// Prefix for per-week pick keys (`weekly_pick_<anchorTs>`).

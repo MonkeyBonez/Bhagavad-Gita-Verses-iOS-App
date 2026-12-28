@@ -67,8 +67,16 @@ struct VerseView: View {
                   isExternalCoverPresented: isExternalCoverPresented)
     }
     
+    /// Whether what is on screen is bookmarked: the lesson on its explanation, otherwise the verse.
+    private var isSaved: Bool { pager.isOnExplanation ? isLessonSaved : viewModel.bookmarked }
+
+    private var isLessonSaved: Bool {
+        guard let session, let lesson = LessonCatalog.lesson(at: session.lessonIndex) else { return false }
+        return viewModel.isSaved(lesson, passage: session.passage)
+    }
+
     private var foregroundColor: Color {
-        colorScheme == .light ? AppColors.lightPeacock : viewModel.bookmarked ? AppColors.lavender : AppColors.parchment
+        colorScheme == .light ? AppColors.lightPeacock : isSaved ? AppColors.lavender : AppColors.parchment
     }
     
     private func foregroundColorForQuote(bookmarked: Bool) -> Color {
@@ -104,9 +112,13 @@ struct VerseView: View {
             .contentShape(Rectangle())
     }
     
+    private var shareText: String {
+        pager.isOnExplanation ? session.flatMap(explanation)?.shareText ?? viewModel.shareText : viewModel.shareText
+    }
+
     private var shareButtonView: some View {
         AnimatedTap(content: {
-            ShareLink(item: viewModel.shareText) {
+            ShareLink(item: shareText) {
                 actionIcon(systemName: "square.and.arrow.up")
             }
         }, onTap: { })
@@ -114,14 +126,17 @@ struct VerseView: View {
     
     private var bookmarkButtonView: some View {
         AnimatedTap(content: {
-            actionIcon(systemName: viewModel.bookmarked ? "bookmark.fill" : "bookmark")
+            actionIcon(systemName: isSaved ? "bookmark.fill" : "bookmark")
         }, onTap: {
-            let wasBookmarked = viewModel.bookmarked
-            viewModel.bookmarkTapped()
+            let wasBookmarked = isSaved
+            if pager.isOnExplanation, let session, let lesson = LessonCatalog.lesson(at: session.lessonIndex) {
+                viewModel.lessonBookmarkTapped(lesson, passage: session.passage)
+            } else {
+                viewModel.bookmarkTapped()
+            }
             if !wasBookmarked {
                 // Added a bookmark; skip soft haptic if this is the very first bookmark
-                let bookmarkCount = viewModel.bookmarkedGlobalIndices.count
-                if bookmarkCount > 1 {
+                if viewModel.bookmarkCount > 1 {
                     triggerSoftBookmarkHaptic()
                 }
                 else{
@@ -174,7 +189,7 @@ struct VerseView: View {
             )
         }
         .fullScreenCover(isPresented: $showingEmotionWheel) {
-            EmotionWheelContainerView(isBookmarked: viewModel.bookmarked, onSelect: { request in
+            EmotionWheelContainerView(isBookmarked: isSaved, onSelect: { request in
                 showingEmotionWheel = false
                 runGuidanceSearch(request)
             })
@@ -196,29 +211,40 @@ struct VerseView: View {
                                  })
         }
         .sheet(isPresented: $showingBookmarkList) {
-            BookmarkListView(
-                isBookmarkedTheme: viewModel.bookmarked,
-                indices: viewModel.bookmarkedGlobalIndices,
-                verseProvider: { idx in viewModel.verse(atGlobalIndex: idx) },
-                onSelect: { idx in
-                    showingBookmarkList = false
-                    // Navigate to the tapped bookmark after the sheet dismisses
-                    DispatchQueue.main.async {
-                        let current = viewModel.currentGlobalIndex
-                        if idx != current {
-                            begin(nil)
-                            // Page in the direction of travel
-                            pager.navigate(to: idx, approach: idx > current ? .fromBehind : .fromAhead)
-                        }
-                    }
-                },
-                onClose: { showingBookmarkList = false }
-            )
+            BookmarkListView(isBookmarkedTheme: isSaved, bookmarks: bookmarks, onSelect: { bookmark in
+                showingBookmarkList = false
+                // Navigate to the tapped bookmark after the sheet dismisses
+                DispatchQueue.main.async { open(bookmark) }
+            }, onClose: { showingBookmarkList = false })
             .presentationDetents([.medium, .large])
             .presentationContentInteraction(.scrolls)
         }
     }
     
+    /// In the order of the book, with a lesson just before its first verse.
+    private var bookmarks: [Bookmark] {
+        let lessons = viewModel.savedLessons.compactMap { saved -> Bookmark? in
+            guard let index = LessonCatalog.index(of: saved.lesson),
+                  let explanation = LessonExplanation(lesson: saved.lesson, passage: saved.passage, need: nil) else { return nil }
+            return Bookmark(verse: saved.firstVerse, lesson: LessonSession(lessonIndex: index, passage: saved.passage),
+                            title: saved.lesson, text: explanation.body)
+        }
+        let verses = viewModel.bookmarkedGlobalIndices.map { index in
+            let verse = viewModel.verse(atGlobalIndex: index)
+            return Bookmark(verse: index, title: "\(verse.chapterNumber).\(verse.verseNumber)", text: verse.text)
+        }
+        return (lessons + verses).enumerated().sorted { ($0.element.verse, $0.offset) < ($1.element.verse, $1.offset) }.map(\.element)
+    }
+
+    /// A saved lesson starts at its first verse and ends on its explanation.
+    private func open(_ bookmark: Bookmark) {
+        let current = pager.selectedIndex
+        guard bookmark.lesson != nil || bookmark.verse != current || pager.isOnExplanation else { return }
+        begin(bookmark.lesson)
+        // Page in the direction of travel
+        pager.navigate(to: bookmark.verse, approach: bookmark.verse > current ? .fromBehind : .fromAhead)
+    }
+
     private func triggerSoftBookmarkHaptic() {
         let generator = UIImpactFeedbackGenerator(style: .soft)
         generator.prepare()
@@ -309,7 +335,7 @@ struct VerseView: View {
         if let session, let explanation = explanation(for: session) {
             GeometryReader { geo in
                 let dx = geo.frame(in: .named("scroll")).minX
-                ExplanationPage(explanation: explanation, colors: PageColors(colorScheme, isBookmarked: viewModel.bookmarked),
+                ExplanationPage(explanation: explanation, colors: PageColors(colorScheme, isBookmarked: isLessonSaved),
                                 wheelDiameter: wheelDiameter, numberY: screenHeight * 0.36 - safeAreaTop, onDefine: showDefinition)
                     .modifier(RevealedByWheel(wheel: wheel, session: session))
                     // It stands still while the wheel opens onto it.
@@ -322,7 +348,7 @@ struct VerseView: View {
     }
 
     var background: some View {
-        colorScheme == .light ? (viewModel.bookmarked ? AppColors.lavender.linearGradient : AppColors.parchment.linearGradient) : AppColors.peacockBackground
+        colorScheme == .light ? (isSaved ? AppColors.lavender.linearGradient : AppColors.parchment.linearGradient) : AppColors.peacockBackground
     }
     
     var body: some View {
@@ -619,13 +645,13 @@ extension VerseView {
         VStack {
             if !definesAtTop || definition == nil { Spacer() }
             if let definition {
-                DefinitionCard(term: definition, isBookmarked: viewModel.bookmarked, edge: definesAtTop ? .top : .bottom) {
+                DefinitionCard(term: definition, isBookmarked: isSaved, edge: definesAtTop ? .top : .bottom) {
                     withAnimation(.easeOut(duration: 0.2)) { self.definition = nil }
                 }
                 if definesAtTop { Spacer() }
             } else if !definitionHintSeen, !isExternalCoverPresented, !pager.isAnimating, !pager.isOnExplanation,
                       !marks(forVerse: pager.selectedIndex).isEmpty {
-                DefinitionHint(isBookmarked: viewModel.bookmarked) { withAnimation { definitionHintSeen = true } }
+                DefinitionHint(isBookmarked: isSaved) { withAnimation { definitionHintSeen = true } }
             }
         }
         .padding(.horizontal, 20)
