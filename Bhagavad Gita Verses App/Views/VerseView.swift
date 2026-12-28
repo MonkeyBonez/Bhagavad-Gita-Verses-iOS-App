@@ -17,6 +17,8 @@ struct VerseView: View {
     @State private var showGuidanceSheet: Bool = false
     @State private var showingEmotionWheel: Bool = false
     @State private var showingColorPicker: Bool = false
+    /// The color screen's "Something else" goes to the wheel, once the first cover is gone.
+    @State private var wheelAfterColorPicker: Bool = false
     @State private var showingBookmarkList: Bool = false
     /// The lesson being read. Only the weekly verse and guidance start one, so only they end in an explanation.
     @State private var session: LessonSession?
@@ -165,13 +167,20 @@ struct VerseView: View {
                 runGuidanceSearch(request)
             })
         }
-        .fullScreenCover(isPresented: $showingColorPicker) {
-            ColorPickerSheetView(initialColor: colorScheme == .light ? AppColors.lightPeacock : AppColors.lavender,
-                                 onPick: { _ in showingColorPicker = false },
-                                 onClose: { showingColorPicker = false },
+        .fullScreenCover(isPresented: $showingColorPicker, onDismiss: {
+            if wheelAfterColorPicker {
+                wheelAfterColorPicker = false
+                showingEmotionWheel = true
+            }
+        }) {
+            ColorPickerSheetView(onClose: { showingColorPicker = false },
                                  onSubmit: { request in
                                      showingColorPicker = false
                                      runGuidanceSearch(request)
+                                 },
+                                 onSomethingElse: {
+                                     wheelAfterColorPicker = true
+                                     showingColorPicker = false
                                  })
         }
         .sheet(isPresented: $showingBookmarkList) {
@@ -334,6 +343,11 @@ struct VerseView: View {
                 if old == .interacting || phase == .interacting { lastDrag = Date() }
                 scrollPhase = phase
                 guard !pager.isAnimating, session != nil else { return }
+                if wheel.isLanding {
+                    guard phase == .interacting else { return }
+                    wheel.stopLanding()
+                    wheel.arrive()
+                }
                 if phase == .idle {
                     readerSettled()
                 } else {
@@ -391,6 +405,11 @@ struct VerseView: View {
         .onChange(of: viewModel.quote) { _, _ in
             if !pager.isAnimating { pager.jump(to: viewModel.currentGlobalIndex) }
         }
+        .onChange(of: wheel.landings) { _, _ in
+            wheel.arrive()
+            if let session, !pager.isOnExplanation, session.verses.contains(pager.selectedIndex) { wheel.show(over: 0.5) }
+            readerSettled()
+        }
         // Run intro animation when we arrive at verse-of-day via deeplink or cold start
         .onChange(of: viewModel.animateFromEndToken) { _, _ in
             if isExternalCoverPresented {
@@ -409,8 +428,7 @@ struct VerseView: View {
         .onAppear {
             pager.onSettle = { [viewModel, wheel] in
                 viewModel.setCurrentByGlobalIndex($0)
-                wheel.arrive()
-                wheel.showBriefly()
+                wheel.land()
             }
             // Skip intro when an external cover (onboarding) is active
             if !isExternalCoverPresented {
@@ -545,8 +563,8 @@ extension VerseView {
         showGuidanceSheet = false
         let origin = pager.selectedIndex
         definition = nil
-        // Faint pages turn until the search is done, then slow down onto its verse
-        pager.flipUntilNavigated(reduceMotion: reduceMotion)
+        // Pages away and out of sight until the search is done, then back in onto its verse
+        pager.leave(reduceMotion: reduceMotion)
         begin(nil)
         Task {
             if let match = await guidance.find(request) {

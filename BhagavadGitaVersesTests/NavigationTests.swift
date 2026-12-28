@@ -56,24 +56,30 @@ struct VersePagerTests {
         #expect(pager.selectedIndex == 300 && pager.scrollPosition == 300)
     }
 
-    /// Pages keep turning, faintly, for as long as a search takes, even past the start of the book.
-    @Test func keepsFlippingUntilTheVerseIsKnown() async throws {
-        let pager = VersePager(verseCount: 701, index: 1)
-        pager.flipUntilNavigated()
+    /// However long a search takes, the pages stay out of sight until its verse is known.
+    @Test(arguments: [1, 100]) func staysHiddenUntilTheVerseIsKnown(from start: Int) async throws {
+        let pager = VersePager(verseCount: 701, index: start)
+        pager.leave()
         try await Task.sleep(for: .seconds(1.5))
-        let before = pager.scrollPosition
-        try await Task.sleep(for: .seconds(0.7))
-        #expect(pager.isAnimating && pager.scrollPosition != before)
-        #expect(pager.opacity > 0 && pager.opacity < 0.5)
+        #expect(pager.isAnimating && pager.opacity == 0 && pager.scrollPosition != start)
         pager.navigate(to: 300)
         try await waitUntilIdle(pager)
         #expect(pager.selectedIndex == 300 && pager.scrollPosition == 300 && pager.opacity == 1)
     }
 
+    @Test func reduceMotionOnlyFades() async throws {
+        let pager = VersePager(verseCount: 701, index: 100)
+        pager.leave(reduceMotion: true)
+        try await Task.sleep(for: .seconds(1.2))
+        #expect(pager.opacity == 0 && pager.scrollPosition == 100)
+        pager.navigate(to: 300)
+        #expect(!pager.isAnimating && pager.selectedIndex == 300 && pager.opacity == 1)
+    }
+
     /// Paging away fades out, so whatever follows must bring the verse back, even at the ends.
     @Test(arguments: [0, 50, 700]) func pageIsVisibleAfterAwayThenNavigate(target: Int) async throws {
         let pager = VersePager(verseCount: 701, index: 100)
-        pager.flipUntilNavigated()
+        pager.leave()
         pager.navigate(to: target)
         try await waitUntilIdle(pager)
         #expect(pager.selectedIndex == target)

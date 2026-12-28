@@ -57,7 +57,7 @@
 		33FF16CC2D28FA83006E9888 /* QuoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33FF16CB2D28FA67006E9888 /* QuoteModel.swift */; };
 		33FF16D02D28FD5C006E9888 /* QuoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33FF16CB2D28FA67006E9888 /* QuoteModel.swift */; };
 		3619F1202E65344000128BB8 /* ColorPickerSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3619F11F2E65344000128BB8 /* ColorPickerSheetView.swift */; };
-		3619F1222E6534FF00128BB8 /* ColorEmotionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3619F1212E6534FF00128BB8 /* ColorEmotionEngine.swift */; };
+		3619F1222E6534FF00128BB8 /* FeelingPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3619F1212E6534FF00128BB8 /* FeelingPalette.swift */; };
 		362F6F7F2E63C756004E22BF /* JournalSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 362F6F7E2E63C756004E22BF /* JournalSheetView.swift */; };
 		362F6F932E63CB42004E22BF /* ActionIconButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 362F6F902E63CB42004E22BF /* ActionIconButton.swift */; };
 		362F6F9D2E63DF5C004E22BF /* feelings_wheel.json in Resources */ = {isa = PBXBuildFile; fileRef = 362F6F9C2E63DF5C004E22BF /* feelings_wheel.json */; };
@@ -126,7 +126,7 @@
 		5F44576A1754073830D24F2E /* LessonCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023AF1648B17E84EC0E7E86D /* LessonCatalogTests.swift */; };
 		761A6D7CB51918BB3CCCC267 /* LessonCorpusMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C23A808DB5DE1DEACB63242 /* LessonCorpusMigration.swift */; };
 		76F36E0C1C75F2F4B7669D41 /* Glossary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B996FC4BB16F9A375C29AF /* Glossary.swift */; };
-		7E1DE8C1B53DAAD38BC2622F /* ColorEmotionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD504A3F788CD75E2DCB65CD /* ColorEmotionEngineTests.swift */; };
+		7E1DE8C1B53DAAD38BC2622F /* FeelingPaletteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD504A3F788CD75E2DCB65CD /* FeelingPaletteTests.swift */; };
 		939EA6C0E51551BF68142FBF /* LessonReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD376FEFAF2F20325C9F8D0 /* LessonReadingTests.swift */; };
 		A088CBB7E75F142900F6A677 /* AppGroupMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB58CAB6B0F96D7475D133BA /* AppGroupMigrationTests.swift */; };
 		A34EB3594A2DE9D4D404C8FA /* BookmarkedVersesModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E09A99A31F1B02D8F6C7D70 /* BookmarkedVersesModelTests.swift */; };
@@ -247,7 +247,7 @@
 		33DB9A6A2DF6BD0F00DB8935 /* HomescreenLessonWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomescreenLessonWidget.swift; sourceTree = "<group>"; };
 		33FF16CB2D28FA67006E9888 /* QuoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteModel.swift; sourceTree = "<group>"; };
 		3619F11F2E65344000128BB8 /* ColorPickerSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerSheetView.swift; sourceTree = "<group>"; };
-		3619F1212E6534FF00128BB8 /* ColorEmotionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorEmotionEngine.swift; sourceTree = "<group>"; };
+		3619F1212E6534FF00128BB8 /* FeelingPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeelingPalette.swift; sourceTree = "<group>"; };
 		362F6F7E2E63C756004E22BF /* JournalSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalSheetView.swift; sourceTree = "<group>"; };
 		362F6F902E63CB42004E22BF /* ActionIconButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionIconButton.swift; sourceTree = "<group>"; };
 		362F6F9C2E63DF5C004E22BF /* feelings_wheel.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = feelings_wheel.json; sourceTree = "<group>"; };
@@ -319,7 +319,7 @@
 		DEFA170000000000000000F1 /* DefaultsKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultsKeys.swift; sourceTree = "<group>"; };
 		E779D3EB867FD153CE5CABC0 /* VersePager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VersePager.swift; sourceTree = "<group>"; };
 		F53B54D91EC01718F7975DF1 /* GitaPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitaPage.swift; sourceTree = "<group>"; };
-		FD504A3F788CD75E2DCB65CD /* ColorEmotionEngineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ColorEmotionEngineTests.swift; sourceTree = "<group>"; };
+		FD504A3F788CD75E2DCB65CD /* FeelingPaletteTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FeelingPaletteTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -401,7 +401,7 @@
 			isa = PBXGroup;
 			children = (
 				DB58CAB6B0F96D7475D133BA /* AppGroupMigrationTests.swift */,
-				FD504A3F788CD75E2DCB65CD /* ColorEmotionEngineTests.swift */,
+				FD504A3F788CD75E2DCB65CD /* FeelingPaletteTests.swift */,
 				A8B6674DDF8805048C02DDD0 /* WeeklyPickSyncTests.swift */,
 				AD9B2B3ED2E6E2676EB63B99 /* WeeklyNotificationPlanTests.swift */,
 				023AF1648B17E84EC0E7E86D /* LessonCatalogTests.swift */,
@@ -603,7 +603,7 @@
 			isa = PBXGroup;
 			children = (
 				362F6FAC2E63E99B004E22BF /* EmotionWheelModel.swift */,
-				3619F1212E6534FF00128BB8 /* ColorEmotionEngine.swift */,
+				3619F1212E6534FF00128BB8 /* FeelingPalette.swift */,
 				E779D3EB867FD153CE5CABC0 /* VersePager.swift */,
 				9C1FD9C8BF29028D99C300AB /* GuidanceSearch.swift */,
 				18B996FC4BB16F9A375C29AF /* Glossary.swift */,
@@ -968,7 +968,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A088CBB7E75F142900F6A677 /* AppGroupMigrationTests.swift in Sources */,
-				7E1DE8C1B53DAAD38BC2622F /* ColorEmotionEngineTests.swift in Sources */,
+				7E1DE8C1B53DAAD38BC2622F /* FeelingPaletteTests.swift in Sources */,
 				B3117FC2E9CAFF6B2A1EA2E4 /* WeeklyPickSyncTests.swift in Sources */,
 				12F54EAD61B2BAA1F242B056 /* WeeklyNotificationPlanTests.swift in Sources */,
 				5F44576A1754073830D24F2E /* LessonCatalogTests.swift in Sources */,
@@ -1003,7 +1003,7 @@
 				36350FF52E6A5ED900CA994F /* HomeScreenWidgetOnboarding.swift in Sources */,
 				362F6F7F2E63C756004E22BF /* JournalSheetView.swift in Sources */,
 				36E7D9E92E68310500EE6990 /* WeeklyNotificationScheduler.swift in Sources */,
-				3619F1222E6534FF00128BB8 /* ColorEmotionEngine.swift in Sources */,
+				3619F1222E6534FF00128BB8 /* FeelingPalette.swift in Sources */,
 				33B4A9F52D2DF2A700AE1044 /* VersesReader.swift in Sources */,
 				36306EDA2E68FB1F00CFBD1D /* PhoneHomeScreenSketchView.swift in Sources */,
 				334762D02D4F5A3C0078FCB4 /* BhagavadGitaApp.swift in Sources */,

@@ -13,10 +13,45 @@ final class LessonWheel {
     /// When the lesson's first verse arrived, which fills the first step.
     private(set) var arrivedAt: Date?
     @ObservationIgnored private var fade: Task<Void, Never>?
+    /// How long it takes to appear: slowly on a page the app opened, quickly under the reader's finger.
+    private(set) var fadeInTime = 0.15
+    /// Goes up each time the pager comes to rest on a verse the app opened.
+    private(set) var landings = 0
+    /// The app is still on its way to a verse, so the wheel stays hidden. True from `reset`, before
+    /// the pages even start to move, until they stop or the reader starts swiping.
+    @ObservationIgnored private(set) var isLanding = false
+    @ObservationIgnored private var landing: Task<Void, Never>?
 
-    func show() {
+    func show(over time: Double = 0.15) {
         fade?.cancel()
-        if !isVisible { isVisible = true }
+        if !isVisible {
+            fadeInTime = time
+            isVisible = true
+        }
+    }
+
+    /// Waits until the pages have really stopped. The pager goes by a timer, which at launch runs
+    /// out while they are still moving.
+    func land() {
+        landing?.cancel()
+        isLanding = true
+        landing = Task {
+            var last = position, still = 0
+            while still < 5 {
+                try? await Task.sleep(for: .milliseconds(50))
+                if Task.isCancelled { return }
+                still = position == last && abs(position - position.rounded()) < 0.01 ? still + 1 : 0
+                last = position
+            }
+            isLanding = false
+            landings += 1
+        }
+    }
+
+    /// The reader started swiping first.
+    func stopLanding() {
+        landing?.cancel()
+        isLanding = false
     }
 
     /// Shows the wheel, then lets it fade once the reader has had a moment to see it.
@@ -33,9 +68,13 @@ final class LessonWheel {
         isVisible = false
     }
 
-    /// A new lesson: empty until its first verse arrives, and closed.
+    /// A new lesson: gone at once, empty until its first verse arrives, and closed.
     func reset() {
-        hide()
+        landing?.cancel()
+        isLanding = true
+        var now = Transaction()
+        now.disablesAnimations = true
+        withTransaction(now) { hide() }
         arrivedAt = nil
         setOpening(0)
     }
@@ -216,7 +255,7 @@ struct LessonWheelView: View {
         .ignoresSafeArea()
         .opacity(session.presence(at: wheel.position))
         .opacity(wheel.isVisible ? 1 : 0)
-        .animation(.easeInOut(duration: wheel.isVisible ? 0.15 : 0.8), value: wheel.isVisible)
+        .animation(.easeInOut(duration: wheel.isVisible ? wheel.fadeInTime : 0.8), value: wheel.isVisible)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .task(id: wheel.arrivedAt) {

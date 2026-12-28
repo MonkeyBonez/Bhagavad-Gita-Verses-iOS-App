@@ -115,6 +115,26 @@ struct LessonSessionTests {
         #expect(s.presence(at: 14.25) == 0.5 && s.presence(at: 15) == 0 && s.presence(at: 9) == 0)
     }
 
+    /// At launch the pages can still be moving when the pager says it has arrived.
+    @MainActor @Test func wheelWaitsForThePagesToStop() async throws {
+        let wheel = LessonWheel()
+        wheel.reset()
+        #expect(wheel.isLanding)
+        wheel.position = 5
+        wheel.land()
+        for step in 1...10 {
+            wheel.position = 5 - Double(step) / 2.5
+            try await Task.sleep(for: .milliseconds(40))
+            #expect(wheel.isLanding && wheel.landings == 0 && !wheel.isVisible)
+        }
+        for _ in 0..<100 where wheel.isLanding { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(!wheel.isLanding && wheel.landings == 1)
+        wheel.land()
+        wheel.stopLanding()
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(wheel.landings == 1)
+    }
+
     @Test func wheelIsSmallUpToTheIPhone16AndMediumAbove() {
         #expect([667, 812, 844, 852].allSatisfy { LessonWheel.diameter(screenHeight: $0) == 96 })
         #expect([874, 896, 932].allSatisfy { LessonWheel.diameter(screenHeight: $0) == 130 })
@@ -238,12 +258,6 @@ struct FeelingLessonsTests {
         #expect(map.wheel.count == feelings)
     }
 
-    @Test func everyPickableColorEmotionHasLessons() {
-        for key in ColorEmotionEngine().evaluate(color: .blue).probs.keys {
-            #expect(!FeelingLessons.shared.lessons(for: .color(key)).isEmpty, "\(key)")
-        }
-    }
-
     /// Pins the indices to the lessons they were picked as.
     @Test func violatedOpensOnStandingUpForWhatIsRight() throws {
         let first = try #require(FeelingLessons.shared.lessons(for: .feeling(root: "Mad", mid: "Hateful", leaf: "Violated")).first)
@@ -325,8 +339,7 @@ struct GuidanceNeedSorterTests {
     }
 
     @Test func everyPickableColorEmotionHasANeed() {
-        for key in ["anger", "anxious", "fear", "jealousy", "envy", "sad", "tired", "boredom", "shame", "disgust", "calm",
-                    "relaxed", "content", "gratitude", "hope", "joy", "amusement", "love", "awe", "pride", "nostalgia", "excitement"] {
+        for key in FeelingPalette.colors.flatMap(\.feelings) {
             #expect(GuidanceNeedSorter.need(emotion: key) != nil, "\(key)")
         }
     }

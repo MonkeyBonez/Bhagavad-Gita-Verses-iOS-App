@@ -27,11 +27,11 @@ final class VersePager {
 
     private static let duration: Double = 0.8
     private static let extraOpacityDuration: Double = 0.1
-    /// Searching: how faint the turning pages are, and how long each takes.
-    private static let flippingOpacity: CGFloat = 0.2
-    private static let flipDuration: Double = 0.3
-    private static let minimumFlips = 3
-    private static let slowLandingDuration: Double = 1.6
+    private static let pagesAway = 7
+    /// Paged away and faded out, with nowhere to go yet. `isAnimating` stays true.
+    @ObservationIgnored private var isWaiting = false
+    /// Reduce Motion: `leave` and the way back fade without paging.
+    @ObservationIgnored private var fadesOnly = false
 
     enum Approach {
         /// Start a few pages past the target and page back to it (the launch animation).
@@ -83,61 +83,51 @@ final class VersePager {
     /// Goes to a verse now, or as soon as the running transition ends. Links and search results
     /// can arrive mid-transition and must not be dropped.
     func navigate(to target: Int, approach: Approach = .fromAhead) {
-        if isAnimating {
+        if isWaiting {
+            isWaiting = false
+            comeBack(to: target, approach: approach)
+        } else if isAnimating {
             pendingTarget = target
         } else {
             animate(to: target, approach: approach)
         }
     }
 
-    /// Keeps turning faint pages while a verse is being looked for, however long that takes. The next
-    /// `navigate(to:)` ends it: the pages fade out, then fade back in slowing down onto the verse.
-    func flipUntilNavigated(reduceMotion: Bool = false) {
-        guard verseCount > 1, !isAnimating else { return }
+    /// Pages away faster and faster while fading out, then stays hidden until the next
+    /// `navigate(to:)`, which pages onto its verse while fading back in.
+    func leave(reduceMotion: Bool = false) {
+        guard verseCount > 0, !isAnimating else { return }
         leaveExplanation()
         isAnimating = true
-        withAnimation(.easeInOut(duration: 0.5)) { opacity = Self.flippingOpacity }
-        Task {
-            var page = selectedIndex
-            var turned = 0
-            // A few pages at least, so a quick answer doesn't look like a glitch.
-            while pendingTarget == nil || turned < Self.minimumFlips {
-                page = await flip(from: page, reduceMotion: reduceMotion)
-                turned += 1
+        fadesOnly = reduceMotion
+        let away = selectedIndex >= Self.pagesAway ? selectedIndex - Self.pagesAway : min(selectedIndex + Self.pagesAway, verseCount - 1)
+        // Its own transaction, so the scroll starts from the verse
+        DispatchQueue.main.async {
+            withAnimation(.easeIn(duration: Self.duration)) {
+                self.opacity = 0
+                if !reduceMotion { self.scrollPosition = away }
             }
-            withAnimation(.easeOut(duration: Self.flipDuration * 2)) { opacity = 0 }
-            for _ in 0..<2 { page = await flip(from: page, reduceMotion: reduceMotion) }
-            guard let target = pendingTarget else { return }
-            pendingTarget = nil
-            isAnimating = false
-            if reduceMotion {
-                jump(to: target)
-                withAnimation(.easeInOut(duration: Self.duration)) { opacity = 1 }
-                onSettle(target)
-            } else {
-                animate(to: target, approach: .fromAhead, slowly: true)
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.duration) {
+                if let target = self.pendingTarget {
+                    self.pendingTarget = nil
+                    self.comeBack(to: target, approach: .fromAhead)
+                } else {
+                    self.isWaiting = true
+                }
             }
         }
     }
 
-    /// Turns one page back, going round to the end of the book from its start.
-    private func flip(from page: Int, reduceMotion: Bool) async -> Int {
-        var page = page
-        if !reduceMotion {
-            if page == 0 {
-                page = verseCount - 1
-                scrollPosition = page
-                try? await Task.sleep(for: .milliseconds(50))
-            }
-            page -= 1
-            withAnimation(.linear(duration: Self.flipDuration)) { scrollPosition = page }
-        }
-        try? await Task.sleep(for: .seconds(Self.flipDuration))
-        return page
+    private func comeBack(to target: Int, approach: Approach) {
+        isAnimating = false
+        guard fadesOnly else { return animate(to: target, approach: approach) }
+        jump(to: target)
+        withAnimation(.easeInOut(duration: Self.duration)) { opacity = 1 }
+        onSettle(target)
     }
 
-    private func animate(to target: Int, approach: Approach, slowly: Bool = false) {
-        let duration = slowly ? Self.slowLandingDuration : Self.duration
+    private func animate(to target: Int, approach: Approach) {
+        let duration = Self.duration
         guard verseCount > 0 else { return }
         let pages = 5
         let start = approach == .fromAhead ? min(target + pages, verseCount - 1) : max(target - pages, 0)
@@ -157,7 +147,7 @@ final class VersePager {
             withTransaction(txn) { self.scrollPosition = start }
             // Phase 2: animate back to it
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                withAnimation(slowly ? .timingCurve(0.15, 0.6, 0.2, 1, duration: duration) : .spring(duration: duration, bounce: 0.15)) {
+                withAnimation(.spring(duration: duration, bounce: 0.15)) {
                     self.scrollPosition = target
                 }
                 withAnimation(.easeInOut(duration: duration + Self.extraOpacityDuration)) {

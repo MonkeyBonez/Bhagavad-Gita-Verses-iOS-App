@@ -9,22 +9,21 @@ import FoundationModels
 enum GuidanceNeedSorter {
     /// Emotion labels (wheel middle and outer rings, color picker) → need.
     private static let emotions: [(GuidanceNeed, [String])] = [
-        (.worry, ["anxious", "worried", "frightened", "scared", "fear", "vulnerable", "fragile"]),
-        (.grief, ["grief", "agonized", "nostalgia"]),
+        (.worry, ["anxious", "worried", "frightened", "scared", "afraid", "vulnerable", "fragile"]),
+        (.grief, ["grief", "agonized"]),
         (.low, ["sad", "depressed", "empty", "despair", "despaired", "powerless", "numb"]),
-        (.anger, ["mad", "anger", "angry", "critical", "frustrated", "annoyed", "bitter", "aggressive",
-                  "hostile", "furious", "hateful", "rage", "violated", "jealous", "hurt", "let down", "disappointed", "victimized",
-                  "disgust", "jealousy", "envy"]),
-        (.conflict, ["judging", "judgmental"]),
+        (.anger, ["mad", "angry", "critical", "frustrated", "annoyed", "bitter", "aggressive",
+                  "hostile", "furious", "hateful", "rage", "violated", "jealous", "hurt", "let down", "disappointed", "victimized"]),
+        (.conflict, ["judging", "judgmental", "disgusted"]),
         (.guilt, ["guilty", "remorse"]),
-        (.worth, ["ashamed", "shame", "inferior", "inadequate", "insecure", "embarrassed", "foolish", "self-conscious", "weak",
+        (.worth, ["ashamed", "shy", "inferior", "inadequate", "insecure", "embarrassed", "foolish", "self-conscious", "weak",
                   "submissive", "insignificant", "small", "bashful", "discouraged"]),
         (.tired, ["overwhelmed", "swamped", "helpless", "tired"]),
         (.lost, ["skeptical", "confused", "bewildered", "lost"]),
         (.alone, ["lonely", "isolated", "abandoned", "rejected", "distant", "withdrawn"]),
-        (.restless, ["boredom"]),
-        (.good, ["joyful", "powerful", "peaceful", "joy", "content", "love", "calm", "relaxed", "gratitude", "hope", "amusement", "awe",
-                 "pride", "excitement"]),
+        (.restless, ["bored"]),
+        (.good, ["joyful", "powerful", "peaceful", "happy", "content", "loving", "calm", "hopeful", "playful", "proud",
+                 "excited", "strong"]),
     ]
 
     private static let words: [(GuidanceNeed, [String])] = [
