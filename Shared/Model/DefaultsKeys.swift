@@ -26,6 +26,8 @@ public enum DefaultsKeys {
     public static let legacyNotifMigratedV2 = "notif_migrated_v2"
     /// Whether onboarding has been completed. Stored as `Bool`; absent = not completed.
     public static let onboardingCompleted = "onboarding_completed_v1"
+    /// Whether the one-time page about the 4.0 update was seen, or never needed. Stored as `Bool`.
+    public static let updatePageSeenV4 = "update_page_seen_v4"
     /// Timestamp of the last widget-timeline refresh anchor.
     public static let lastWidgetRefreshAnchorTs = "last_widget_refresh_anchor_ts"
     /// One-shot flag for the (broken, superseded) v1 App Group migration.

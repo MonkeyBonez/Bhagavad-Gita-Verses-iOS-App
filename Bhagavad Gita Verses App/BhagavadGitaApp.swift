@@ -75,14 +75,23 @@ struct BhagavadGitaApp: App {
 // MARK: - RootContent with onboarding gate
 private struct RootContent: View {
     @State var quoteModel: QuoteModel
-    @State private var showOnboarding: Bool = !SharedDefaults.defaults.bool(forKey: DefaultsKeys.onboardingCompleted)
+    private let launchPage: OnboardingState.LaunchPage?
+    @State private var showLaunchPage: Bool
+
+    init(quoteModel: QuoteModel) {
+        _quoteModel = State(initialValue: quoteModel)
+        let page = OnboardingState.launchPage()
+        launchPage = page
+        _showLaunchPage = State(initialValue: page != nil)
+    }
+
     var body: some View {
-        VerseView(dailyQuoteModel: quoteModel, isExternalCoverPresented: $showOnboarding)
-            .fullScreenCover(isPresented: $showOnboarding, onDismiss: {
+        VerseView(dailyQuoteModel: quoteModel, isExternalCoverPresented: $showLaunchPage)
+            .fullScreenCover(isPresented: $showLaunchPage, onDismiss: {
                 // Reconcile after onboarding (no-op if notifications weren't enabled)
                 WeeklyNotificationScheduler.reconcileOnAppOpen()
             }) {
-                OnboardingView()
+                if launchPage == .update { UpdatePage() } else { OnboardingView() }
             }
     }
 }
