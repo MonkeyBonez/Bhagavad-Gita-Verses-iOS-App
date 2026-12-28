@@ -2,8 +2,10 @@ import SwiftUI
 
 /// The first lesson everyone gets, for the drawings.
 private let sampleLesson = "Act without attachment to the outcome."
+/// The start of its verse, which is what the wide widget shows.
+private let sampleVerse = "Your right is only to work, but not to its results…"
 
-enum WidgetPlace: String, CaseIterable { case home = "Home Screen", lock = "Lock Screen" }
+enum WidgetPlace: String, CaseIterable { case lock = "Lock Screen", home = "Home Screen" }
 
 /// The app's onboarding colors.
 struct Paper {
@@ -44,17 +46,29 @@ struct PlacePicker: View {
 
 // MARK: - How to add it
 
-/// All the steps on one screen, acted out above in a loop.
+/// The steps, acted out one at a time. They play by themselves, and Next or a dot moves on sooner.
+/// It ends on the finished widget.
 struct WidgetHowTo: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dismiss) private var dismiss
-    @State var place: WidgetPlace
-    @State private var step = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State var place = WidgetPlace.lock
+    @State private var frame = 0
+    @State private var finishedAt = Date.distantPast
+    /// Changes whenever the reader moves, so that the wait for the next frame starts over.
+    @State private var moves = 0
 
-    private var instructions: [(text: String, steps: ClosedRange<Int>)] {
+    private var instructions: [(text: String, frames: ClosedRange<Int>)] {
         switch place {
         case .home:
-            return [("Go to your Home Screen and hold the Sattvic icon.", 0...1), ("Tap the small widget symbol.", 2...3)]
+            let edit: String, done: String
+            if #available(iOS 27.0, *) {
+                (edit, done) = ("Tap the paintbrush, then Add Widget.", "Tap the checkmark.")
+            } else {
+                (edit, done) = ("Tap Edit, then Add Widget.", "Tap Done.")
+            }
+            return [("Swipe up to leave Sattvic.", 0...1), ("Hold an empty spot on your Home Screen.", 2...2), (edit, 3...4),
+                    ("Find Sattvic, choose a widget and tap Add Widget.", 5...5), (done, 6...6)]
         case .lock:
             let customize: String
             if #available(iOS 26.0, *) { customize = "Tap Customize." } else { customize = "Tap Customize, then your Lock Screen." }
@@ -63,56 +77,51 @@ struct WidgetHowTo: View {
         }
     }
 
+    /// The step being shown, or the number of steps once they are done.
+    private var current: Int { instructions.firstIndex { $0.frames.contains(frame) } ?? instructions.count }
+
+    private var caption: String {
+        if !isFinished { return instructions[current].text }
+        return place == .home ? "Now it’s on your Home Screen." : "Now it’s on your Lock Screen."
+    }
+
+    private var isFinished: Bool { frame == PhonePicture.finished(place) }
+
     var body: some View {
         let paper = Paper(scheme)
-        VStack(spacing: 18) {
+        VStack(spacing: 14) {
             Text("Add the widget")
                 .font(.custom(Fonts.verseFontName, size: 28))
                 .fontWeight(.semibold)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.top, 28)
             PlacePicker(place: $place).padding(.horizontal, 40)
-            Group {
-                if place == .home {
-                    // Everything happens at the top, so the phone comes closer and its bottom is cut off.
-                    Color.clear
-                        .overlay(alignment: .top) { PhonePicture(place: .home, step: step).frame(width: 320, height: 320 * 19.5 / 9).padding(.top, 2) }
-                        .clipped()
-                } else {
-                    PhonePicture(place: .lock, step: step).aspectRatio(9 / 19.5, contentMode: .fit).frame(maxHeight: .infinity)
-                }
-            }
-            .transition(Self.swap)
-            .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 10) {
+            Text(caption)
+                .font(.system(size: 19, weight: .semibold))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 300, minHeight: 50)
+                .id(caption)
+                .transition(Self.swap)
+            PhonePicture(place: place, step: frame)
+                .aspectRatio(9 / 19.5, contentMode: .fit)
+                .frame(maxHeight: .infinity)
+                .id(place)
+                .transition(Self.swap)
+                .accessibilityHidden(true)
+            HStack(spacing: 0) {
                 ForEach(instructions.indices, id: \.self) { i in
-                    let isNow = instructions[i].steps.contains(step)
-                    HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text("\(i + 1)")
-                            .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(isNow ? paper.page : paper.ink)
-                            .frame(width: 26, height: 26)
-                            .background(Circle().fill(paper.ink.opacity(isNow ? 1 : 0.12)))
-                        Text(instructions[i].text)
-                            .font(.system(size: 17, weight: .medium))
-                            .fixedSize(horizontal: false, vertical: true)
+                    Button { move(to: instructions[i].frames.lowerBound) } label: {
+                        Capsule()
+                            .fill(paper.ink.opacity(i <= current ? 1 : 0.25))
+                            .frame(width: i == current ? 22 : 8, height: 8)
+                            .frame(minWidth: 32, minHeight: 32)
+                            .contentShape(Rectangle())
                     }
-                    .opacity(isNow || step == PhonePicture.finished(place) ? 1 : 0.6)
-                    .accessibilityElement(children: .combine)
-                }
-                if place == .home {
-                    Text("The icon turns into the week’s lesson. Tapping it still opens Sattvic.")
-                        .font(.system(size: 15))
-                        .opacity(0.75)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 2)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Step \(i + 1): \(instructions[i].text)")
                 }
             }
-            .id(place)
-            .transition(Self.swap)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 32)
-            Button("Got it") { dismiss() }
+            Button(isFinished ? "Got it" : "Next", action: next)
                 .buttonStyle(PrimaryButtonStyle(accent: paper.ink, foreground: paper.page, fullWidth: true))
                 .padding(.horizontal, 20)
                 .padding(.bottom, 12)
@@ -120,20 +129,43 @@ struct WidgetHowTo: View {
         .foregroundStyle(paper.ink)
         .background(paper.background.ignoresSafeArea())
         .presentationDragIndicator(.visible)
-        .task(id: place) { await play() }
+        .onChange(of: place) { frame = 0; moves += 1 }
+        .task(id: moves) { await play() }
     }
 
     /// The old steps are gone before the new ones come in, so the two never overlap.
     private static let swap = AnyTransition.asymmetric(insertion: .opacity.animation(.easeIn(duration: 0.2).delay(0.15)),
                                                        removal: .opacity.animation(.easeOut(duration: 0.12)))
 
+    private func next() {
+        if isFinished {
+            // It may have finished by itself just as the finger came down for Next.
+            if Date().timeIntervalSince(finishedAt) > 0.7 { dismiss() }
+        } else {
+            let following = instructions.first { $0.frames.lowerBound > frame }?.frames.lowerBound
+            move(to: following ?? PhonePicture.finished(place))
+        }
+    }
+
+    private func move(to new: Int) {
+        show(new)
+        finishedAt = .distantPast // they asked for it, so the button can close at once
+        moves += 1
+    }
+
+    private func show(_ new: Int) {
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.5)) { frame = new }
+    }
+
     private func play() async {
-        step = 0
-        while !Task.isCancelled {
-            let last = PhonePicture.finished(place)
-            let seconds = step == last ? 3.0 : place == .home ? [1.0, 1.4, 1.5, 0.9][step] : 1.9
-            guard (try? await Task.sleep(for: .seconds(seconds))) != nil else { return }
-            withAnimation(.smooth(duration: 0.45)) { step = step == last ? 0 : step + 1 }
+        while !isFinished {
+            // The swipe and the tap on the first button lead straight into what they open.
+            let isBrief = place == .home && [0, 1, 3].contains(frame)
+            guard (try? await Task.sleep(for: .seconds(isBrief ? 1.3 : 2.4))) != nil else { return }
+            // Without motion, a step still shows what it leads to, but moving on is up to the reader.
+            if reduceMotion, !instructions.contains(where: { $0.frames.contains(frame) && $0.frames.contains(frame + 1) }) { return }
+            show(frame + 1)
+            if isFinished { finishedAt = Date() }
         }
     }
 }
@@ -145,7 +177,7 @@ struct PhonePicture: View {
     let place: WidgetPlace
     let step: Int
 
-    static func finished(_ place: WidgetPlace) -> Int { place == .home ? 4 : 5 }
+    static func finished(_ place: WidgetPlace) -> Int { place == .home ? 7 : 5 }
 
     var body: some View {
         GeometryReader { geo in
@@ -162,84 +194,124 @@ struct PhonePicture: View {
         }
     }
 
-    // MARK: Home Screen: 0 rest, 1 hold the icon, 2 the menu, 3 tap the small widget, 4 the widget
+    // MARK: Home Screen: 0 Sattvic open, 1 leaving it, 2 hold, 3 Edit, 4 Add Widget, 5 the gallery, 6 Done, 7 the widget
 
     @ViewBuilder
     private func home(_ w: CGFloat, _ h: CGFloat, _ ink: Color) -> some View {
-        let isDone = step == 4, isMenu = step == 2 || step == 3
-        let slot = cell(row: 2, column: 1, w, h), size = w * 0.185
+        let hasWidget = step >= 6, isEditing = (3...6).contains(step)
+        let size = w * 0.185, wide = CGSize(width: w * 0.86, height: w * 0.41)
         Group {
-            ForEach(0..<9, id: \.self) { i in
+            ForEach(0..<16, id: \.self) { i in
                 RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
                     .stroke(ink.opacity(0.45), lineWidth: 1.5)
+                    .overlay(alignment: .topLeading) { badge(size * 0.34, ink).offset(x: -size * 0.1, y: -size * 0.1).opacity(isEditing ? 1 : 0) }
                     .frame(width: size, height: size)
-                    .position(cell(row: i / 4, column: i % 4, w, h))
+                    .position(cell(row: i / 4 + (hasWidget ? 2 : 0), column: i % 4, w, h))
             }
             RoundedRectangle(cornerRadius: w * 0.08, style: .continuous)
                 .stroke(ink.opacity(0.45), lineWidth: 1.5)
                 .frame(width: w * 0.88, height: h * 0.1)
                 .position(x: w / 2, y: h * 0.925)
         }
-        .opacity(isMenu ? 0.35 : 1)
+        .opacity(step == 4 ? 0.35 : 1)
 
-        // The icon, which grows into the small widget over two rows and two columns.
-        let wide = size + w * 0.225
-        RoundedRectangle(cornerRadius: isDone ? wide * 0.16 : size * 0.24, style: .continuous)
-            .fill(Paper(scheme).widget)
-            .overlay {
-                RoundedRectangle(cornerRadius: isDone ? wide * 0.16 : size * 0.24, style: .continuous).stroke(ink.opacity(0.75), lineWidth: 1.5)
-            }
-            .overlay {
-                Image("IconNoBackground").resizable().scaledToFit().padding(size * 0.1).opacity(isDone ? 0 : 1)
-            }
-            .overlay {
-                Text(sampleLesson)
-                    .font(.custom(Fonts.verseFontName, size: w * 0.052))
-                    .foregroundStyle(ink)
-                    .multilineTextAlignment(.center)
-                    .frame(width: wide * 0.86)
-                    .opacity(isDone ? 1 : 0)
-            }
-            .shadow(color: .black.opacity(isDone || isMenu ? 0.18 : 0), radius: 8, y: 3)
-            .frame(width: isDone ? wide : size, height: isDone ? wide : size)
-            .scaleEffect(step == 1 ? 0.88 : isMenu ? 1.1 : 1)
-            .position(x: slot.x + (isDone ? (wide - size) / 2 : 0), y: slot.y + (isDone ? (wide - size) / 2 : 0))
+        // The widget, across the top two rows.
+        wideWidget(wide, w, ink)
+            .overlay(alignment: .topLeading) { badge(size * 0.34, ink).offset(x: -size * 0.1, y: -size * 0.1).opacity(isEditing ? 1 : 0) }
+            .scaleEffect(hasWidget ? 1 : 0.8)
+            .opacity(hasWidget ? 1 : 0)
+            .position(x: w / 2, y: cell(row: 0, column: 0, w, h).y + w * 0.1125)
 
-        // The menu that opens over the icon: icon, small, medium, large.
-        VStack(alignment: .leading, spacing: h * 0.012) {
-            ForEach(0..<2, id: \.self) { i in
-                Capsule().fill(ink.opacity(0.25)).frame(width: w * (i == 0 ? 0.28 : 0.38), height: h * 0.011)
+        homeButtons(w, h, ink, isEditing: isEditing)
+
+        // The gallery, from the bottom.
+        VStack(spacing: h * 0.03) {
+            HStack(spacing: w * 0.03) {
+                Image("IconNoBackground").resizable().scaledToFit().frame(height: w * 0.12)
+                Text("Sattvic").font(.system(size: w * 0.06, weight: .semibold))
+                Spacer()
             }
-            HStack(spacing: w * 0.035) {
-                symbol("square.grid.2x2.fill", w, ink, isOn: false)
-                symbol("widget.small", w, ink, isOn: true)
-                symbol("widget.medium", w, ink, isOn: false).opacity(0.35)
-                symbol("widget.large", w, ink, isOn: false).opacity(0.35)
-            }
+            Text("Verse of the Week").font(.system(size: w * 0.075, weight: .bold)).padding(.top, h * 0.03)
+            wideWidget(CGSize(width: w * 0.8, height: w * 0.38), w, ink).padding(.top, h * 0.02)
+            Spacer(minLength: 0)
+            HStack(spacing: w * 0.025) { ForEach([0.3, 1], id: \.self) { Circle().fill(ink.opacity($0)).frame(width: w * 0.025) } }
+            pill("Add Widget", w, ink).scaleEffect(1.15)
         }
-        .padding(w * 0.045)
-        .background(RoundedRectangle(cornerRadius: w * 0.07, style: .continuous).fill(Paper(scheme).widget).shadow(color: .black.opacity(0.2), radius: 10, y: 4))
-        .overlay(RoundedRectangle(cornerRadius: w * 0.07, style: .continuous).stroke(ink.opacity(0.5), lineWidth: 1.5))
-        .scaleEffect(isMenu ? 1 : 0.4, anchor: .bottom)
-        .opacity(isMenu ? 1 : 0)
-        .position(menuCenter(w, h))
+        .foregroundStyle(ink)
+        .padding(.horizontal, w * 0.07)
+        .padding(.top, h * 0.03)
+        .padding(.bottom, h * 0.055)
+        .frame(width: w, height: h * 0.88)
+        .background(UnevenRoundedRectangle(topLeadingRadius: w * 0.1, topTrailingRadius: w * 0.1, style: .continuous).fill(Paper(scheme).page))
+        .overlay(UnevenRoundedRectangle(topLeadingRadius: w * 0.1, topTrailingRadius: w * 0.1, style: .continuous).stroke(ink.opacity(0.4), lineWidth: 1.5))
+        .position(x: w / 2, y: h * (step == 5 ? 0.56 : 1.5))
+
+        // Sattvic itself, open until it is swiped away.
+        VStack(spacing: h * 0.03) {
+            Image("IconNoBackground").resizable().scaledToFit().frame(height: w * 0.26)
+            Text(sampleLesson)
+                .font(.custom(Fonts.verseFontName, size: w * 0.085))
+                .multilineTextAlignment(.center)
+            Capsule().fill(ink.opacity(0.6)).frame(width: w * 0.36, height: 3).frame(maxHeight: .infinity, alignment: .bottom)
+        }
+        .foregroundStyle(ink)
+        .padding(.horizontal, w * 0.12)
+        .padding(.top, h * 0.24)
+        .padding(.bottom, h * 0.02)
+        .frame(width: w, height: h)
+        .background(RoundedRectangle(cornerRadius: w * 0.15, style: .continuous).fill(Paper(scheme).page))
+        .overlay(RoundedRectangle(cornerRadius: w * 0.15, style: .continuous).stroke(ink.opacity(0.75), lineWidth: 2))
+        .scaleEffect(step == 0 ? 1 : 0.35)
+        .opacity(step == 0 ? 1 : 0)
+        .position(x: w / 2, y: h * (step == 0 ? 0.5 : 0.4))
     }
 
-    private func symbol(_ name: String, _ w: CGFloat, _ ink: Color, isOn: Bool) -> some View {
-        Image(systemName: name)
-            .font(.system(size: w * 0.06))
+    /// The buttons that holding the Home Screen brings up, and the menu the first one opens.
+    @ViewBuilder
+    private func homeButtons(_ w: CGFloat, _ h: CGFloat, _ ink: Color, isEditing: Bool) -> some View {
+        Group {
+            if #available(iOS 27.0, *) {
+                pill(Image(systemName: "paintbrush.pointed.fill"), w, ink).position(x: w * 0.19, y: h * 0.043)
+                pill(Image(systemName: "checkmark"), w, ink).position(x: w * 0.81, y: h * 0.043)
+            } else {
+                pill("Edit", w, ink).position(x: w * 0.19, y: h * 0.043)
+                pill("Done", w, ink).position(x: w * 0.81, y: h * 0.043)
+            }
+        }
+        .opacity(isEditing && step != 5 ? 1 : 0)
+        VStack(alignment: .leading, spacing: h * 0.022) {
+            Label("Add Widget", systemImage: "widget.small.badge.plus").font(.system(size: w * 0.06, weight: .semibold))
+            ForEach([0.3, 0.38, 0.26], id: \.self) { Capsule().fill(ink.opacity(0.2)).frame(width: w * $0, height: h * 0.011) }
+        }
+        .foregroundStyle(ink)
+        .padding(w * 0.06)
+        .background(RoundedRectangle(cornerRadius: w * 0.08, style: .continuous).fill(Paper(scheme).page).shadow(color: .black.opacity(0.2), radius: 10, y: 4))
+        .overlay(RoundedRectangle(cornerRadius: w * 0.08, style: .continuous).stroke(ink.opacity(0.5), lineWidth: 1.5))
+        .scaleEffect(step == 4 ? 1 : 0.3, anchor: .topLeading)
+        .opacity(step == 4 ? 1 : 0)
+        .position(x: w * 0.36, y: h * 0.165)
+    }
+
+    private func wideWidget(_ size: CGSize, _ w: CGFloat, _ ink: Color) -> some View {
+        let shape = RoundedRectangle(cornerRadius: w * 0.075, style: .continuous)
+        return Text(sampleVerse)
+            .font(.custom(Fonts.verseFontName, size: size.width * 0.078))
             .foregroundStyle(ink)
-            .frame(width: w * 0.105, height: w * 0.105)
-            .background(RoundedRectangle(cornerRadius: w * 0.025).fill(ink.opacity(isOn ? 0.16 : 0)))
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, w * 0.06)
+            .frame(width: size.width, height: size.height)
+            .background(shape.fill(Paper(scheme).widget).shadow(color: .black.opacity(0.16), radius: 8, y: 3))
+            .overlay(shape.stroke(ink.opacity(0.75), lineWidth: 1.5))
+    }
+
+    private func badge(_ size: CGFloat, _ ink: Color) -> some View {
+        Circle().fill(ink)
+            .overlay(Capsule().fill(Paper(scheme).page).frame(width: size * 0.5, height: max(1, size * 0.14)))
+            .frame(width: size, height: size)
     }
 
     private func cell(row: Int, column: Int, _ w: CGFloat, _ h: CGFloat) -> CGPoint {
         CGPoint(x: w * (0.1625 + 0.225 * Double(column)), y: h * 0.145 + w * 0.225 * Double(row))
-    }
-
-    private func menuCenter(_ w: CGFloat, _ h: CGFloat) -> CGPoint {
-        let icon = cell(row: 2, column: 1, w, h)
-        return CGPoint(x: w * 0.45, y: icon.y - w * 0.27)
     }
 
     // MARK: Lock Screen: 0 hold, 1 Customize, 2 Add Widgets, 3 the list, 4 Done, 5 the widget
@@ -264,7 +336,7 @@ struct PhonePicture: View {
             Text("Act without attachment\nto the outcome.")
                 .font(.custom(Fonts.verseFontName, size: w * 0.062))
                 .multilineTextAlignment(.center)
-                .position(x: w / 2, y: h * 0.305)
+                .position(x: w / 2, y: h * Self.addWidgetsY)
                 .opacity(hasWidget ? 1 : 0)
             ForEach([0.18, 0.82], id: \.self) { x in
                 Circle().stroke(ink.opacity(0.5), lineWidth: 1.5).frame(width: w * 0.15).position(x: w * x, y: h * 0.9)
@@ -303,8 +375,10 @@ struct PhonePicture: View {
         if #available(iOS 26.0, *) { 0.77 } else { 0.305 }
     }
 
-    private func pill(_ text: String, _ w: CGFloat, _ ink: Color) -> some View {
-        Text(text)
+    private func pill(_ text: String, _ w: CGFloat, _ ink: Color) -> some View { pill(Text(text), w, ink) }
+
+    private func pill(_ content: some View, _ w: CGFloat, _ ink: Color) -> some View {
+        content
             .font(.system(size: w * 0.055, weight: .semibold))
             .foregroundStyle(Paper(scheme).page)
             .padding(.horizontal, w * 0.05)
@@ -319,19 +393,24 @@ struct PhonePicture: View {
         let accent = scheme == .light ? AppColors.vividPurple : AppColors.lavender
         let spot = fingerSpot(w, h)
         // Holding is a wide ring that fills; tapping is a small dot.
-        let isHolding = place == .home ? step == 1 : step == 0
+        let isHolding = step == (place == .home ? 2 : 0)
         ZStack {
             Circle().fill(accent.opacity(0.35)).frame(width: w * 0.13)
             Circle().stroke(accent, lineWidth: 2.5).frame(width: w * (isHolding ? 0.27 : 0.13)).opacity(isHolding ? 1 : 0.7)
         }
-        .position(spot ?? CGPoint(x: w * 0.6, y: h * 0.7))
+        .position(spot ?? CGPoint(x: w / 2, y: h * 0.7))
         .opacity(spot == nil ? 0 : 1)
     }
 
     private func fingerSpot(_ w: CGFloat, _ h: CGFloat) -> CGPoint? {
         switch (place, step) {
-        case (.home, 1): return cell(row: 2, column: 1, w, h)
-        case (.home, 3): return CGPoint(x: menuCenter(w, h).x - w * 0.07, y: menuCenter(w, h).y + h * 0.022)
+        case (.home, 0): return CGPoint(x: w / 2, y: h * 0.96)
+        case (.home, 1): return CGPoint(x: w / 2, y: h * 0.55)
+        case (.home, 2): return CGPoint(x: w / 2, y: h * 0.72)
+        case (.home, 3): return CGPoint(x: w * 0.19, y: h * 0.043)
+        case (.home, 4): return CGPoint(x: w * 0.3, y: h * 0.122)
+        case (.home, 5): return CGPoint(x: w / 2, y: h * 0.93)
+        case (.home, 6): return CGPoint(x: w * 0.81, y: h * 0.043)
         case (.lock, 0): return CGPoint(x: w / 2, y: h * 0.6)
         case (.lock, 1): return CGPoint(x: w / 2, y: h * 0.915)
         case (.lock, 2): return CGPoint(x: w / 2, y: h * Self.addWidgetsY)
@@ -389,5 +468,5 @@ struct WidgetOffer: View {
 }
 
 #Preview {
-    WidgetHowTo(place: .home)
+    WidgetHowTo()
 }

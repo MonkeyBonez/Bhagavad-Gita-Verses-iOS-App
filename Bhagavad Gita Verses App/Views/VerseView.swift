@@ -159,10 +159,6 @@ struct VerseView: View {
                     Label("Pick Color", systemImage: "paintpalette")
                 }
             }
-            Section {
-                Button { showingWidgetHowTo = true } label: { Label("Add the Widget", systemImage: "widget.small") }
-                Link(destination: DeeplinkScheme.writeReviewURL) { Label("Rate Sattvic", systemImage: "star") }
-            }
         } label: {
             actionIcon(systemName: "sparkles")
         }
@@ -412,7 +408,7 @@ struct VerseView: View {
             }
         }
         .task(id: finishedReading) { await nudgeAfterReading() }
-        .sheet(isPresented: $showingWidgetHowTo, onDismiss: { isOfferingWidget = false }) { WidgetHowTo(place: .home) }
+        .sheet(isPresented: $showingWidgetHowTo, onDismiss: { isOfferingWidget = false }) { WidgetHowTo() }
         .allowsHitTesting(!pager.isAnimating)
         .onChange(of: scenePhase) { oldPhase, newPhase in
             viewModel.scenePhaseChange(from: oldPhase, to: newPhase)

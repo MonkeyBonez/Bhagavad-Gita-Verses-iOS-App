@@ -6,8 +6,6 @@ struct DeeplinkScheme {
     }
     static let appstoreUrl = "https://apps.apple.com/app/sattvic/id6746705264"
     static let trackedAppStoreURL = "https://rb.gy/h4hrpd"
-    /// Opens the App Store on its review form.
-    static let writeReviewURL = URL(string: appstoreUrl + "?action=write-review")!
 }
 
 enum DeeplinkPaths: String, CaseIterable {
