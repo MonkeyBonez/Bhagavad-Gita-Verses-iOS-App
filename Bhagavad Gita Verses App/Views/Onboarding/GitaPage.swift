@@ -4,7 +4,7 @@ import SwiftUI
 struct GitaPage: View {
     var body: some View {
         VStack(spacing: 16) {
-            Text("The Gita is a conversation")
+            Text("The story behind the Gita")
                 .font(.custom(Fonts.verseFontName, size: 32))
                 .fontWeight(.semibold)
             Group {
