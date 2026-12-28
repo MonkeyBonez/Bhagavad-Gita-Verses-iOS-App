@@ -18,7 +18,7 @@ struct WelcomePage: View {
                 Text("Sattvic (adj.)")
                     .font(.custom(Fonts.verseFontName, size: 26))
                     .fontWeight(.bold)
-                Text("Full of truth, purity, and goodness; \nliving in harmony and clarity, \nas taught in the Gita.")
+                Text("Having the quality of truth, purity, and goodness; \nfollowing the principle of harmony and clarity \nin Indian philosophy.")
                     .font(.custom(Fonts.supportingFontName, size: 17))
                     .italic()
                     .multilineTextAlignment(.center)
