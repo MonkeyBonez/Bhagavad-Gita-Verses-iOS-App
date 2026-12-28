@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0091CD8DDF72317730BE1495 /* WeeklyRotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5C42090F9FFC5022422CEE /* WeeklyRotation.swift */; };
+		04B8EE60A7A58D30B4CD29D5 /* color_feelings.json in Resources */ = {isa = PBXBuildFile; fileRef = 0D0AB41C1BDA5816A72B8E8E /* color_feelings.json */; };
 		0EF4B643D32683ED58BBFC53 /* LessonCorpusMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C23A808DB5DE1DEACB63242 /* LessonCorpusMigration.swift */; };
 		12F54EAD61B2BAA1F242B056 /* WeeklyNotificationPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD9B2B3ED2E6E2676EB63B99 /* WeeklyNotificationPlanTests.swift */; };
 		2627FDA759E53ECAA01B3A82 /* ExplanationPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C7E0845B26A5B9787029CD0 /* ExplanationPage.swift */; };
@@ -112,6 +113,7 @@
 		36E7D9E12E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 36E7D9E02E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf */; };
 		36E7D9E22E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 36E7D9E02E68183600EE6990 /* SourceSans3-VariableFont_wght.ttf */; };
 		36E7D9E92E68310500EE6990 /* WeeklyNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E7D9E72E68310500EE6990 /* WeeklyNotificationScheduler.swift */; };
+		380377FED84616E054135141 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0653FD631E20A85D8905F3E7 /* PrivacyInfo.xcprivacy */; };
 		3BBB1AB7DA42560F222B98A6 /* WeeklyRotationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14225FD12466595BA1DE2E15 /* WeeklyRotationTests.swift */; };
 		45902683740FB5045A66EF96 /* LessonSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FC0A7D181412638423C42D /* LessonSession.swift */; };
 		4A585987A9B4E7E579806A59 /* LessonCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3050AAAF3ED378E2B6E78466 /* LessonCatalog.swift */; };
@@ -135,10 +137,12 @@
 		B3117FC2E9CAFF6B2A1EA2E4 /* WeeklyPickSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B6674DDF8805048C02DDD0 /* WeeklyPickSyncTests.swift */; };
 		B77E60B2ABE8211CCDED0678 /* WeeklyProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAC09D949D70EC7AE55E97A1 /* WeeklyProgressTests.swift */; };
 		BD1B2E6FBEA5E19E6B73E2EF /* WeeklyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E66A9469AFB235E2C593843 /* WeeklyProgress.swift */; };
+		CCF84B3DE1DBD3DA2871B09E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0653FD631E20A85D8905F3E7 /* PrivacyInfo.xcprivacy */; };
 		D6022E0B3B1E13BB27E85680 /* NotificationTapRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 959EE783D9540FD45EBFD73B /* NotificationTapRouter.swift */; };
 		DB5B8802B5E022676B3F41FF /* LessonExplanations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2433C0BD887F8D029C9AD292 /* LessonExplanations.swift */; };
 		DEFA170000000000000000F2 /* DefaultsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFA170000000000000000F1 /* DefaultsKeys.swift */; };
 		DEFA170000000000000000F3 /* DefaultsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFA170000000000000000F1 /* DefaultsKeys.swift */; };
+		E4491EBA435061A871966A86 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0653FD631E20A85D8905F3E7 /* PrivacyInfo.xcprivacy */; };
 		EC79E2A7822641880097E50F /* WeeklyRotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5C42090F9FFC5022422CEE /* WeeklyRotation.swift */; };
 		F3BA8273B09EE1C8E354D065 /* feeling_lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = 70FEA379E4A2A827211684DA /* feeling_lessons.json */; };
 		FBF2F4D72FAD888FB57DC593 /* WeeklyProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEEC5CF4933D95A8F5D30CE /* WeeklyProgressView.swift */; };
@@ -206,7 +210,9 @@
 
 /* Begin PBXFileReference section */
 		023AF1648B17E84EC0E7E86D /* LessonCatalogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LessonCatalogTests.swift; path = BhagavadGitaVersesTests/LessonCatalogTests.swift; sourceTree = SOURCE_ROOT; };
+		0653FD631E20A85D8905F3E7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0C7E0845B26A5B9787029CD0 /* ExplanationPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExplanationPage.swift; path = "Bhagavad Gita Verses App/Views/ExplanationPage.swift"; sourceTree = SOURCE_ROOT; };
+		0D0AB41C1BDA5816A72B8E8E /* color_feelings.json */ = {isa = PBXFileReference; includeInIndex = 1; path = color_feelings.json; sourceTree = "<group>"; };
 		0DDE14175A55B79F77B64F17 /* GuidanceNeedSorter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GuidanceNeedSorter.swift; path = "Bhagavad Gita Verses App/Models/GuidanceNeedSorter.swift"; sourceTree = SOURCE_ROOT; };
 		14225FD12466595BA1DE2E15 /* WeeklyRotationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WeeklyRotationTests.swift; sourceTree = "<group>"; };
 		18B996FC4BB16F9A375C29AF /* Glossary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Glossary.swift; path = "Bhagavad Gita Verses App/Models/Glossary.swift"; sourceTree = SOURCE_ROOT; };
@@ -551,6 +557,8 @@
 				A8586E8439A88623D0C0FBD4 /* glossary.json */,
 				6E2664732994C29755E3C100 /* lesson_explanations.json */,
 				70FEA379E4A2A827211684DA /* feeling_lessons.json */,
+				0D0AB41C1BDA5816A72B8E8E /* color_feelings.json */,
+				0653FD631E20A85D8905F3E7 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -927,6 +935,8 @@
 				5C10E7C3594A197B231C427D /* glossary.json in Resources */,
 				5C1EC62CA4B697B75740CA99 /* lesson_explanations.json in Resources */,
 				F3BA8273B09EE1C8E354D065 /* feeling_lessons.json in Resources */,
+				04B8EE60A7A58D30B4CD29D5 /* color_feelings.json in Resources */,
+				E4491EBA435061A871966A86 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -943,6 +953,7 @@
 				334762D92D4F5B1B0078FCB4 /* Assets.xcassets in Resources */,
 				363510082E6A888600CA994F /* verse_to_lesson.json in Resources */,
 				363510052E6A885D00CA994F /* weekly_lessons.json in Resources */,
+				380377FED84616E054135141 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -950,6 +961,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CCF84B3DE1DBD3DA2871B09E /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1245,6 +1257,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Bhagavad Gita Verses app/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Sattvic;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -1253,7 +1266,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.2;
+				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sne.LockScreenWidgetSample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1280,6 +1293,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Bhagavad Gita Verses app/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Sattvic;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -1288,7 +1302,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.2;
+				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sne.LockScreenWidgetSample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1318,7 +1332,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sne.LockScreenWidgetSample.example;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -1346,7 +1360,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sne.LockScreenWidgetSample.example;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -1372,7 +1386,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "Sne.LockScreenWidgetSample.App-Intent-Extension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -1398,7 +1412,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "Sne.LockScreenWidgetSample.App-Intent-Extension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

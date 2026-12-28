@@ -8,7 +8,12 @@ import SwiftUI
 @Observable
 final class LessonWheel {
     /// Scroll position in pages; 12.4 is 40% of the way from verse index 12 to 13.
-    var position: Double = 0
+    var position: Double = 0 { didSet { follow() } }
+    /// Glides after `position` once the wheel has opened, so that a quick swipe doesn't rush the
+    /// whole zoom into its last moments. Until then the two are the same.
+    private(set) var followed: Double = 0
+    @ObservationIgnored private var speed = 0.0
+    @ObservationIgnored private var ticker: FrameTicker?
     private(set) var isVisible = false
     /// When the lesson's first verse arrived, which fills the first step.
     private(set) var arrivedAt: Date?
@@ -88,6 +93,36 @@ final class LessonWheel {
         return reduceMotion ? 1 : ease(date.timeIntervalSince(arrivedAt) / 0.7)
     }
 
+    // MARK: Following the finger
+
+    /// About how long the wheel takes to catch up, in seconds.
+    nonisolated static let followTime = 0.7
+
+    private func follow() {
+        guard hasOpened else { return catchUp() }
+        guard ticker == nil, followed != position else { return }
+        ticker = FrameTicker { [weak self] in self?.glide(for: $0) }
+    }
+
+    private func catchUp() {
+        ticker?.stop()
+        ticker = nil
+        speed = 0
+        if followed != position { followed = position }
+    }
+
+    func glide(for seconds: Double) {
+        (followed, speed) = Self.glide(from: followed, speed: speed, to: position, seconds: seconds)
+        if abs(followed - position) < 0.001, abs(speed) < 0.01 { catchUp() }
+    }
+
+    /// A spring that never overshoots a target standing still.
+    nonisolated static func glide(from value: Double, speed: Double, to target: Double, seconds: Double) -> (Double, Double) {
+        let rate = 2 * Double.pi / followTime, away = value - target
+        let push = (speed + rate * away) * seconds, left = exp(-rate * seconds)
+        return (target + (away + push) * left, (speed - rate * push) * left)
+    }
+
     // MARK: Opening
 
     /// On the explanation the wheel spins once in the middle of the screen, then opens through its
@@ -128,10 +163,10 @@ final class LessonWheel {
         if isOpening { setOpening(openingSeconds(at: Date())) }
     }
 
-    /// Also when the reader goes on past the explanation, so that coming back finds it open.
+    /// From here on it opens and closes with the finger.
     func finishOpening() { setOpening(Self.spinTime + Self.openTime) }
 
-    /// Back on the verse. An opening that was cut short starts over next time.
+    /// Off the explanation, on either side. An opening that was cut short starts over next time.
     func closeUnlessOpened() {
         if !hasOpened { setOpening(0) }
     }
@@ -147,7 +182,12 @@ final class LessonWheel {
     }
 
     func phase(explanationAt explanation: Double, at date: Date, reduceMotion: Bool) -> WheelPhase {
-        WheelPhase(offset: position - explanation, seconds: openingSeconds(at: date), hasOpened: hasOpened, reduceMotion: reduceMotion)
+        WheelPhase(offset: offset(from: explanation), seconds: openingSeconds(at: date), hasOpened: hasOpened, reduceMotion: reduceMotion)
+    }
+
+    /// Going on past the explanation only fades it under the next verse, which has to keep up with the finger.
+    private func offset(from explanation: Double) -> Double {
+        position > explanation ? position - explanation : min(followed - explanation, 0)
     }
 
     // MARK: Size
@@ -160,7 +200,7 @@ final class LessonWheel {
 }
 
 /// Slow at both ends; 0 and 1 outside them.
-private nonisolated func ease(_ x: Double) -> Double {
+nonisolated func ease(_ x: Double) -> Double {
     let t = min(max(x, 0), 1)
     return t * t * (3 - 2 * t)
 }
@@ -176,6 +216,8 @@ struct WheelPhase: Equatable {
     private(set) var wheelOpacity = 1.0
     private(set) var pageOpacity = 0.0
     private(set) var pageScale = 1.0
+    /// The verse under it, once it opens and closes with the finger.
+    var verseOpacity: Double { 1 - ease(open / 0.45) }
     /// Degrees turned while waiting in the middle.
     private(set) var spin = 0.0
     /// The first time, the wheel stops in the middle to spin.
@@ -348,5 +390,19 @@ struct RevealedByWheel: ViewModifier {
                 .scaleEffect(phase.pageScale)
                 .opacity(phase.pageOpacity)
         }
+    }
+}
+
+/// Holds the lesson's last verse back until the closing wheel has shrunk clear of it.
+struct UncoveredByWheel: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let wheel: LessonWheel
+    /// Nil for every other verse.
+    let session: LessonSession?
+
+    func body(content: Content) -> some View {
+        content.opacity(session.map {
+            wheel.hasOpened ? wheel.phase(explanationAt: $0.explanationPosition, at: .now, reduceMotion: reduceMotion).verseOpacity : 1
+        } ?? 1)
     }
 }

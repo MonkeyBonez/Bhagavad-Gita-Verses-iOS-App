@@ -64,20 +64,12 @@ final class VersePager {
         if !isOnExplanation { selectedIndex = page }
     }
 
-    /// Taps slide the page like a swipe does, so the lesson wheel moves with it.
-    func goToPrevious(animated: Bool = true) {
-        turn(by: -1, animated: animated)
-    }
-
-    func goToNext(animated: Bool = true) {
-        turn(by: 1, animated: animated)
-    }
-
-    private func turn(by step: Int, animated: Bool) {
+    /// Turns the page without sliding it (see `PageTurner`).
+    func go(by step: Int) {
         let pages = pages
         guard let here = pages.firstIndex(of: isOnExplanation ? Self.explanationPage : selectedIndex),
               pages.indices.contains(here + step) else { return }
-        withAnimation(animated ? .smooth(duration: 0.45) : nil) { scrollPosition = pages[here + step] }
+        scrollPosition = pages[here + step]
     }
 
     /// Goes to a verse now, or as soon as the running transition ends. Links and search results
@@ -177,5 +169,107 @@ final class VersePager {
             pendingTarget = nil
             navigate(to: next)
         }
+    }
+}
+
+/// Turns the page for a tap by moving the scroll view itself, exactly as a finger would. Animating
+/// `scrollPosition` instead lets the scroll view drop the page being left, and a second tap or a touch
+/// while the page moves could turn it twice or not at all.
+@MainActor
+final class PageTurner {
+    weak var scrollView: UIScrollView?
+    private var ticker: FrameTicker?
+    /// The page a running turn ends on.
+    private var target: Int?
+
+    private static let duration = 0.45
+
+    var isTurning: Bool { target != nil }
+    /// A swipe is under way, or its page is still sliding into place.
+    var isSwiping: Bool { scrollView.map { $0.isDragging || $0.isDecelerating } ?? false }
+
+    /// The page to turn to: one from the page at rest, or from the one a running turn ends on.
+    nonisolated static func destination(from position: Double, turningTo target: Int?, step: Int, pageCount: Int) -> Int? {
+        let page = (target ?? Int(position.rounded())) + step
+        return (0..<pageCount).contains(page) ? page : nil
+    }
+
+    /// False when there is no scroll view to move.
+    func turn(by step: Int, pageCount: Int, onEnd: @escaping () -> Void) -> Bool {
+        guard let scrollView, scrollView.bounds.width > 0 else { return false }
+        let width = scrollView.bounds.width, start = scrollView.contentOffset.x
+        guard let page = Self.destination(from: start / width, turningTo: target, step: step, pageCount: pageCount) else { return true }
+        let wasMoving = isTurning, end = CGFloat(page) * width
+        stop()
+        target = page
+        // A touch on a moving page would nudge it and leave it off center.
+        scrollView.isScrollEnabled = false
+        var time = 0.0
+        ticker = FrameTicker { [weak self, weak scrollView] seconds in
+            guard let self, let scrollView else { self?.stop(); return }
+            time += seconds
+            let t = min(time / Self.duration, 1)
+            scrollView.contentOffset.x = start + (end - start) * (wasMoving ? 1 - pow(1 - t, 3) : ease(t))
+            if t == 1 {
+                self.stop()
+                onEnd()
+            }
+        }
+        return true
+    }
+
+    func stop() {
+        ticker?.stop()
+        ticker = nil
+        if isTurning { scrollView?.isScrollEnabled = true }
+        target = nil
+    }
+}
+
+/// Finds the scroll view it is placed in.
+struct ScrollViewFinder: UIViewRepresentable {
+    let onFind: (UIScrollView) -> Void
+
+    final class Probe: UIView {
+        var onFind: ((UIScrollView) -> Void)?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            var view = superview
+            while let here = view, !(here is UIScrollView) { view = here.superview }
+            if let found = view as? UIScrollView { onFind?(found) }
+        }
+    }
+
+    func makeUIView(context: Context) -> Probe {
+        let probe = Probe()
+        probe.isUserInteractionEnabled = false
+        probe.onFind = onFind
+        return probe
+    }
+
+    func updateUIView(_ probe: Probe, context: Context) {}
+}
+
+/// Calls back on every frame with the seconds since the last one.
+@MainActor
+final class FrameTicker: NSObject {
+    private var link: CADisplayLink?
+    private var last: CFTimeInterval?
+    private let onFrame: (Double) -> Void
+
+    init(onFrame: @escaping (Double) -> Void) {
+        self.onFrame = onFrame
+        super.init()
+        link = CADisplayLink(target: self, selector: #selector(tick))
+        link?.add(to: .main, forMode: .common)
+    }
+
+    func stop() { link?.invalidate() }
+
+    @objc private func tick(_ link: CADisplayLink) {
+        // A long gap means the app was busy or away; don't leap across it.
+        onFrame(min(last.map { link.timestamp - $0 } ?? link.duration, 0.05))
+        last = link.timestamp
     }
 }

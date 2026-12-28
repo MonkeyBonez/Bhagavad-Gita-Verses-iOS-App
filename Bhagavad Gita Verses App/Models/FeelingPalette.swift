@@ -1,98 +1,80 @@
 import Foundation
 
-/// A color and the feelings it offers. Every other color blends the feelings of those around it.
+/// A named color in the field, for VoiceOver.
 struct PaletteColor: Identifiable {
-    /// Read aloud by VoiceOver.
     let name: String
-    /// sRGB, 0-1.
-    let rgb: SIMD3<Double>
-    /// Keys of `FeelingLessons.color`, most common first.
-    let feelings: [String]
-    fileprivate let lab: SIMD3<Double>
+    /// Its place in the field, 0-1 from the top left.
+    let x: Double, y: Double
 
     var id: String { name }
-
-    fileprivate init(_ name: String, _ r: Double, _ g: Double, _ b: Double, _ feelings: String...) {
-        self.name = name
-        self.rgb = SIMD3(r, g, b) / 255
-        self.lab = FeelingPalette.lab(SIMD3(r, g, b) / 255)
-        self.feelings = feelings
-    }
 }
 
-/// Sixteen colors: light, bright and deep shades of four hues, then violet and the neutrals.
+/// Which feelings to offer for a color. The reader names the feeling; the color only narrows the list.
 ///
-/// The feelings are the ones most often linked to each color across 132 studies (Jonauskaite & Mohr,
-/// 2025, tables 7-10). Lightness and strength change the feeling as much as the hue does, so each
-/// shade has its own list. Black offers guilt over anger, which has the reds: people in
-/// 37 countries linked guilt to black more than to any other color (Jonauskaite, 2024, osf.io/2w6gh). The reader names the feeling; the color only narrows the list.
-enum FeelingPalette {
+/// `color_feelings.json` holds how well each feeling fits each place in the field. It is made once, from
+/// published studies (`utils/color_feelings/build_color_feelings.py`), and never learns from readers.
+struct FeelingPalette: Decodable {
     static let choices = 4
 
-    /// How far a color's feelings reach, in Oklab. Wide enough that the list changes about one feeling
-    /// at a time, narrow enough that the sixteen keep their own. Compared with people's ratings of 71
-    /// colors (Schloss et al., 2026), blending offers the top feeling more often than the closest color does.
-    private static let reach = 0.07
-    /// What a feeling counts for by its place in a color's list.
-    private static let weights = [1, 0.8, 0.6, 0.45]
-    private static let allFeelings = Set(colors.flatMap(\.feelings)).sorted()
-    private static let easyFeelings = allFeelings.filter { GuidanceNeedSorter.need(emotion: $0) == .good }
+    static let shared: FeelingPalette = {
+        guard let url = Bundle.main.url(forResource: "color_feelings", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let palette = try? JSONDecoder().decode(FeelingPalette.self, from: data),
+              palette.size > 1, palette.scores.count > choices,
+              palette.scores.values.allSatisfy({ $0.count == palette.size * palette.size }) else {
+            assertionFailure("color_feelings.json is missing or unreadable")
+            return FeelingPalette(size: 2, scores: ["happy": [2, 2, 2, 2], "calm": [2, 2, 1, 1], "sad": [1, 1, 2, 2], "afraid": [1, 1, 1, 1]])
+        }
+        return palette
+    }()
 
-    /// The four feelings that fit any color, always with an easy and a hard one among them. While a finger
+    /// Places across and down that have a score; the ones between are blended.
+    let size: Int
+    /// Row by row from the top left. The keys are those of `FeelingLessons.color`.
+    let scores: [String: [Double]]
+
+    /// The four feelings that fit a place best, always with an easy and a hard one among them. While a finger
     /// slides, those in `current` keep their place until another clearly fits better, so nothing flickers.
-    static func feelings(for rgb: SIMD3<Double>, current: [String] = []) -> [String] {
-        let target = lab(rgb)
-        var scores: [String: Double] = [:]
-        for color in colors {
-            let d = color.lab - target
-            let share = exp(-(d * d).sum() / (2 * reach * reach))
-            for (feeling, weight) in zip(color.feelings, weights) { scores[feeling, default: 0] += share * weight }
-        }
-        for feeling in current { scores[feeling]? *= 1.12 }
+    func feelings(x: Double, y: Double, current: [String] = []) -> [String] {
+        let across = x * Double(size - 1), down = y * Double(size - 1)
+        let column = min(Int(across), size - 2), row = min(Int(down), size - 2)
+        let u = across - Double(column), v = down - Double(row), at = row * size + column
         // Sorted by name first, so that a tie always falls the same way.
-        let ranked = allFeelings.sorted { scores[$0, default: 0] > scores[$1, default: 0] }
-        var best = Array(ranked.prefix(choices))
-        let easy = best.filter(easyFeelings.contains).count
-        if easy == 0 || easy == choices, let other = ranked.first(where: { easyFeelings.contains($0) == (easy == 0) }) {
-            best[choices - 1] = other
+        let ranked = scores.map { feeling, s in
+            let score = (s[at] * (1 - u) + s[at + 1] * u) * (1 - v) + (s[at + size] * (1 - u) + s[at + size + 1] * u) * v
+            return (feeling, current.contains(feeling) ? score * 1.12 : score)
         }
-        guard current.count == choices else { return best }
+        .sorted { ($1.1, $0.0) < ($0.1, $1.0) }
+        .map(\.0)
+        var best = Array(ranked.prefix(Self.choices))
+        let easy = best.filter(Self.isEasy).count
+        if easy == 0 || easy == Self.choices, let other = ranked.first(where: { Self.isEasy($0) == (easy == 0) }) {
+            best[Self.choices - 1] = other
+        }
+        guard current.count == Self.choices else { return best }
         var arriving = best.filter { !current.contains($0) }.makeIterator()
         return current.map { best.contains($0) ? $0 : arriving.next() ?? $0 }
     }
 
-    /// Oklab, where equal distances look about equally different.
-    fileprivate static func lab(_ rgb: SIMD3<Double>) -> SIMD3<Double> {
-        func linear(_ u: Double) -> Double { u <= 0.04045 ? u / 12.92 : pow((u + 0.055) / 1.055, 2.4) }
-        let r = linear(rgb.x), g = linear(rgb.y), b = linear(rgb.z)
-        let l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
-        let m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
-        let s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
-        return SIMD3(0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-                     1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-                     0.0259040371 * l + 0.4072456426 * m - 0.8086757660 * s)
-    }
+    private static func isEasy(_ feeling: String) -> Bool { GuidanceNeedSorter.need(emotion: feeling) == .good }
 
-    static let colors: [PaletteColor] = [
-        PaletteColor("Pink", 242, 184, 198, "loving", "happy", "playful", "shy"),
-        PaletteColor("Yellow", 255, 216, 77, "happy", "excited", "hopeful", "anxious"),
-        PaletteColor("Pale green", 181, 201, 168, "calm", "content", "hopeful", "tired"),
-        PaletteColor("Light blue", 169, 211, 240, "calm", "happy", "hopeful", "lonely"),
-
-        PaletteColor("Red", 218, 58, 48, "angry", "loving", "excited", "anxious"),
-        PaletteColor("Orange", 242, 140, 40, "happy", "playful", "excited", "frustrated"),
-        PaletteColor("Green", 63, 158, 91, "calm", "content", "jealous", "hopeful"),
-        PaletteColor("Blue", 47, 111, 214, "sad", "calm", "proud", "lonely"),
-
-        PaletteColor("Dark red", 107, 26, 42, "angry", "ashamed", "guilty", "loving"),
-        PaletteColor("Brown", 111, 74, 48, "disgusted", "sad", "bored", "content"),
-        PaletteColor("Dark green", 28, 78, 58, "afraid", "jealous", "disgusted", "calm"),
-        PaletteColor("Dark blue", 27, 42, 85, "sad", "afraid", "lonely", "calm"),
-
-        PaletteColor("Purple", 123, 79, 201, "proud", "sad", "loving", "calm"),
-        PaletteColor("White", 251, 250, 245, "calm", "happy", "hopeful", "empty"),
-        PaletteColor("Gray", 142, 145, 150, "sad", "disappointed", "tired", "calm"),
-        PaletteColor("Black", 20, 20, 20, "sad", "afraid", "guilty", "strong"),
+    static let colors = [
+        PaletteColor(name: "Pink", x: 0.86, y: 0.22),
+        PaletteColor(name: "Yellow", x: 0.24, y: 0.38),
+        PaletteColor(name: "Pale green", x: 0.37, y: 0.23),
+        PaletteColor(name: "Light blue", x: 0.58, y: 0.18),
+        PaletteColor(name: "Red", x: 0.01, y: 0.43),
+        PaletteColor(name: "Orange", x: 0.12, y: 0.42),
+        PaletteColor(name: "Green", x: 0.37, y: 0.46),
+        PaletteColor(name: "Blue", x: 0.62, y: 0.42),
+        PaletteColor(name: "Dark red", x: 0.01, y: 0.78),
+        PaletteColor(name: "Brown", x: 0.16, y: 0.79),
+        PaletteColor(name: "Dark green", x: 0.41, y: 0.79),
+        PaletteColor(name: "Dark blue", x: 0.61, y: 0.83),
+        PaletteColor(name: "Purple", x: 0.73, y: 0.42),
+        PaletteColor(name: "White", x: 0.22, y: 0.03),
+        PaletteColor(name: "Gray", x: 0.94, y: 0.44),
+        PaletteColor(name: "Black", x: 0.94, y: 0.94),
     ]
 }
 

@@ -166,10 +166,44 @@ struct WheelPhaseTests {
         #expect(phase(-1, done, opened: true).open == 0)
     }
 
+    @Test func theWheelGlidesAfterAQuickSwipeWithoutOvershooting() {
+        var value = 0.0, speed = 0.0, half = 0.0, seconds = 0.0
+        while value < 0.99, seconds < 3 {
+            let last = value
+            (value, speed) = LessonWheel.glide(from: value, speed: speed, to: 1, seconds: 1 / 120)
+            seconds += 1 / 120
+            #expect(value >= last && value <= 1)
+            if value < 0.5 { half = seconds }
+        }
+        #expect((0.1...0.3).contains(half) && (0.5...1).contains(seconds))
+    }
+
+    @MainActor @Test func theWheelOnlyGlidesOnceItHasOpened() {
+        let wheel = LessonWheel()
+        wheel.position = 0.4
+        #expect(wheel.followed == 0.4)
+        wheel.finishOpening()
+        wheel.position = 1
+        #expect(wheel.followed == 0.4)
+        for _ in 0..<240 { wheel.glide(for: 1 / 120) }
+        #expect(wheel.followed == 1)
+        wheel.position = 0
+        wheel.reset()
+        wheel.position = 0.2
+        #expect(wheel.followed == 0.2)
+    }
+
     @Test func goingOnFadesThePageWithoutTheWheel() {
         let past = phase(0.3, done, opened: true)
         #expect(past.wheelOpacity == 0 && past.pageOpacity > 0 && past.pageOpacity < 1 && past.pageScale == 1)
         #expect(phase(1, done, opened: true).pageOpacity == 0)
+    }
+
+    /// Someone who flicked past the explanation before it opened, on the way back to it.
+    @Test func comingBackToAnUnopenedPageStillPlaysTheOpening() {
+        #expect(phase(1).wheelOpacity == 0 && phase(1).pageOpacity == 0)
+        #expect(phase(0.2).wheelOpacity > 0 && phase(0.2).center > 0.9 && phase(0.2).pageOpacity == 0)
+        #expect(phase(0, 0.5).pageOpacity == 0 && phase(0, done).pageOpacity == 1)
     }
 
     @Test func reduceMotionOnlyFades() {
@@ -339,7 +373,7 @@ struct GuidanceNeedSorterTests {
     }
 
     @Test func everyPickableColorEmotionHasANeed() {
-        for key in FeelingPalette.colors.flatMap(\.feelings) {
+        for key in FeelingPalette.shared.scores.keys {
             #expect(GuidanceNeedSorter.need(emotion: key) != nil, "\(key)")
         }
     }

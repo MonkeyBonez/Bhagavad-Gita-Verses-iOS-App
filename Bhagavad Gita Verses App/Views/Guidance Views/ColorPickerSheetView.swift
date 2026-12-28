@@ -50,10 +50,11 @@ struct ColorPickerSheetView: View {
         .sensoryFeedback(.selection, trigger: feelings)
     }
 
-    private func pick(_ rgb: SIMD3<Double>) {
+    private func pick(x: Double, y: Double) {
+        let rgb = FeelingField.color(x, y)
         withAnimation(.smooth(duration: 0.25)) {
             if picked == nil { picked = rgb }
-            feelings = FeelingPalette.feelings(for: rgb, current: feelings)
+            feelings = FeelingPalette.shared.feelings(x: x, y: y, current: feelings)
         }
         picked = rgb // the color itself follows the finger exactly
     }
@@ -96,7 +97,7 @@ private extension SIMD3<Double> {
 private struct ColorField: View {
     let picked: SIMD3<Double>?
     let ink: Color
-    let onPick: (SIMD3<Double>) -> Void
+    let onPick: (_ x: Double, _ y: Double) -> Void
     /// Where the finger is, as a share of the field.
     @State private var spot: UnitPoint?
 
@@ -123,7 +124,7 @@ private struct ColorField: View {
                 .gesture(DragGesture(minimumDistance: 0).onChanged { drag in
                     let at = UnitPoint(x: min(max(drag.location.x / geo.size.width, 0), 1), y: min(max(drag.location.y / geo.size.height, 0), 1))
                     spot = at
-                    onPick(FeelingField.color(at.x, at.y))
+                    onPick(at.x, at.y)
                 })
         }
         .overlay {
@@ -138,7 +139,7 @@ private struct ColorField: View {
         // Sliding across colors is no use without seeing them, so VoiceOver gets the sixteen by name.
         .accessibilityRepresentation {
             ForEach(FeelingPalette.colors) { color in
-                Button(color.name) { spot = nil; onPick(color.rgb) }
+                Button(color.name) { spot = nil; onPick(color.x, color.y) }
             }
         }
     }

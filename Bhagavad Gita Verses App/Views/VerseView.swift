@@ -33,10 +33,14 @@ struct VerseView: View {
     @State private var safeAreaTop = CGFloat(0)
     @State private var wheel = LessonWheel()
     @State private var definition: GlossaryTerm?
+    /// The word is low on the page, so its definition goes at the top instead of over it.
+    @State private var definesAtTop = false
     @State private var lastDefinitionTap = Date.distantPast
     /// When a drag last started or ended. A short drag is also reported as a tap.
     @State private var lastDrag = Date.distantPast
     @State private var scrollPhase = ScrollPhase.idle
+    @State private var turner = PageTurner()
+    @State private var lastTurn = Date.distantPast
     @AppStorage(DefaultsKeys.definitionHintSeen, store: SharedDefaults.defaults) private var definitionHintSeen = false
     @State private var guidanceQuery: String = ""
     @State private var guidance = GuidanceSearch()
@@ -266,6 +270,7 @@ struct VerseView: View {
             let dx = geo.frame(in: .named("scroll")).midX - screenWidth / 2
             verseContent(globalIndex: globalIndex, dx: dx)
                 .opacity(sharesSwipeWithExplanation(globalIndex, dx: dx) ? max(0, 1 - 1.6 * abs(dx) / max(screenWidth, 1)) : 1)
+                .modifier(UncoveredByWheel(wheel: wheel, session: globalIndex == session?.verses.upperBound ? session : nil))
         }
         .containerRelativeFrame(.horizontal)
         .id(globalIndex)
@@ -330,6 +335,7 @@ struct VerseView: View {
                     ForEach(pager.pages, id: \.self) { page($0) }
                 }
                 .scrollTargetLayout()
+                .background(ScrollViewFinder { turner.scrollView = $0 })
             }
             .contentShape(Rectangle())
             .simultaneousGesture(
@@ -350,18 +356,8 @@ struct VerseView: View {
             .onScrollPhaseChange { old, phase in
                 if old == .interacting || phase == .interacting { lastDrag = Date() }
                 scrollPhase = phase
-                guard !pager.isAnimating, session != nil else { return }
-                if wheel.isLanding {
-                    guard phase == .interacting else { return }
-                    wheel.stopLanding()
-                    wheel.arrive()
-                }
-                if phase == .idle {
-                    readerSettled()
-                } else {
-                    wheel.pauseOpening()
-                    wheel.show()
-                }
+                guard !pager.isAnimating, !turner.isTurning, session != nil, !wheel.isLanding || phase == .interacting else { return }
+                if phase == .idle { readerSettled() } else { readerMoved() }
             }
             .opacity(pager.opacity)
             .background(
@@ -421,7 +417,11 @@ struct VerseView: View {
         }
         // Respond to external verse changes (e.g., deeplink to quote of the day)
         .onChange(of: viewModel.quote) { _, _ in
-            if !pager.isAnimating { pager.jump(to: viewModel.currentGlobalIndex) }
+            // Turning a page changes the quote too, and the pager is already there.
+            if !pager.isAnimating, viewModel.currentGlobalIndex != pager.selectedIndex {
+                turner.stop()
+                pager.jump(to: viewModel.currentGlobalIndex)
+            }
         }
         .onChange(of: wheel.landings) { _, _ in
             wheel.arrive()
@@ -489,6 +489,7 @@ extension VerseView {
 
     /// Puts a lesson in the pager, with its explanation after its last verse, or takes the last one out.
     private func begin(_ lesson: LessonSession?) {
+        turner.stop()
         wheel.reset()
         isWeeklyLesson = false
         finishedReading = nil
@@ -497,10 +498,24 @@ extension VerseView {
         pager.explanationFollows = session?.verses.upperBound
     }
 
+    /// The page started to move, by a swipe or a tap.
+    private func readerMoved() {
+        guard session != nil else { return }
+        if wheel.isLanding {
+            wheel.stopLanding()
+            wheel.arrive()
+        }
+        wheel.pauseOpening()
+        wheel.show()
+    }
+
     /// The page came to rest. Nothing is decided mid-swipe, because the reader may still turn back.
     /// The lesson stays in the pager when they go on, so that they can come back to its explanation.
     private func readerSettled() {
-        guard let session else { return }
+        guard let session, !pager.isAnimating else { return }
+        // Goes by where the pages are: the scroll view can report the new page after it stops.
+        let pages = pager.pages, page = Int(wheel.position.rounded())
+        if pages.indices.contains(page) { pager.didScroll(to: pages[page]) }
         if pager.isOnExplanation {
             wheel.show()
             if reduceMotion { wheel.finishOpening() } else { wheel.startOpening() }
@@ -512,7 +527,8 @@ extension VerseView {
             wheel.closeUnlessOpened()
             wheel.showBriefly()
         } else {
-            if pager.selectedIndex > session.verses.upperBound { wheel.finishOpening() }
+            // Flicked past before it opened: the opening still plays when they come back.
+            wheel.closeUnlessOpened()
             wheel.hide()
         }
     }
@@ -552,8 +568,10 @@ extension VerseView {
         return Glossary.shared.marks(in: verses.map { viewModel.verse(atGlobalIndex: $0).text })[index - verses.lowerBound]
     }
 
-    private func showDefinition(_ term: GlossaryTerm) {
+    /// `bottom` is how far down the screen the word ends.
+    private func showDefinition(_ term: GlossaryTerm, bottom: CGFloat) {
         lastDefinitionTap = Date()
+        definesAtTop = bottom > screenHeight - 290 // the card's height and the toolbar below it
         definitionHintSeen = true
         withAnimation(.easeOut(duration: 0.2)) { definition = term }
     }
@@ -564,36 +582,43 @@ extension VerseView {
         let forward = location.x >= screenWidth / 2
         let tapped = Date()
         let cardWasOpen = definition != nil
-        let wasDragging = scrollPhase == .interacting
+        let wasDragging = scrollPhase == .interacting || turner.isSwiping
         Task {
             try? await Task.sleep(for: .milliseconds(80))
             let recent = tapped.addingTimeInterval(-0.1)
-            guard !wasDragging, lastDrag < recent, lastDefinitionTap < recent else { return }
+            guard !wasDragging, !turner.isSwiping, !pager.isAnimating, lastDrag < recent, lastDefinitionTap < recent else { return }
             if cardWasOpen {
                 withAnimation(.easeOut(duration: 0.2)) { definition = nil }
             } else if forward, pager.isOnExplanation, wheel.hurryOpening() {
                 return
-            } else if forward {
-                pager.goToNext(animated: !reduceMotion)
             } else {
-                pager.goToPrevious(animated: !reduceMotion)
+                turn(by: forward ? 1 : -1)
             }
         }
     }
 
+    private func turn(by step: Int) {
+        guard Date().timeIntervalSince(lastTurn) > 0.12 else { return } // the same tap, reported twice
+        lastTurn = Date()
+        guard !reduceMotion, turner.turn(by: step, pageCount: pager.pages.count, onEnd: readerSettled) else { return pager.go(by: step) }
+        if turner.isTurning { readerMoved() }
+    }
+
     private var definitionOverlay: some View {
         VStack {
-            Spacer()
+            if !definesAtTop || definition == nil { Spacer() }
             if let definition {
-                DefinitionCard(term: definition, isBookmarked: viewModel.bookmarked) {
+                DefinitionCard(term: definition, isBookmarked: viewModel.bookmarked, edge: definesAtTop ? .top : .bottom) {
                     withAnimation(.easeOut(duration: 0.2)) { self.definition = nil }
                 }
+                if definesAtTop { Spacer() }
             } else if !definitionHintSeen, !isExternalCoverPresented, !pager.isAnimating, !pager.isOnExplanation,
                       !marks(forVerse: pager.selectedIndex).isEmpty {
                 DefinitionHint(isBookmarked: viewModel.bookmarked) { withAnimation { definitionHintSeen = true } }
             }
         }
         .padding(.horizontal, 20)
+        .padding(.top, 40) // clear of the menu
         .padding(.bottom, 86) // clear of the toolbar
     }
 }

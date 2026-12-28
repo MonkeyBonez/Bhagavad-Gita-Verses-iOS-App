@@ -21,18 +21,27 @@ struct VersePagerTests {
         #expect(pager.pages == [0, 1, 2, 3, 4])
         pager.explanationFollows = 2
         #expect(pager.pages == [0, 1, 2, -1, 3, 4])
-        pager.goToNext(animated: false)
+        pager.go(by: 1)
         #expect(pager.scrollPosition == VersePager.explanationPage)
         pager.didScroll(to: pager.scrollPosition!)
         #expect(pager.isOnExplanation && pager.selectedIndex == 2)   // still the verse before it
-        pager.goToNext(animated: false)
+        pager.go(by: 1)
         #expect(pager.scrollPosition == 3)
         pager.didScroll(to: 3)
         #expect(!pager.isOnExplanation && pager.selectedIndex == 3)
-        pager.goToPrevious(animated: false)
+        pager.go(by: -1)
         #expect(pager.scrollPosition == VersePager.explanationPage)
         pager.explanationFollows = 4   // the end of the book
         #expect(pager.pages.last == VersePager.explanationPage)
+    }
+
+    /// Each tap turns one page, counted from where a running turn ends.
+    @Test func oneTapTurnsOnePage() {
+        #expect(PageTurner.destination(from: 4, turningTo: nil, step: 1, pageCount: 10) == 5)
+        #expect(PageTurner.destination(from: 4.7, turningTo: 5, step: 1, pageCount: 10) == 6)
+        #expect(PageTurner.destination(from: 4.7, turningTo: 5, step: -1, pageCount: 10) == 4)
+        #expect(PageTurner.destination(from: 0, turningTo: nil, step: -1, pageCount: 10) == nil)
+        #expect(PageTurner.destination(from: 9, turningTo: nil, step: 1, pageCount: 10) == nil)
     }
 
     private func waitUntilIdle(_ pager: VersePager) async throws {

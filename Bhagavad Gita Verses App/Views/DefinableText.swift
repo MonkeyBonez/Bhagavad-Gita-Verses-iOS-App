@@ -7,7 +7,8 @@ import SwiftUI
 struct DefinableText: View {
     let text: String
     let marks: [GlossaryMark]
-    let onDefine: (GlossaryTerm) -> Void
+    /// Also given how far down the screen the word ends.
+    let onDefine: (GlossaryTerm, _ bottom: CGFloat) -> Void
 
     private struct TermAttribute: TextAttribute { let id: String }
     private struct Word: Identifiable { let id: Int; let term: GlossaryTerm; let label: String; let rect: CGRect; let baseline: CGFloat }
@@ -16,6 +17,7 @@ struct DefinableText: View {
         composed.overlayPreferenceValue(Text.LayoutKey.self) { layouts in
             GeometryReader { geo in
                 ForEach(words(in: layouts, geo)) { word in
+                    let define = { onDefine(word.term.shown(for: word.label), geo.frame(in: .global).minY + word.rect.maxY) }
                     DottedLine()
                         .stroke(style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [0.01, 4.5]))
                         .frame(width: word.rect.width, height: 2)
@@ -27,12 +29,12 @@ struct DefinableText: View {
                         .contentShape(Rectangle())
                         .frame(width: word.rect.width + 12, height: max(word.rect.height, 40))
                         .position(x: word.rect.midX, y: word.rect.midY)
-                        .onTapGesture { onDefine(word.term.shown(for: word.label)) }
+                        .onTapGesture(perform: define)
                         .accessibilityElement()
                         .accessibilityLabel(word.label)
                         .accessibilityHint("Shows what it means")
                         .accessibilityAddTraits(.isButton)
-                        .accessibilityAction { onDefine(word.term.shown(for: word.label)) }
+                        .accessibilityAction(.default, define)
                 }
             }
         }
@@ -96,6 +98,7 @@ struct DefinitionCard: View {
     @Environment(\.colorScheme) private var colorScheme
     let term: GlossaryTerm
     let isBookmarked: Bool
+    var edge = Edge.bottom
     let onClose: () -> Void
 
     var body: some View {
@@ -120,7 +123,7 @@ struct DefinitionCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint("Closes the definition")
-        .transition(.move(edge: .bottom).combined(with: .opacity))
+        .transition(.move(edge: edge).combined(with: .opacity))
     }
 }
 

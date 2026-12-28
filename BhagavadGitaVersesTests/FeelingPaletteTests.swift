@@ -3,26 +3,27 @@ import Testing
 @testable import Bhagavad_Gita_Verses
 
 struct FeelingPaletteTests {
-    private static let feelings = Set(FeelingPalette.colors.flatMap(\.feelings))
+    private static let feelings = Set(FeelingPalette.shared.scores.keys)
 
-    @Test func everyColorHasFourFeelings() {
-        #expect(Set(FeelingPalette.colors.map(\.name)).count == FeelingPalette.colors.count)
-        for color in FeelingPalette.colors {
-            #expect(Set(color.feelings).count == 4 && color.feelings.count == 4, "\(color.name)")
+    /// Fifty by fifty places across the field, each with what it offers.
+    private static let offers = stride(from: 0.0, through: 1, by: 0.02).flatMap { y in
+        stride(from: 0.0, through: 1, by: 0.02).map { FeelingPalette.shared.feelings(x: $0, y: y) }
+    }
+
+    @Test func everyFeelingIsEasyToReach() {
+        for feeling in Self.feelings {
+            let share = Double(Self.offers.filter { $0.contains(feeling) }.count) / Double(Self.offers.count)
+            #expect((0.05...0.65).contains(share), "\(feeling): \(share)")
         }
     }
 
-    @Test func everyColorOffersAnEasyAndAHardFeeling() {
-        for color in FeelingPalette.colors {
-            let good = color.feelings.filter { GuidanceNeedSorter.need(emotion: $0) == .good }.count
-            #expect((1...3).contains(good), "\(color.name)")
-        }
-    }
-
-    /// The formula this replaced offered sadness for 0.2% of colors, fear for 0.1% and anxiety for none.
-    @Test func commonHardFeelingsAreEasyToReach() {
-        for feeling in ["sad", "afraid", "anxious", "angry", "lonely", "tired", "guilty"] {
-            #expect(FeelingPalette.colors.filter { $0.feelings.contains(feeling) }.count >= 2, "\(feeling)")
+    /// The links people agree on most, across every study used.
+    @Test func namedColorsOfferTheirBestKnownFeelings() throws {
+        #expect(Set(FeelingPalette.colors.map(\.name)).count == 16)
+        for (name, feeling) in [("Red", "angry"), ("Pink", "loving"), ("Yellow", "happy"), ("Light blue", "calm"), ("Gray", "sad"),
+                                ("Black", "sad"), ("Black", "guilty"), ("Dark red", "guilty"), ("Brown", "disgusted"), ("White", "calm")] {
+            let color = try #require(FeelingPalette.colors.first { $0.name == name })
+            #expect(FeelingPalette.shared.feelings(x: color.x, y: color.y).contains(feeling), "\(name): \(feeling)")
         }
     }
 
@@ -37,26 +38,11 @@ struct FeelingPaletteTests {
         }
     }
 
-    private static let field = stride(from: 0.0, through: 1, by: 0.02).flatMap { y in
-        stride(from: 0.0, through: 1, by: 0.02).map { FeelingField.color($0, y) }
-    }
-
-    /// Blending must not wash out what the studies say about the sixteen themselves.
-    @Test func theSixteenKeepTheirOwnFeelings() {
-        for color in FeelingPalette.colors {
-            #expect(Set(FeelingPalette.feelings(for: color.rgb)) == Set(color.feelings), "\(color.name)")
-        }
-    }
-
-    @Test func everyPlaceInTheFieldOffersAnEasyAndAHardFeeling() {
-        var reached = Set<String>()
-        for rgb in Self.field {
-            let feelings = FeelingPalette.feelings(for: rgb)
+    @Test func everyPlaceOffersAnEasyAndAHardFeeling() {
+        for feelings in Self.offers {
             let good = feelings.filter { GuidanceNeedSorter.need(emotion: $0) == .good }.count
-            #expect(Set(feelings).count == 4 && (1...3).contains(good), "\(rgb): \(feelings)")
-            reached.formUnion(feelings)
+            #expect(Set(feelings).count == 4 && (1...3).contains(good), "\(feelings)")
         }
-        #expect(reached == Self.feelings, "never offered: \(Self.feelings.subtracting(reached))")
     }
 
     /// Sliding changes the list a little at a time, and what stays doesn't move.
@@ -64,7 +50,7 @@ struct FeelingPaletteTests {
         for y in stride(from: 0.05, through: 0.95, by: 0.1) {
             var current: [String] = []
             for x in stride(from: 0.0, through: 1, by: 0.005) {
-                let next = FeelingPalette.feelings(for: FeelingField.color(x, y), current: current)
+                let next = FeelingPalette.shared.feelings(x: x, y: y, current: current)
                 if !current.isEmpty {
                     #expect(Set(next).subtracting(current).count <= 2, "\(x), \(y): \(current) to \(next)")
                     for (place, feeling) in current.enumerated() where next.contains(feeling) { #expect(next[place] == feeling) }

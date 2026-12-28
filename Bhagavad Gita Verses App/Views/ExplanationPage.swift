@@ -10,7 +10,7 @@ struct ExplanationPage: View {
     let wheelDiameter: CGFloat
     /// Middle of the verse number, from the top of the page.
     let numberY: CGFloat
-    let onDefine: (GlossaryTerm) -> Void
+    let onDefine: (GlossaryTerm, _ bottom: CGFloat) -> Void
 
     private static let numberHeight: CGFloat = 20
     private static let spacing: CGFloat = 18
