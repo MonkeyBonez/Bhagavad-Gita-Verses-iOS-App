@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Shown once, after updating to 4.0, to people who already had the app. It covers what the app
-/// can't show by itself: the new name, lessons starting over, and bookmarks being safe.
+/// can't show by itself: the new name, what to look for, and bookmarks being safe.
 struct UpdatePage: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
@@ -32,7 +32,7 @@ struct UpdatePage: View {
                     row("paintpalette", "A new color picker", "Touch any color, then choose the feeling closest to yours.")
                 }
 
-                Text("Weekly lessons start again from the first one. Your bookmarks are all still here.")
+                Text("Your bookmarks are all still here.")
                     .font(.custom(Fonts.supportingFontName, size: 16))
                     .opacity(0.8)
                     .multilineTextAlignment(.center)
