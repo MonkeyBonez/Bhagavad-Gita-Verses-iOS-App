@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The prewritten explanation of a lesson, as the page after its last verse. The feather sits where
 /// the wheel was, and the verse number stays at one height whatever the length of the title. In the
-/// guidance flow the text opens with how the lesson meets what the reader came for.
+/// guidance flow the text goes from the universal to the personal: it ends with how the lesson meets
+/// what the reader came for.
 struct ExplanationPage: View {
     let explanation: LessonExplanation
     let colors: PageColors
@@ -67,7 +68,7 @@ struct ExplanationPage: View {
     }
 
     private var text: some View {
-        let texts = [explanation.connection, explanation.body].compactMap { $0 }
+        let texts = [explanation.body, explanation.connection].compactMap { $0 }
         let marks = Glossary.shared.marks(in: texts)
         return ForEach(texts.indices, id: \.self) { i in
             DefinableText(text: texts[i], marks: marks[i], onDefine: onDefine)
