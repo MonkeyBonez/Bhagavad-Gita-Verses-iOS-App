@@ -8,7 +8,7 @@ struct GitaPage: View {
                 .font(.custom(Fonts.verseFontName, size: 32))
                 .fontWeight(.semibold)
             Group {
-                Text("On a battlefield, Prince Arjuna is overcome with fear. Krishna, who is God in human form, guides him through it.")
+                Text("The Bhagavad Gita begins on a battlefield, where Prince Arjuna is overcome with fear. Krishna, who is God in human form, guides him through it.")
                 Text("People have turned to his words ever since.")
             }
             .font(.custom(Fonts.verseFontName, size: 22))
