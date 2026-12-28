@@ -21,7 +21,7 @@ struct FeelingPaletteTests {
 
     /// The formula this replaced offered sadness for 0.2% of colors, fear for 0.1% and anxiety for none.
     @Test func commonHardFeelingsAreEasyToReach() {
-        for feeling in ["sad", "afraid", "anxious", "angry", "lonely", "tired"] {
+        for feeling in ["sad", "afraid", "anxious", "angry", "lonely", "tired", "guilty"] {
             #expect(FeelingPalette.colors.filter { $0.feelings.contains(feeling) }.count >= 2, "\(feeling)")
         }
     }

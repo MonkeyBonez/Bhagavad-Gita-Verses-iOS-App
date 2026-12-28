@@ -24,7 +24,8 @@ struct PaletteColor: Identifiable {
 ///
 /// The feelings are the ones most often linked to each color across 132 studies (Jonauskaite & Mohr,
 /// 2025, tables 7-10). Lightness and strength change the feeling as much as the hue does, so each
-/// shade has its own list. The reader names the feeling; the color only narrows the list.
+/// shade has its own list. Black offers guilt over anger, which has the reds: people in
+/// 37 countries linked guilt to black more than to any other color (Jonauskaite, 2024, osf.io/2w6gh). The reader names the feeling; the color only narrows the list.
 enum FeelingPalette {
     static let choices = 4
 
@@ -91,7 +92,7 @@ enum FeelingPalette {
         PaletteColor("Purple", 123, 79, 201, "proud", "sad", "loving", "calm"),
         PaletteColor("White", 251, 250, 245, "calm", "happy", "hopeful", "empty"),
         PaletteColor("Gray", 142, 145, 150, "sad", "disappointed", "tired", "calm"),
-        PaletteColor("Black", 20, 20, 20, "sad", "afraid", "angry", "strong"),
+        PaletteColor("Black", 20, 20, 20, "sad", "afraid", "guilty", "strong"),
     ]
 }
 
