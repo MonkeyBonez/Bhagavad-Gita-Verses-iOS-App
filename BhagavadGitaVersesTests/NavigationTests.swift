@@ -44,6 +44,18 @@ struct VersePagerTests {
         #expect(PageTurner.destination(from: 9, turningTo: nil, step: 1, pageCount: 10) == nil)
     }
 
+    /// The verse being read is what a save applies to, so it has to follow every turn.
+    @Test func aTurnReportsItsPage() {
+        let pager = VersePager(verseCount: 10, index: 4)
+        pager.explanationFollows = 4
+        pager.didTurn(to: 5)
+        #expect(pager.isOnExplanation && pager.selectedIndex == 4)
+        pager.didTurn(to: 6)
+        #expect(!pager.isOnExplanation && pager.selectedIndex == 5 && pager.scrollPosition == 5)
+        pager.didTurn(to: 11)
+        #expect(pager.selectedIndex == 5)
+    }
+
     private func waitUntilIdle(_ pager: VersePager) async throws {
         for _ in 0..<100 {
             try await Task.sleep(for: .milliseconds(50))

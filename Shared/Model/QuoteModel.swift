@@ -117,6 +117,8 @@ extension QuoteModel {
             versesReader.bookmarkCurrentVerse()
             viewBookmarkAddIndicator.toggle()
         }
+        // Saved right away: going to the background never happens if the app is killed or crashes.
+        versesReader.bookmarkedVersesModel.persistData()
     }
 
 }

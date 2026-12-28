@@ -64,6 +64,15 @@ final class VersePager {
         if !isOnExplanation { selectedIndex = page }
     }
 
+    /// A tap turned to this place in `pages`. The scroll view doesn't always report a page it was
+    /// moved to, so this says it for it.
+    func didTurn(to position: Int) {
+        let pages = pages
+        guard pages.indices.contains(position) else { return }
+        scrollPosition = pages[position]
+        didScroll(to: pages[position])
+    }
+
     /// Turns the page without sliding it (see `PageTurner`).
     func go(by step: Int) {
         let pages = pages
@@ -195,7 +204,7 @@ final class PageTurner {
     }
 
     /// False when there is no scroll view to move.
-    func turn(by step: Int, pageCount: Int, onEnd: @escaping () -> Void) -> Bool {
+    func turn(by step: Int, pageCount: Int, onEnd: @escaping (_ page: Int) -> Void) -> Bool {
         guard let scrollView, scrollView.bounds.width > 0 else { return false }
         let width = scrollView.bounds.width, start = scrollView.contentOffset.x
         guard let page = Self.destination(from: start / width, turningTo: target, step: step, pageCount: pageCount) else { return true }
@@ -212,7 +221,7 @@ final class PageTurner {
             scrollView.contentOffset.x = start + (end - start) * (wasMoving ? 1 - pow(1 - t, 3) : ease(t))
             if t == 1 {
                 self.stop()
-                onEnd()
+                onEnd(page)
             }
         }
         return true

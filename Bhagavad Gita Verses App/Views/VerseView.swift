@@ -597,10 +597,16 @@ extension VerseView {
         }
     }
 
+    private func finishTurn(at page: Int) {
+        pager.didTurn(to: page)
+        viewModel.setCurrentByGlobalIndex(pager.selectedIndex)
+        readerSettled()
+    }
+
     private func turn(by step: Int) {
         guard Date().timeIntervalSince(lastTurn) > 0.12 else { return } // the same tap, reported twice
         lastTurn = Date()
-        guard !reduceMotion, turner.turn(by: step, pageCount: pager.pages.count, onEnd: readerSettled) else { return pager.go(by: step) }
+        guard !reduceMotion, turner.turn(by: step, pageCount: pager.pages.count, onEnd: finishTurn) else { return pager.go(by: step) }
         if turner.isTurning { readerMoved() }
     }
 
